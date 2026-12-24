@@ -5,9 +5,8 @@ import { grades, interval, rate, type Review } from '../core/fsrs/schedule';
 import { dayOf, streak, type LogEntry } from '../core/fsrs/stats';
 import type { ExamQuestion } from '../types/schemas';
 import type { Grade } from 'ts-fsrs';
-import { Exercise, btn, field } from './Exercise';
-
-const readGoal = () => { try { return Number(localStorage.getItem('goal')) || 10; } catch { return 10; } };
+import { useSettings } from '../stores/settings';
+import { Exercise, btn } from './Exercise';
 
 export function Practice({ say }: { say: (text: string, rate: number) => void }) {
   const [all, setAll] = useState<ExamQuestion[]>([]);
@@ -16,7 +15,7 @@ export function Practice({ say }: { say: (text: string, rate: number) => void })
   const [history, setHistory] = useState<LogEntry[]>([]);
   const [result, setResult] = useState<boolean>();
   const [turn, setTurn] = useState(0);
-  const [goal, setGoal] = useState(readGoal);
+  const goal = useSettings((s) => s.goal);
   const [help, setHelp] = useState(false);
   const [error, setError] = useState('');
   const fail = () => setError('No se pudo guardar o leer el progreso.');
@@ -38,7 +37,9 @@ export function Practice({ say }: { say: (text: string, rate: number) => void })
     (document.activeElement as HTMLElement | null)?.blur();
     const entry = { id: crypto.randomUUID(), day: dayOf(), exam: q.examFramework, ok };
     setHistory((h) => [...h, entry]);
-    Promise.all([log.put([entry]), storage.record(q.id, ok)]).catch(fail);
+    // Se guarda ya con la nota sugerida, por si la app se cierra antes de calificar.
+    const provisional = rate(q.id, cards[q.id], ok ? 3 : 1);
+    Promise.all([log.put([entry]), storage.record(q.id, ok), reviews.put([provisional])]).catch(fail);
   }
   function score(g: Grade) {
     if (!q || result === undefined) return;
@@ -75,9 +76,6 @@ export function Practice({ say }: { say: (text: string, rate: number) => void })
     <section className="space-y-3 rounded-xl bg-slate-800 p-4">
       <p>🔥 Racha: {streak(history.map((h) => h.day))} · XP: {xp} · Hoy: {today}/{goal}</p>
       <progress className="w-full" value={Math.min(today, goal)} max={goal} />
-      <select aria-label="Meta diaria" className={field} value={goal} onChange={(e) => { const v = Number(e.target.value); setGoal(v); try { localStorage.setItem('goal', String(v)); } catch { /* solo esta sesión */ } }}>
-        {[10, 20, 30].map((g) => <option key={g} value={g}>Meta: {g} ejercicios</option>)}
-      </select>
       {q ? (
         <>
           <p className="text-sm text-slate-400">Pendientes: {queue.length} · {q.examFramework}</p>
@@ -90,7 +88,7 @@ export function Practice({ say }: { say: (text: string, rate: number) => void })
         {leeches.length > 0 && <button className={btn} onClick={() => start(leeches)}>Puntos débiles ({leeches.length})</button>}
         <button className={btn} onClick={() => setHelp(!help)}>Atajos (?)</button>
       </div>
-      {help && <p className="text-sm">1–4: opción o calificación · Enter: siguiente · R o espacio: audio · S: audio lento · Ctrl+K: buscar · Esc: cerrar ayuda. Los de audio sirven en el dictado.</p>}
+      {help && <p className="text-sm">1–4: opción o calificación · Enter: siguiente · R o espacio: audio · S: audio lento · Esc: cerrar ayuda. Los de audio sirven en el dictado.</p>}
       {exams.map((x) => { const h = history.filter((v) => v.exam === x); return <p key={x} className="text-sm text-slate-400">{x}: {Math.round(100 * h.filter((v) => v.ok).length / h.length)}% de aciertos</p>; })}
       {error && <p role="alert">{error}</p>}
     </section>

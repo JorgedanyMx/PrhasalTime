@@ -1,32 +1,34 @@
 import { CapacitorSQLite, SQLiteConnection } from '@capacitor-community/sqlite';
-import type { Progress, StorageAdapter } from './progress';
+import type { Progress } from './progress';
 
 const NAME = 'phrasalflow';
+export type Doc = { collection: string; id: string; value: unknown };
+export const docStatement = (d: Doc, verb = 'REPLACE') => ({ statement: `INSERT OR ${verb} INTO docs VALUES (?,?,?)`, values: [d.collection, d.id, JSON.stringify(d.value)] });
+export const progressStatement = (p: Progress) => ({ statement: 'INSERT OR REPLACE INTO progress VALUES (?,?,?)', values: [p.questionId, p.correct, p.wrong] });
 
-/** Abre la base, aplica migraciones y copia el progreso previo de IndexedDB si está vacía. */
-export async function openSqlite(previous: () => Promise<Progress[]>): Promise<StorageAdapter> {
+/** Abre la base, migra el esquema y copia una sola vez lo que había en IndexedDB (sin borrarlo). */
+export async function openSqlite(previous: () => Promise<{ progress: Progress[]; docs: Doc[] }>) {
   const sqlite = new SQLiteConnection(CapacitorSQLite);
-  await sqlite.addUpgradeStatement(NAME, [{ toVersion: 1, statements: [
-    'CREATE TABLE IF NOT EXISTS progress (questionId TEXT PRIMARY KEY, correct INTEGER NOT NULL, wrong INTEGER NOT NULL);',
-  ] }]);
+  await sqlite.addUpgradeStatement(NAME, [
+    { toVersion: 1, statements: ['CREATE TABLE IF NOT EXISTS progress (questionId TEXT PRIMARY KEY, correct INTEGER NOT NULL, wrong INTEGER NOT NULL);'] },
+    { toVersion: 2, statements: [
+      'CREATE TABLE IF NOT EXISTS docs (collection TEXT NOT NULL, id TEXT NOT NULL, json TEXT NOT NULL, PRIMARY KEY (collection, id));',
+      'CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY);',
+    ] },
+  ]);
   await sqlite.checkConnectionsConsistency();
   const exists = (await sqlite.isConnection(NAME, false)).result;
-  const db = exists ? await sqlite.retrieveConnection(NAME, false) : await sqlite.createConnection(NAME, false, 'no-encryption', 1, false);
+  const db = exists ? await sqlite.retrieveConnection(NAME, false) : await sqlite.createConnection(NAME, false, 'no-encryption', 2, false);
   await db.open();
-  const all = async () => ((await db.query('SELECT * FROM progress')).values ?? []) as Progress[];
 
-  if ((await all()).length === 0) {
+  if (!(await db.query("SELECT key FROM meta WHERE key = 'idb'")).values?.length) {
     const old = await previous();
-    if (old.length) await db.executeSet(old.map((p) => ({ statement: 'INSERT INTO progress VALUES (?,?,?)', values: [p.questionId, p.correct, p.wrong] })));
+    const hasProgress = (await db.query('SELECT 1 FROM progress LIMIT 1')).values?.length;
+    await db.executeSet([ // una sola transacción: si falla, se reintenta al volver a abrir
+      ...(hasProgress ? [] : old.progress.map(progressStatement)),
+      ...old.docs.map((d) => docStatement(d, 'IGNORE')),
+      { statement: "INSERT INTO meta VALUES ('idb')", values: [] },
+    ]);
   }
-  return {
-    all,
-    restore: async (rows) => {
-      if (rows.length) await db.executeSet(rows.map((p) => ({ statement: 'INSERT OR REPLACE INTO progress VALUES (?,?,?)', values: [p.questionId, p.correct, p.wrong] })));
-    },
-    record: async (id, ok) => {
-      await db.run('INSERT INTO progress VALUES (?,?,?) ON CONFLICT(questionId) DO UPDATE SET correct = correct + excluded.correct, wrong = wrong + excluded.wrong',
-        [id, ok ? 1 : 0, ok ? 0 : 1]);
-    },
-  };
+  return db;
 }

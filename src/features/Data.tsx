@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { fromCsv, toCsv, validate } from '../core/io/io';
-import { custom, log, reviews, saved, storage, type Progress } from '../core/storage/progress';
-import type { OnlineEntry } from '../core/lookup/online';
+import { custom, log, restore, reviews, saved, storage } from '../core/storage/progress';
+import { parseBackup } from '../core/io/backup';
 import { btn, field } from './Exercise';
 
 type Conflict = 'omitir' | 'sobrescribir' | 'copiar';
@@ -16,9 +16,10 @@ export function Data() {
     return 'Respaldo generado. Cópialo y guárdalo.';
   };
   async function read() {
-    if (!text.trim().startsWith('{')) return { ...fromCsv(text), saved: [] as OnlineEntry[], progress: [] as Progress[] };
-    const data = JSON.parse(text) as { questions?: unknown[]; saved?: OnlineEntry[]; progress?: Progress[] };
-    return { ...validate(data.questions ?? []), saved: data.saved ?? [], progress: data.progress ?? [] };
+    if (!text.trim().startsWith('{')) return { ...fromCsv(text), saved: [], progress: [], reviews: [], log: [] };
+    const data = parseBackup(text);
+    const q = validate(data.questions);
+    return { ...data, valid: q.valid, errors: [...q.errors, ...data.errors] };
   }
   async function review(write: boolean) {
     const r = await read();
@@ -26,14 +27,10 @@ export function Data() {
     const dup = r.valid.filter((q) => ids.has(q.id)).length;
     const summary = `${r.valid.length - dup} nuevos, ${dup} duplicados, ${r.saved.length} verbos, ${r.errors.length} errores. ${r.errors.join(' · ')}`;
     if (!write) return `Vista previa: ${summary}`;
-    await custom.put(r.valid.flatMap((q) => !ids.has(q.id) || mode === 'sobrescribir' ? [q] : mode === 'copiar' ? [{ ...q, id: crypto.randomUUID() }] : []));
-    for (const e of r.saved) await saved.put(e);
-    await storage.restore(r.progress);
-    if (text.trim().startsWith('{')) {
-      const extra = JSON.parse(text) as { reviews?: Parameters<typeof reviews.put>[0]; log?: Parameters<typeof log.put>[0] };
-      await reviews.put(extra.reviews ?? []);
-      await log.put(extra.log ?? []);
-    }
+    await restore({
+      custom: r.valid.flatMap((q) => !ids.has(q.id) || mode === 'sobrescribir' ? [q] : mode === 'copiar' ? [{ ...q, id: crypto.randomUUID() }] : []),
+      saved: r.saved, review: r.reviews, log: r.log, progress: r.progress,
+    });
     return `Importado: ${summary}`;
   }
   return (

@@ -1,55 +1,79 @@
 import { Capacitor } from '@capacitor/core';
 import Dexie, { type Table } from 'dexie';
-import type { Review } from '../fsrs/schedule';
-import type { LogEntry } from '../fsrs/stats';
 import type { ExamQuestion } from '../../types/schemas';
 import type { OnlineEntry } from '../lookup/online';
+import type { Review } from '../fsrs/schedule';
+import type { LogEntry } from '../fsrs/stats';
+import { docStatement, openSqlite, progressStatement, type Doc } from './sqlite';
 
 export interface Progress { questionId: string; correct: number; wrong: number }
-export interface StorageAdapter {
-  all(): Promise<Progress[]>;
-  record(questionId: string, ok: boolean): Promise<void>;
-  restore(rows: Progress[]): Promise<void>;
+interface Docs { custom: ExamQuestion; saved: OnlineEntry; review: Review; log: LogEntry }
+const keys = { custom: 'id', saved: 'lemma', review: 'itemId', log: 'id' } as const;
+const names = Object.keys(keys) as (keyof Docs)[];
+
+// IndexedDB: base real solo en el navegador; en Android se lee una vez para migrar.
+const idb = new Dexie('phrasalflow');
+idb.version(1).stores({ progress: 'questionId' });
+idb.version(2).stores({ saved: 'lemma' });
+idb.version(3).stores({ custom: 'id' });
+idb.version(4).stores({ review: 'itemId', log: 'id' });
+const table = <T>(name: string) => idb.table(name) as Table<T, string>;
+const idOf = <K extends keyof Docs>(c: K, v: Docs[K]) => String((v as unknown as Record<string, unknown>)[keys[c]]);
+const toDocs = <K extends keyof Docs>(c: K, list: Docs[K][]): Doc[] => list.map((value) => ({ collection: c, id: idOf(c, value), value }));
+
+let opening: ReturnType<typeof openSqlite> | undefined;
+function native() {
+  opening ??= openSqlite(async () => ({
+    progress: await table<Progress>('progress').toArray(),
+    docs: (await Promise.all(names.map(async (c) => toDocs(c, await table<Docs[typeof c]>(c).toArray())))).flat(),
+  })).catch((e: unknown) => { opening = undefined; throw e; });
+  return opening;
 }
+const isNative = () => Capacitor.isNativePlatform();
 
-const db = new Dexie('phrasalflow') as Dexie & { progress: Table<Progress, string> };
-db.version(1).stores({ progress: 'questionId' });
-db.version(2).stores({ saved: 'lemma' });
-const savedTable = () => db.table<OnlineEntry, string>('saved');
-db.version(3).stores({ custom: 'id' });
-const customTable = () => db.table<ExamQuestion, string>('custom');
-export const custom = {
-  all: () => customTable().toArray(),
-  put: (list: ExamQuestion[]) => customTable().bulkPut(list),
-  remove: (id: string) => customTable().delete(id),
-};
-db.version(4).stores({ review: 'itemId', log: 'id' });
-export const reviews = { all: () => db.table<Review, string>('review').toArray(), put: (list: Review[]) => db.table<Review, string>('review').bulkPut(list) };
-export const log = { all: () => db.table<LogEntry, string>('log').toArray(), put: (list: LogEntry[]) => db.table<LogEntry, string>('log').bulkPut(list) };
-export const saved = {
-  all: () => savedTable().toArray(),
-  put: (e: OnlineEntry) => savedTable().put(e),
-  remove: (lemma: string) => savedTable().delete(lemma),
-};
-
-const web: StorageAdapter = {
-  all: () => db.progress.toArray(),
-  restore: async (rows) => { await db.progress.bulkPut(rows); },
-  record: (questionId, ok) => db.transaction('rw', db.progress, async () => {
-    const p = (await db.progress.get(questionId)) ?? { questionId, correct: 0, wrong: 0 };
-    await db.progress.put({ ...p, correct: p.correct + (ok ? 1 : 0), wrong: p.wrong + (ok ? 0 : 1) });
-  }),
-};
-
-let native: Promise<StorageAdapter> | undefined;
-function adapter(): Promise<StorageAdapter> {
-  if (!Capacitor.isNativePlatform()) return Promise.resolve(web);
-  native ??= import('./sqlite').then((m) => m.openSqlite(web.all)).catch((e: unknown) => { native = undefined; throw e; });
-  return native;
+function collection<K extends keyof Docs>(c: K) {
+  return {
+    all: async (): Promise<Docs[K][]> => {
+      if (!isNative()) return table<Docs[K]>(c).toArray();
+      const rows = (await (await native()).query('SELECT json FROM docs WHERE collection = ?', [c])).values ?? [];
+      return rows.map((r: { json: string }) => JSON.parse(r.json) as Docs[K]);
+    },
+    put: async (list: Docs[K][]) => {
+      if (!list.length) return;
+      if (!isNative()) await table<Docs[K]>(c).bulkPut(list);
+      else await (await native()).executeSet(toDocs(c, list).map((d) => docStatement(d)));
+    },
+    remove: async (id: string) => {
+      if (!isNative()) await table(c).delete(id);
+      else await (await native()).run('DELETE FROM docs WHERE collection = ? AND id = ?', [c, id]);
+    },
+  };
 }
+export const custom = collection('custom'), saved = collection('saved'), reviews = collection('review'), log = collection('log');
 
-export const storage: StorageAdapter = {
-  all: async () => (await adapter()).all(),
-  record: async (id, ok) => (await adapter()).record(id, ok),
-  restore: async (rows) => (await adapter()).restore(rows),
+export const storage = {
+  all: async (): Promise<Progress[]> => isNative() ? (((await (await native()).query('SELECT * FROM progress')).values ?? []) as Progress[]) : table<Progress>('progress').toArray(),
+  record: async (questionId: string, ok: boolean) => {
+    if (isNative()) {
+      await (await native()).run('INSERT INTO progress VALUES (?,?,?) ON CONFLICT(questionId) DO UPDATE SET correct = correct + excluded.correct, wrong = wrong + excluded.wrong', [questionId, ok ? 1 : 0, ok ? 0 : 1]);
+      return;
+    }
+    await idb.transaction('rw', table('progress'), async () => {
+      const p = (await table<Progress>('progress').get(questionId)) ?? { questionId, correct: 0, wrong: 0 };
+      await table<Progress>('progress').put({ ...p, correct: p.correct + (ok ? 1 : 0), wrong: p.wrong + (ok ? 0 : 1) });
+    });
+  },
 };
+
+/** Restaura un respaldo completo en una sola transacción. */
+export async function restore(data: { [K in keyof Docs]: Docs[K][] } & { progress: Progress[] }) {
+  if (isNative()) {
+    const set = [...names.flatMap((c) => toDocs(c, data[c]).map((d) => docStatement(d))), ...data.progress.map(progressStatement)];
+    if (set.length) await (await native()).executeSet(set);
+    return;
+  }
+  await idb.transaction('rw', idb.tables, async () => {
+    for (const c of names) await table(c).bulkPut(data[c]);
+    await table('progress').bulkPut(data.progress);
+  });
+}

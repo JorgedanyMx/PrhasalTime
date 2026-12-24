@@ -1,6 +1,9 @@
-import { createEmptyCard, fsrs, type Card, type Grade } from 'ts-fsrs';
+import { createEmptyCard, fsrs, generatorParameters, type Card, type Grade } from 'ts-fsrs';
 
-const scheduler = fsrs();
+let scheduler = fsrs();
+export function configure(retention: number, maxDays: number) {
+  scheduler = fsrs(generatorParameters({ request_retention: retention, maximum_interval: maxDays }));
+}
 export interface Review { itemId: string; card: Card; isLeech: boolean }
 export const grades: [Grade, string][] = [[1, 'Otra vez'], [2, 'Difícil'], [3, 'Bien'], [4, 'Fácil']];
 

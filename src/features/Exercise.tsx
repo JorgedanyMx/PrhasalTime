@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { diff, grade } from '../core/linguistics/grade';
+import { tts } from '../core/tts/speak';
 import type { ExamQuestion } from '../types/schemas';
 
 export const btn = 'min-h-11 rounded-lg bg-slate-700 px-4';
@@ -10,6 +11,7 @@ export function Exercise({ q, say, onResult }: { q: ExamQuestion; say: (t: strin
   const [text, setText] = useState('');
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<ReturnType<typeof grade>>();
+  useEffect(() => () => void tts.stop(), []);
   const answer = q.acceptedAnswers[0] ?? '';
   const dictation = q.questionType === 'dictation', order = q.questionType === 'word-order';
   const tiles = answer.split(' ').map((w, id) => ({ w, id })).sort((a, b) => a.w.toLowerCase().localeCompare(b.w.toLowerCase()));
@@ -42,7 +44,7 @@ export function Exercise({ q, say, onResult }: { q: ExamQuestion; say: (t: strin
           <button className={btn}>Comprobar</button>
         </form>
       )}
-      {result && <p role="status">{result.ok ? '✅ Correcto.' : `❌ ${result.feedback ?? ''} Respuesta: ${answer}.`} {q.explanationEs}</p>}
+      {result && <p role="status" className="motion-safe:animate-[pop_.2s_ease-out]">{result.ok ? '✅ Correcto.' : `❌ ${result.feedback ?? ''} Respuesta: ${answer}.`} {q.explanationEs}</p>}
       {result && dictation && !result.ok && <p className="font-mono whitespace-pre-wrap">{diff(answer, text).map((m, i) => <span key={i} className={colors[m.type]}>{m.char}</span>)}</p>}
     </div>
   );

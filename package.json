@@ -11,12 +11,14 @@
   "typecheck": "tsc --noEmit",
   "test": "vitest run",
   "build": "tsc --noEmit && vite build",
-  "sync": "npm run build && cap sync"
+  "build:android": "tsc --noEmit && vite build --mode android",
+  "sync": "npm run build:android && cap sync"
  },
  "dependencies": {
   "@capacitor-community/sqlite": "8.1.1",
   "@capacitor-community/text-to-speech": "8.0.2",
   "@capacitor/android": "8.7.2",
+  "@capacitor/app": "8.1.3",
   "@capacitor/core": "8.7.2",
   "@capacitor/ios": "8.7.2",
   "dexie": "4.4.7",

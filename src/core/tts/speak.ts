@@ -4,15 +4,15 @@ import { chunk } from './chunk';
 
 export type Accent = 'en-US' | 'en-GB';
 export interface TTSProvider {
-  speak(text: string, rate: number, lang: Accent): Promise<void>;
+  speak(text: string, rate: number, lang: Accent, voice?: number): Promise<void>;
   stop(): Promise<void>;
 }
 
 const native: TTSProvider = {
   stop: () => TextToSpeech.stop().catch(() => undefined),
-  speak: async (text, rate, lang) => {
+  speak: async (text, rate, lang, voice) => {
     await native.stop();
-    await TextToSpeech.speak({ text, lang, rate });
+    await TextToSpeech.speak({ text, lang, rate, ...(voice !== undefined && voice >= 0 ? { voice } : {}) });
   },
 };
 

@@ -41,7 +41,7 @@ export function Online({ query, online, say }: { query: string; online: boolean;
         <button className={btn} onClick={() => say(e.lemma, 0.75)}>Escuchar</button>
         {isSaved
           ? <button className={btn} onClick={() => change(saved.remove(e.lemma))}>Eliminar</button>
-          : <button className={btn} onClick={() => change(saved.put(e))}>Guardar en local</button>}
+          : <button className={btn} onClick={() => change(saved.put([e]))}>Guardar en local</button>}
       </div>
     </article>
   );
