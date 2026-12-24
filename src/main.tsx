@@ -1,4 +1,4 @@
-import { StrictMode, useState } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { traps } from './data/seed/verbs';
 import { search } from './core/linguistics/search';
@@ -6,12 +6,24 @@ import { Practice } from './features/Practice';
 import { useOnline } from './hooks/useOnline';
 import { tts, type Accent } from './core/tts/speak';
 import { Online } from './features/Online';
+import { Editor } from './features/Editor';
+import { Data } from './features/Data';
 import './index.css';
 
 function App() {
   const [q, setQ] = useState('');
-  const [practice, setPractice] = useState(false);
+  const [tab, setTab] = useState('Buscar');
   const list = search(q);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'k') return;
+      e.preventDefault();
+      setTab('Buscar');
+      requestAnimationFrame(() => document.querySelector<HTMLInputElement>('[aria-label="Buscar"]')?.focus());
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [audioError, setAudioError] = useState('');
   const online = useOnline();
   const [accent, setAccent] = useState<Accent>(() => { try { return localStorage.getItem('accent') === 'en-GB' ? 'en-GB' : 'en-US'; } catch { return 'en-US'; } });
@@ -29,13 +41,13 @@ function App() {
     <main className="mx-auto min-h-dvh max-w-xl space-y-3 p-4">
       <h1 className="text-2xl font-bold">PhrasalFlow</h1>
       {audioError && <p role="alert" className="text-amber-300">{audioError}</p>}
-      <button className={btn} onClick={() => setPractice(!practice)}>{practice ? 'Ir al buscador' : 'Practicar'}</button>
+      <nav className="flex flex-wrap gap-2">{['Buscar', 'Practicar', 'Editor', 'Datos'].map((t) => <button key={t} aria-current={tab === t} className={`${btn} ${tab === t ? 'ring-2 ring-sky-400' : ''}`} onClick={() => setTab(t)}>{t}</button>)}</nav>
       <div className="flex gap-2">
         <button className={btn} onClick={toggleAccent}>Acento: {accent === 'en-US' ? 'US' : 'UK'}</button>
         <button className={btn} onClick={() => void tts.stop()}>Detener audio</button>
       </div>
       {!online && <p className="text-sm text-slate-400">Sin conexión.</p>}
-      {practice ? <Practice say={say} /> : (<>
+      {tab === 'Practicar' ? <Practice say={say} /> : tab === 'Editor' ? <Editor say={say} /> : tab === 'Datos' ? <Data /> : (<>
       <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar" placeholder="Busca en inglés o español" className="w-full rounded-lg bg-slate-800 p-3 text-base" />
       {list.length === 0 && <p>No hay resultados en esta versión de prueba.</p>}
       {list.map(({ lemma, es, formal, example: ex, separable: sep }) => {

@@ -1,2 +1,3 @@
 @import "tailwindcss";
 :root{color-scheme:dark}body{background:#0f172a;color:#f1f5f9}
+#root{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}

@@ -21,6 +21,9 @@ export async function openSqlite(previous: () => Promise<Progress[]>): Promise<S
   }
   return {
     all,
+    restore: async (rows) => {
+      if (rows.length) await db.executeSet(rows.map((p) => ({ statement: 'INSERT OR REPLACE INTO progress VALUES (?,?,?)', values: [p.questionId, p.correct, p.wrong] })));
+    },
     record: async (id, ok) => {
       await db.run('INSERT INTO progress VALUES (?,?,?) ON CONFLICT(questionId) DO UPDATE SET correct = correct + excluded.correct, wrong = wrong + excluded.wrong',
         [id, ok ? 1 : 0, ok ? 0 : 1]);
