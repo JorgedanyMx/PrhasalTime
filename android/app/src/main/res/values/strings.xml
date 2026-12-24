@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">PhrasalFlow</string>
+    <string name="title_activity_main">PhrasalFlow</string>
+    <string name="package_name">com.phrasalflow.app</string>
+    <string name="custom_url_scheme">com.phrasalflow.app</string>
+</resources>
