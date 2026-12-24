@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import Dexie, { type Table } from 'dexie';
+import type { OnlineEntry } from '../lookup/online';
 
 export interface Progress { questionId: string; correct: number; wrong: number }
 export interface StorageAdapter {
@@ -9,6 +10,13 @@ export interface StorageAdapter {
 
 const db = new Dexie('phrasalflow') as Dexie & { progress: Table<Progress, string> };
 db.version(1).stores({ progress: 'questionId' });
+db.version(2).stores({ saved: 'lemma' });
+const savedTable = () => db.table<OnlineEntry, string>('saved');
+export const saved = {
+  all: () => savedTable().toArray(),
+  put: (e: OnlineEntry) => savedTable().put(e),
+  remove: (lemma: string) => savedTable().delete(lemma),
+};
 
 const web: StorageAdapter = {
   all: () => db.progress.toArray(),
