@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Play, RotateCcw, Volume2 } from 'lucide-react';
-import { questions } from '../data/seed/questions';
+import { baseQuestions as questions } from '../core/io/content';
 import { verbs } from '../data/seed/verbs';
 import { examples } from '../data/seed/examples';
 import { custom, log, reviews, storage } from '../core/storage/progress';

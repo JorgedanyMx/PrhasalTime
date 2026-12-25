@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import bundled from '../../../packs/content.json';
 import { create } from 'zustand';
 import { verbs, traps } from '../../data/seed/verbs';
 import { examples } from '../../data/seed/examples';
@@ -25,7 +26,22 @@ export function toQuestions(c: z.infer<typeof Content>): ExamQuestion[] {
     source: 'official_pack', packId: CONTENT_ID, createdAt: now, updatedAt: now }));
 }
 
-// Copia de lo que trae el APK, para poder volver a ello.
+function merge(list: ContentVerb[]) {
+  for (const v of list) {
+    const item = { lemma: v.lemma, es: v.es, formal: v.formal, example: v.example, separable: v.separable };
+    const i = verbs.findIndex((x) => x.lemma === v.lemma);
+    if (i < 0) verbs.push(item); else verbs[i] = item;
+    if (v.trap) traps[v.lemma] = v.trap;
+    examples[v.lemma] = { first: v.exampleEs, more: v.examples };
+    const old = extra[v.lemma];
+    extra[v.lemma] = { ipa: v.ipa || old?.ipa || '', meaning: old?.meaning, en: old?.en, es: old?.es };
+  }
+}
+
+// El APK trae content.json incluido; "de fábrica" es eso.
+const factory = Content.parse(bundled);
+merge(factory.verbs);
+export const baseQuestions = toQuestions(factory);
 const base = { verbs: [...verbs], traps: { ...traps }, examples: { ...examples }, extra: { ...extra } };
 export const useContent = create<{ revision: number }>()(() => ({ revision: 0 }));
 
@@ -36,15 +52,7 @@ export function applyVerbs(list: ContentVerb[] = []) {
     for (const k of Object.keys(target)) delete (target as Record<string, unknown>)[k];
     Object.assign(target, original);
   }
-  for (const v of list) {
-    const item = { lemma: v.lemma, es: v.es, formal: v.formal, example: v.example, separable: v.separable };
-    const i = verbs.findIndex((x) => x.lemma === v.lemma);
-    if (i < 0) verbs.push(item); else verbs[i] = item;
-    if (v.trap) traps[v.lemma] = v.trap;
-    examples[v.lemma] = { first: v.exampleEs, more: v.examples };
-    const old = extra[v.lemma];
-    extra[v.lemma] = { ipa: v.ipa || old?.ipa || '', meaning: old?.meaning, en: old?.en, es: old?.es };
-  }
+  merge(list);
   useContent.setState((x) => ({ revision: x.revision + 1 }));
 }
 

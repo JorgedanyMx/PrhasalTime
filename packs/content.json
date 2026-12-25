@@ -1,5 +1,5 @@
 {
- "version": "2",
+ "version": "3",
  "verbs": [
   {
    "lemma": "put off",
@@ -738,7 +738,8 @@
      "Don’t make up excuses.",
      "No inventes excusas."
     ]
-   ]
+   ],
+   "trap": "También es maquillaje: “make-up”."
   },
   {
    "lemma": "throw away",
@@ -757,7 +758,8 @@
      "I never throw away books.",
      "Nunca tiro libros."
     ]
-   ]
+   ],
+   "trap": "Si separas con pronombre: “throw it away”."
   },
   {
    "lemma": "keep up with",
@@ -776,7 +778,8 @@
      "Try to keep up with us.",
      "Intenta seguirnos el paso."
     ]
-   ]
+   ],
+   "trap": "No confundir con “catch up with” (alcanzar)."
   },
   {
    "lemma": "stick to",
@@ -795,7 +798,8 @@
      "We must stick to the budget.",
      "Debemos ceñirnos al presupuesto."
     ]
-   ]
+   ],
+   "trap": "No es “pegar”: es mantenerse fiel."
   },
   {
    "lemma": "stand for",
@@ -814,7 +818,8 @@
      "I stand for equal rights.",
      "Defiendo la igualdad de derechos."
     ]
-   ]
+   ],
+   "trap": "No es “pararse por”: es significar o defender."
   },
   {
    "lemma": "stand out",
@@ -833,7 +838,8 @@
      "One candidate stood out.",
      "Un candidato destacó."
     ]
-   ]
+   ],
+   "trap": "No confundir con “outstanding”, su adjetivo."
   },
   {
    "lemma": "sit down",
@@ -852,7 +858,8 @@
      "Sit down and relax.",
      "Siéntate y relájate."
     ]
-   ]
+   ],
+   "trap": "No digas “sit yourself” en contextos formales."
   },
   {
    "lemma": "write down",
@@ -871,7 +878,8 @@
      "Please write it down.",
      "Anótalo, por favor."
     ]
-   ]
+   ],
+   "trap": "“Write me” es escríbeme; anotar es “write down”."
   },
   {
    "lemma": "hang out",
@@ -890,7 +898,8 @@
      "Teens hang out at malls.",
      "Los adolescentes pasan el rato en centros comerciales."
     ]
-   ]
+   ],
+   "trap": "Informal; no uses “hang out” en un correo formal."
   },
   {
    "lemma": "hang up",
@@ -909,7 +918,8 @@
      "I have to hang up now.",
      "Tengo que colgar ya."
     ]
-   ]
+   ],
+   "trap": "“Hang up on someone” es colgarle a propósito."
   },
   {
    "lemma": "leave out",
@@ -928,7 +938,8 @@
      "We can leave out this part.",
      "Podemos omitir esta parte."
     ]
-   ]
+   ],
+   "trap": "No confundir con “leave” (irse)."
   },
   {
    "lemma": "think over",
@@ -947,7 +958,8 @@
      "She thought the offer over.",
      "Meditó la oferta."
     ]
-   ]
+   ],
+   "trap": "Con pronombre va en medio: “think it over”."
   },
   {
    "lemma": "speak up",
@@ -966,7 +978,8 @@
      "Speak up if you disagree.",
      "Di algo si no estás de acuerdo."
     ]
-   ]
+   ],
+   "trap": "No es “hablar arriba”: es alzar la voz."
   },
   {
    "lemma": "hear from",
@@ -985,7 +998,8 @@
      "We never heard from him.",
      "Nunca supimos de él."
     ]
-   ]
+   ],
+   "trap": "“Hear of” es saber que algo existe."
   },
   {
    "lemma": "fall apart",
@@ -1004,7 +1018,8 @@
      "Old books fall apart easily.",
      "Los libros viejos se deshacen fácilmente."
     ]
-   ]
+   ],
+   "trap": "No es “caer aparte”: es romperse en pedazos."
   },
   {
    "lemma": "catch up",
@@ -1023,7 +1038,8 @@
      "I need to catch up on sleep.",
      "Necesito recuperar sueño."
     ]
-   ]
+   ],
+   "trap": "Con persona: “catch up with her”."
   },
   {
    "lemma": "blow up",
@@ -1042,7 +1058,8 @@
      "Don’t blow up at me.",
      "No me grites."
     ]
-   ]
+   ],
+   "trap": "También ampliar una foto."
   },
   {
    "lemma": "get up",
@@ -1061,7 +1078,8 @@
      "Get up and stretch.",
      "Levántate y estírate."
     ]
-   ]
+   ],
+   "trap": "“Wake up” es despertar; “get up” es levantarse."
   },
   {
    "lemma": "get over",
@@ -1080,7 +1098,8 @@
      "You’ll get over him.",
      "Lo superarás."
     ]
-   ]
+   ],
+   "trap": "No es “terminar”: eso es “get over with”."
   },
   {
    "lemma": "get by",
@@ -1099,7 +1118,8 @@
      "How do you get by?",
      "¿Cómo te las arreglas?"
     ]
-   ]
+   ],
+   "trap": "No confundir con “get past” (pasar de largo)."
   },
   {
    "lemma": "pay back",
@@ -1118,7 +1138,8 @@
      "Did you pay her back?",
      "¿Le devolviste el dinero?"
     ]
-   ]
+   ],
+   "trap": "La persona va en medio: “pay him back”."
   },
   {
    "lemma": "sell out",
@@ -1137,7 +1158,8 @@
      "Shows often sell out.",
      "Los espectáculos suelen agotarse."
     ]
-   ]
+   ],
+   "trap": "También “venderse” (traicionar principios)."
   },
   {
    "lemma": "wake up",
@@ -1156,7 +1178,8 @@
      "The noise woke up the baby.",
      "El ruido despertó al bebé."
     ]
-   ]
+   ],
+   "trap": "No digas “wake up me”: es “wake me up”."
   },
   {
    "lemma": "grow up",
@@ -1175,7 +1198,8 @@
      "Please grow up.",
      "Madura, por favor."
     ]
-   ]
+   ],
+   "trap": "Para plantas o cifras usa “grow”, sin “up”."
   },
   {
    "lemma": "shut down",
@@ -1194,7 +1218,8 @@
      "They shut down the website.",
      "Cerraron el sitio web."
     ]
-   ]
+   ],
+   "trap": "“Shut up” es callarse y suena grosero."
   },
   {
    "lemma": "let down",
@@ -1213,7 +1238,8 @@
      "I feel let down.",
      "Me siento decepcionado."
     ]
-   ]
+   ],
+   "trap": "No es “dejar abajo”: es fallarle a alguien."
   },
   {
    "lemma": "wear out",
@@ -1232,7 +1258,8 @@
      "Running wears out shoes.",
      "Correr desgasta el calzado."
     ]
-   ]
+   ],
+   "trap": "“Worn out” significa agotado."
   },
   {
    "lemma": "check in",
@@ -1251,7 +1278,8 @@
      "Where do I check in?",
      "¿Dónde me registro?"
     ]
-   ]
+   ],
+   "trap": "Como sustantivo: “check-in”."
   },
   {
    "lemma": "check out",
@@ -1270,7 +1298,8 @@
      "Guests must check out early.",
      "Los huéspedes deben salir temprano."
     ]
-   ]
+   ],
+   "trap": "Informal: “check this out” = mira esto."
   },
   {
    "lemma": "back up",
@@ -1289,7 +1318,8 @@
      "I backed up the photos.",
      "Respaldé las fotos."
     ]
-   ]
+   ],
+   "trap": "Como sustantivo: “backup”."
   },
   {
    "lemma": "sort out",
@@ -1308,7 +1338,8 @@
      "Can you sort out this mess?",
      "¿Puedes arreglar este lío?"
     ]
-   ]
+   ],
+   "trap": "Muy común en inglés británico."
   },
   {
    "lemma": "calm down",
@@ -1327,7 +1358,8 @@
      "He soon calmed down.",
      "Pronto se calmó."
     ]
-   ]
+   ],
+   "trap": "No digas “calm yourself down” en tono neutro."
   },
   {
    "lemma": "deal with",
@@ -1346,7 +1378,8 @@
      "How do you deal with stress?",
      "¿Cómo manejas el estrés?"
     ]
-   ]
+   ],
+   "trap": "No es “negociar con”, que sería “deal” en negocios."
   },
   {
    "lemma": "end up",
@@ -1365,7 +1398,8 @@
      "I ended up paying.",
      "Acabé pagando yo."
     ]
-   ]
+   ],
+   "trap": "Le sigue -ing: “end up paying”."
   },
   {
    "lemma": "hand in",
@@ -1384,7 +1418,8 @@
      "Did you hand it in?",
      "¿Lo entregaste?"
     ]
-   ]
+   ],
+   "trap": "“Hand in” es entregar al responsable."
   },
   {
    "lemma": "hand out",
@@ -1403,7 +1438,8 @@
      "She is handing out flyers.",
      "Está repartiendo volantes."
     ]
-   ]
+   ],
+   "trap": "Como sustantivo: “handout” (folleto)."
   },
   {
    "lemma": "try on",
@@ -1422,7 +1458,8 @@
      "Try on these shoes.",
      "Pruébate estos zapatos."
     ]
-   ]
+   ],
+   "trap": "Para comida se usa “try”, sin “on”."
   },
   {
    "lemma": "look up",
@@ -1441,7 +1478,8 @@
      "Can you look up his number?",
      "¿Puedes buscar su número?"
     ]
-   ]
+   ],
+   "trap": "“Look up to” significa admirar."
   },
   {
    "lemma": "come back",
@@ -1460,7 +1498,8 @@
      "I’ll come back after lunch.",
      "Volveré después de comer."
     ]
-   ]
+   ],
+   "trap": "No uses “return back”: es redundante."
   },
   {
    "lemma": "call back",
@@ -1479,7 +1518,8 @@
      "Please call me back today.",
      "Llámame hoy, por favor."
     ]
-   ]
+   ],
+   "trap": "“Call again” es volver a llamar."
   },
   {
    "lemma": "cheer up",
@@ -1498,7 +1538,8 @@
      "We tried to cheer him up.",
      "Intentamos animarlo."
     ]
-   ]
+   ],
+   "trap": "No es aplaudir: eso es “cheer”."
   },
   {
    "lemma": "clean up",
@@ -1517,7 +1558,8 @@
      "Who will clean it up?",
      "¿Quién lo limpiará?"
     ]
-   ]
+   ],
+   "trap": "El objeto pronominal va en medio."
   },
   {
    "lemma": "drop out",
@@ -1536,7 +1578,8 @@
      "Two runners dropped out.",
      "Dos corredores abandonaron."
     ]
-   ]
+   ],
+   "trap": "Como sustantivo: “dropout”."
   }
  ],
  "questions": [
