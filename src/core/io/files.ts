@@ -1,8 +1,8 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
-import { custom, log, onChange, reviews, saved, storage } from '../storage/progress';
+import { custom, log, notes, onChange, reviews, saved, storage } from '../storage/progress';
 
-export const backupJson = async () => JSON.stringify({ questions: await custom.all(), saved: await saved.all(), progress: await storage.all(), reviews: await reviews.all(), log: await log.all() });
+export const backupJson = async () => JSON.stringify({ questions: await custom.all(), saved: await saved.all(), progress: await storage.all(), reviews: await reviews.all(), log: await log.all(), notes: await notes.all() });
 
 const SaveAs = registerPlugin<{ save(o: { name: string; data: string; mime: string }): Promise<void> }>('SaveAs');
 

@@ -16,6 +16,8 @@ import { VoiceSettings } from './features/VoiceSettings';
 import { configure } from './core/fsrs/schedule';
 import { startAutoBackup } from './core/io/files';
 import { Mosaic } from './features/Mosaic';
+import { useNotes } from './stores/notes';
+import { Packs } from './features/Packs';
 import { VerbCard } from './features/VerbCard';
 import { ArrowLeft, Play, Volume2 } from 'lucide-react';
 import { Picker } from './features/Picker';
@@ -26,15 +28,17 @@ const icons = [GraduationCap, Search, Library, PlusCircle, Settings];
 
 export function App() {
   const { tab, detail, go, open } = useUi();
-  const { accent, goal, setAccent, setGoal, voice, speed, retention, maxDays, onboarded, update } = useSettings();
+  const { accent, goal, setAccent, setGoal, voice, speed, retention, maxDays, onboarded, update, palette } = useSettings();
+  useEffect(() => { document.documentElement.dataset.palette = palette; }, [palette]);
   configure(retention, maxDays);
   const [particle, setParticle] = useState('');
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('todos');
-  const [section, setSection] = useState<'General' | 'Progreso'>('General');
+  const [section, setSection] = useState<'General' | 'Progreso' | 'Paquetes'>('General');
   const [typing, setTyping] = useState(false);
   const [audioError, setAudioError] = useState('');
   const online = useOnline();
+  const noteMap = useNotes((s) => s.map);
   const say = (text: string, rate: number) => {
     setAudioError('');
     tts.speak(text, rate * speed, accent, voice).catch(() => setAudioError('No se pudo reproducir. Revisa que haya una voz en inglés instalada.'));
@@ -51,9 +55,10 @@ export function App() {
     ];
     return () => handles.forEach((h) => void h.then((x) => x.remove()));
   }, []);
+  useEffect(() => { void useNotes.getState().load(); }, [tab]);
   useEffect(() => { void tts.stop(); setAudioError(''); window.scrollTo(0, 0); }, [tab, detail]);
 
-  const shown = verbs.filter((v) => filter === 'todos' || v.separable === (filter === 'separables')).filter((v) => !particle || v.lemma.split(' ').includes(particle));
+  const shown = verbs.filter((v) => filter === 'todos' || (filter === 'favoritos' ? noteMap[v.lemma]?.fav : v.separable === (filter === 'separables'))).filter((v) => !particle || v.lemma.split(' ').includes(particle));
   const particles = [...new Set(verbs.flatMap((v) => v.lemma.split(' ').slice(1)))].sort();
   const selected = verbs.find((v) => v.lemma === detail);
   // Con el teclado abierto se oculta la barra para dejar libre el botón de acción.
@@ -94,7 +99,7 @@ export function App() {
           </>
         ) : (
           <>
-            <Picker label="Filtro" value={filter} onChange={setFilter} options={[['todos', 'Todos'], ['separables', 'Separables'], ['otros', 'No separables']]} />
+            <Picker label="Filtro" value={filter} onChange={setFilter} options={[['todos', 'Todos'], ['separables', 'Separables'], ['otros', 'No separables'], ['favoritos', 'Favoritos']]} />
             <Picker label="Partícula" value={particle} onChange={setParticle} options={[['', 'Todas'], ...particles.map((x): [string, string] => [x, x])]} />
             <Online query="" online={online} say={say} />
             {shown.map((v) => <button key={v.lemma} className="block min-h-12 w-full rounded-xl bg-slate-800 p-3 text-left" onClick={() => open(v.lemma)}><b>{v.lemma}</b> <span className="text-slate-400">{v.es}</span></button>)}
@@ -103,12 +108,14 @@ export function App() {
         {tab === 'Crear' && <Editor say={say} />}
         {tab === 'Ajustes' && (
           <>
-            <div className="grid grid-cols-2 gap-3">{(['General', 'Progreso'] as const).map((x) => <button key={x} aria-pressed={section === x} className={`retro min-h-12 text-xl ${section === x ? 'bg-ink text-cream' : 'bg-slate-800'}`} onClick={() => setSection(x)}>{x}</button>)}</div>
+            <div className="grid grid-cols-3 gap-2">{(['General', 'Progreso', 'Paquetes'] as const).map((x) => <button key={x} aria-pressed={section === x} className={`retro min-h-12 text-xl ${section === x ? 'bg-ink text-cream' : 'bg-slate-800'}`} onClick={() => setSection(x)}>{x}</button>)}</div>
           </>
         )}
         {tab === 'Ajustes' && section === 'Progreso' && <Data />}
+        {tab === 'Ajustes' && section === 'Paquetes' && <Packs />}
         {tab === 'Ajustes' && section === 'General' && (
           <>
+            <Picker label="Color pastel" value={palette} onChange={(palette) => update({ palette })} options={[['coral', 'Coral'], ['lavanda', 'Lavanda'], ['menta', 'Menta'], ['cielo', 'Cielo']]} />
             <Picker label="Acento" value={accent} onChange={(a) => { setAccent(a); update({ voice: -1 }); }} options={[['en-US', 'Inglés de Estados Unidos'], ['en-GB', 'Inglés británico']]} />
             <IconButton icon={Volume2} label="Probar voz" onClick={() => say('I look forward to hearing from you.', 1)} />
             <Picker label="Meta diaria" value={goal} onChange={setGoal} options={[10, 20, 30, 40, 50].map((g): [number, string] => [g, `${g} ejercicios`])} />

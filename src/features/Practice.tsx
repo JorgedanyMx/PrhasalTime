@@ -10,6 +10,8 @@ import { dayOf, streak, type LogEntry } from '../core/fsrs/stats';
 import type { ExamQuestion } from '../types/schemas';
 import { useSettings } from '../stores/settings';
 import { useUi } from '../stores/ui';
+import { linked, units } from '../core/linguistics/units';
+import { packs } from '../core/storage/progress';
 import { Wheel } from './Wheel';
 import { IconButton } from './IconButton';
 import { Exercise, btn } from './Exercise';
@@ -36,11 +38,17 @@ export function Practice({ say }: { say: Say }) {
   const fail = () => setError('No se pudo guardar o leer el progreso.');
 
   useEffect(() => {
-    Promise.all([custom.all(), reviews.all(), log.all()]).then(([mine, saved, entries]) => {
-      setAll([...mine, ...questions]); setCards(Object.fromEntries(saved.map((r) => [r.itemId, r]))); setHistory(entries);
+    Promise.all([custom.all(), reviews.all(), log.all(), packs.all()]).then(([mine, saved, entries, installed]) => {
+      setAll([...mine, ...installed.flatMap((p) => p.questions), ...questions]); setCards(Object.fromEntries(saved.map((r) => [r.itemId, r]))); setHistory(entries);
     }).catch(fail);
   }, []);
 
+  const { ids, verb } = useUi();
+  useEffect(() => {
+    if (detail !== 'unidad') return;
+    setList(pick(all.filter((q) => ids.includes(q.id) || q.linkedVerbIds.includes(verb)), () => undefined));
+    setI(0); setResult(undefined); setEarned(0); setMult(1); setStep('exam');
+  }, [detail, ids, verb, all]);
   const today = history.filter((h) => h.day === dayOf()).length;
   const xp = history.reduce((n, h) => n + (h.xp ?? (h.ok ? 10 : 2)), 0);
   const due = (id: string) => cards[id] ? new Date(cards[id].card.due).getTime() : undefined;
@@ -91,6 +99,20 @@ export function Practice({ say }: { say: Say }) {
             </div>
           );
         })}
+        <h2 className="text-xl">Ruta</h2>
+        <ol className="space-y-3">
+          {units.map(([name, verbs_], n) => {
+            const qs = linked(verbs_), done = qs.filter((id) => cards[id]).length;
+            return (
+              <li key={name}>
+                <button className="retro flex w-full items-center gap-3 bg-slate-800 p-3 text-left" onClick={() => useUi.getState().practice(qs)}>
+                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-xl text-cream">{n + 1}</span>
+                  <span className="flex-1"><b>{name}</b><small className="block">{verbs_.join(', ')}</small><progress className="w-full" value={done} max={qs.length} /></span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
         {error && <p role="alert">{error}</p>}
       </section>
     );
@@ -125,6 +147,7 @@ export function Practice({ say }: { say: Say }) {
             : <IconButton icon={Check} label="Aceptar" className="mx-auto" onClick={accept} />)}
         </div>
       )}
+      {step === 'exam' && !q && <p>Este verbo aún no tiene ejercicios. Crea uno en Crear.</p>}
       {step === 'end' && (
         <>
           <p className="font-toon text-center text-4xl text-particle">{free ? '¡Práctica completa!' : `+${earned} XP`}</p>

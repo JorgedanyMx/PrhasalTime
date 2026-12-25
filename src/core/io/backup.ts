@@ -14,8 +14,10 @@ export const Review = z.object({ itemId: s, isLeech: z.boolean(), card: z.object
   learning_steps: int, reps: int, lapses: int, state: z.number().int().min(0).max(3) }) });
 export const Log = z.object({ id: s, day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), exam: s, ok: z.boolean(), xp: int.optional() });
 
+export const Note = z.object({ lemma: s, fav: z.boolean(), text: z.string() });
+
 const Backup = z.object({ questions: z.array(z.unknown()).default([]), saved: z.array(z.unknown()).default([]),
-  progress: z.array(z.unknown()).default([]), reviews: z.array(z.unknown()).default([]), log: z.array(z.unknown()).default([]) });
+  progress: z.array(z.unknown()).default([]), reviews: z.array(z.unknown()).default([]), log: z.array(z.unknown()).default([]), notes: z.array(z.unknown()).default([]) });
 
 /** Valida cada fila del respaldo antes de escribir nada. */
 export function parseBackup(text: string) {
@@ -30,5 +32,5 @@ export function parseBackup(text: string) {
     });
   }
   return { questions: data.questions, errors, saved: rows('Verbos', Saved, data.saved), progress: rows('Progreso', Progress, data.progress),
-    reviews: rows('Repasos', Review, data.reviews), log: rows('Historial', Log, data.log) };
+    reviews: rows('Repasos', Review, data.reviews), log: rows('Historial', Log, data.log), notes: rows('Notas', Note, data.notes) };
 }

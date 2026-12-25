@@ -7,8 +7,10 @@ import type { LogEntry } from '../fsrs/stats';
 import { docStatement, openSqlite, progressStatement, type Doc } from './sqlite';
 
 export interface Progress { questionId: string; correct: number; wrong: number }
-interface Docs { custom: ExamQuestion; saved: OnlineEntry; review: Review; log: LogEntry }
-const keys = { custom: 'id', saved: 'lemma', review: 'itemId', log: 'id' } as const;
+export interface Note { lemma: string; fav: boolean; text: string }
+export interface Pack { id: string; version: string; questions: ExamQuestion[] }
+interface Docs { pack: Pack; note: Note; custom: ExamQuestion; saved: OnlineEntry; review: Review; log: LogEntry }
+const keys = { custom: 'id', saved: 'lemma', review: 'itemId', log: 'id', note: 'lemma', pack: 'id' } as const;
 const names = Object.keys(keys) as (keyof Docs)[];
 
 // IndexedDB: base real solo en el navegador; en Android se lee una vez para migrar.
@@ -17,6 +19,8 @@ idb.version(1).stores({ progress: 'questionId' });
 idb.version(2).stores({ saved: 'lemma' });
 idb.version(3).stores({ custom: 'id' });
 idb.version(4).stores({ review: 'itemId', log: 'id' });
+idb.version(5).stores({ note: 'lemma' });
+idb.version(6).stores({ pack: 'id' });
 const table = <T>(name: string) => idb.table(name) as Table<T, string>;
 const idOf = <K extends keyof Docs>(c: K, v: Docs[K]) => String((v as unknown as Record<string, unknown>)[keys[c]]);
 const toDocs = <K extends keyof Docs>(c: K, list: Docs[K][]): Doc[] => list.map((value) => ({ collection: c, id: idOf(c, value), value }));
@@ -54,7 +58,7 @@ function collection<K extends keyof Docs>(c: K) {
     },
   };
 }
-export const custom = collection('custom'), saved = collection('saved'), reviews = collection('review'), log = collection('log');
+export const custom = collection('custom'), saved = collection('saved'), reviews = collection('review'), log = collection('log'), notes = collection('note'), packs = collection('pack');
 
 export const storage = {
   all: async (): Promise<Progress[]> => isNative() ? (((await (await native()).query('SELECT * FROM progress')).values ?? []) as Progress[]) : table<Progress>('progress').toArray(),
@@ -72,15 +76,15 @@ export const storage = {
 };
 
 /** Restaura un respaldo completo en una sola transacción. */
-export async function restore(data: { [K in keyof Docs]: Docs[K][] } & { progress: Progress[] }) {
+export async function restore(data: { [K in Exclude<keyof Docs, 'pack'>]: Docs[K][] } & { progress: Progress[] }) {
   if (isNative()) {
-    const set = [...names.flatMap((c) => toDocs(c, data[c]).map((d) => docStatement(d))), ...data.progress.map(progressStatement)];
+    const set = [...names.flatMap((c) => toDocs(c, c === 'pack' ? [] : data[c]).map((d) => docStatement(d))), ...data.progress.map(progressStatement)];
     if (set.length) await (await native()).executeSet(set);
     changed();
     return;
   }
   await idb.transaction('rw', idb.tables, async () => {
-    for (const c of names) await table(c).bulkPut(data[c]);
+    for (const c of names) if (c !== 'pack') await table(c).bulkPut(data[c]);
     await table('progress').bulkPut(data.progress);
   });
 }

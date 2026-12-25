@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { lookup, type OnlineEntry } from '../core/lookup/online';
 import { normalize } from '../core/linguistics/search';
 import { Download, Globe, Trash2, Volume2 } from 'lucide-react';
+import { NoteBox } from './NoteBox';
 import { IconButton } from './IconButton';
 import { saved } from '../core/storage/progress';
 
@@ -38,6 +39,7 @@ export function Online({ query, online, say }: { query: string; online: boolean;
       <ol className="list-decimal space-y-1 pl-5">{e.senses.map((s, i) => <li key={i}>{s.definition}{s.example && <em className="block text-slate-400">{s.example}</em>}</li>)}</ol>
       {e.sentences.map((s) => <p key={s.id} className="text-sm">{s.en} <span className="text-slate-400">{s.es}</span> <a className="underline" href={`https://tatoeba.org/es/sentences/show/${s.id}`} target="_blank" rel="noreferrer">Tatoeba, CC BY 2.0 FR</a></p>)}
       <p className="text-xs text-slate-400">Fuente: <a className="underline" href={e.url} target="_blank" rel="noreferrer">Wiktionary</a> (CC BY-SA 4.0) vía <a className="underline" href="https://freedictionaryapi.com" target="_blank" rel="noreferrer">FreeDictionaryAPI.com</a></p>
+      {isSaved && <NoteBox lemma={e.lemma} />}
       <div className="flex gap-2">
         <IconButton icon={Volume2} label="Escuchar" onClick={() => say(e.lemma, 0.75)} />
         {isSaved

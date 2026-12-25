@@ -1,0 +1,11 @@
+id,questionType,examFramework,cefrLevel,promptEs,acceptedAnswers,options,keyword,explanationEs
+w1,open-cloze,toeic,B2,Let’s set ___ a meeting.,up,,,Set up = organizar.
+w2,open-cloze,toeic,B2,Please fill ___ this expense form.,out;in,,,Fill out = rellenar.
+w3,mcq-cloze,toeic,B2,She will ___ over the project.,take,take;get;make,,Take over = asumir.
+w4,mcq-cloze,toeic,B2,We must cut down ___ costs.,on,on;in;of,,Cut down on = reducir.
+w5,open-cloze,toeic,B2,Can you look ___ this complaint?,into,,,Look into = investigar.
+w6,context-comprehension,toeic,B2,“We’ll carry out an audit.” They will…,perform it,perform it;delay it;cancel it,,Carry out = realizar.
+w7,dictation,toeic,B2,Dictado,Please point out any errors,,,Point out = señalar.
+w8,word-order,toeic,B2,off / They / the / called / launch,They called off the launch,,,Call off = cancelar.
+w9,open-cloze,toeic,B2,He came up ___ a new plan.,with,,,Come up with = idear.
+w10,mcq-cloze,toeic,B2,We have run ___ of envelopes.,out,out;off;up,,Run out of = quedarse sin.

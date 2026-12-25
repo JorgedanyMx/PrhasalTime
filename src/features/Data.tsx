@@ -23,7 +23,7 @@ export function Data() {
     if (!text.trim().startsWith('{')) { setCsv(text); return `${file.name}: revisa la hoja e importa.`; }
     // Un respaldo JSON se aplica al momento.
     const data = parseBackup(text), q = validate(data.questions);
-    await restore({ custom: q.valid, saved: data.saved, review: data.reviews, log: data.log, progress: data.progress });
+    await restore({ custom: q.valid, saved: data.saved, review: data.reviews, log: data.log, progress: data.progress, note: data.notes });
     const bad = q.errors.length + data.errors.length;
     return `Respaldo cargado: ${q.valid.length} ejercicios, ${data.saved.length} verbos, ${data.log.length} respuestas${bad ? `, ${bad} filas con errores` : ''}.`;
   }
@@ -43,7 +43,7 @@ export function Data() {
           <button className={`${tool} bg-slate-700`} onClick={() => { const r = fromCsv(csv); setRows({ rows: parseCsv(toCsv(r.valid)), errors: r.errors }); open('hoja'); }}><Table aria-hidden />Ver hoja</button>
           <button className={`${tool} bg-slate-700`} onClick={() => run(async () => {
             const r = fromCsv(csv);
-            await restore({ custom: r.valid, saved: [], review: [], log: [], progress: [] });
+            await restore({ custom: r.valid, saved: [], review: [], log: [], progress: [], note: [] });
             setCsv('');
             return `${r.valid.length} ejercicios importados, ${r.errors.length} errores.`;
           })}><Upload aria-hidden />Importar CSV</button>

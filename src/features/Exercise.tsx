@@ -5,7 +5,7 @@ import { diff, grade } from '../core/linguistics/grade';
 import { tts } from '../core/tts/speak';
 import type { ExamQuestion } from '../types/schemas';
 
-export const btn = 'min-h-11 rounded-lg bg-slate-700 px-4';
+export const btn = 'min-h-12 rounded-full border-2 border-ink bg-cream px-5 font-bold text-ink';
 export const field = 'retro w-full bg-white p-3 text-base text-black';
 const colors = { ok: 'text-object', missing: 'bg-amber-200', extra: 'bg-red-200 line-through', wrong: 'bg-red-200' };
 

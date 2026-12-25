@@ -1,0 +1,11 @@
+id,questionType,examFramework,cefrLevel,promptEs,acceptedAnswers,options,keyword,explanationEs
+d1,open-cloze,general,B1,Turn ___ the lights before you leave.,off,,,Turn off = apagar.
+d2,mcq-cloze,general,B1,Can you pick me ___ at eight?,up,up;on;in,,Pick up = recoger.
+d3,open-cloze,general,B1,Take ___ your shoes.,off,,,Take off = quitarse.
+d4,mcq-cloze,general,B1,I work ___ three times a week.,out,out;up;on,,Work out = hacer ejercicio.
+d5,word-order,general,B1,on / Hold / a / second,Hold on a second,,,Hold on = esperar.
+d6,dictation,general,B1,Dictado,My car broke down again,,,Break down = averiarse.
+d7,open-cloze,general,B1,I get along ___ my neighbours.,with,,,Get along with = llevarse bien.
+d8,word-order,general,B1,up / He / late / showed,He showed up late,,,Show up = presentarse.
+d9,mcq-cloze,general,B1,Who looks ___ your children?,after,after;for;at,,Look after = cuidar.
+d10,open-cloze,general,B1,Don’t give ___ now.,up,,,Give up = rendirse.
