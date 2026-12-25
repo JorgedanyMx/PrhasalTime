@@ -11,9 +11,8 @@ import type { ExamQuestion } from '../types/schemas';
 import { useSettings } from '../stores/settings';
 import { useUi } from '../stores/ui';
 import { linked, units } from '../core/linguistics/units';
-import { packs } from '../core/storage/progress';
+import { packs, routes, type Route } from '../core/storage/progress';
 import { Tile } from './Mosaic';
-import { Wheel } from './Wheel';
 import { IconButton } from './IconButton';
 import { Exercise, btn } from './Exercise';
 
@@ -21,7 +20,7 @@ const big = `${btn} font-toon flex min-h-14 w-full items-center justify-center g
 type Say = (text: string, rate: number) => void;
 
 export function Practice({ say }: { say: Say }) {
-  const { goal, update } = useSettings();
+  const { goal } = useSettings();
   const { detail, open, back } = useUi();
   const [history, setHistory] = useState<LogEntry[]>([]);
   const [cards, setCards] = useState<Record<string, Review>>({});
@@ -47,6 +46,8 @@ export function Practice({ say }: { say: Say }) {
   }, []);
 
   const { ids, verb } = useUi();
+  const [paths, setPaths] = useState<Route[]>([]);
+  useEffect(() => { routes.all().then(setPaths).catch(() => setError('No se pudieron leer tus rutas.')); }, []);
   useEffect(() => {
     if (detail !== 'unidad') return;
     setList(pick(all.filter((q) => ids.includes(q.id) || q.linkedVerbIds.includes(verb)), () => undefined));
@@ -89,7 +90,6 @@ export function Practice({ say }: { say: Say }) {
     return (
       <section className="space-y-4">
         <p className="font-toon text-center text-xl">🔥 {streak(history.map((h) => h.day))} · {xp} XP · {today}/{goal} · x{bonus(today, goal)}</p>
-        <Wheel value={goal} onChange={(v) => update({ goal: v })} />
         <button className={`${big} ring-4 ring-verb`} onClick={() => start('leccion')}><Play aria-hidden />Lección</button>
         <button className={big} onClick={() => start('libre')}><RotateCcw aria-hidden />Práctica libre</button>
         {exams.map((x) => {
@@ -102,6 +102,12 @@ export function Practice({ say }: { say: Say }) {
             </div>
           );
         })}
+        {paths.length > 0 && <h2 className="text-xl">Mis Rutas</h2>}
+        {paths.map((r) => (
+          <button key={r.id} className="retro block w-full bg-slate-900 p-3 text-left" onClick={() => useUi.getState().practice(r.ids)}>
+            <b>{r.name}</b><small className="block">{r.lemmas.join(', ')} · {r.ids.length} ejercicios</small>
+          </button>
+        ))}
         <h2 className="text-xl">Ruta</h2>
         <ol className="space-y-3">
           {units.map(([name, verbs_], n) => {
@@ -123,7 +129,7 @@ export function Practice({ say }: { say: Say }) {
 
   const q = list[i];
   return (
-    <section className="space-y-3">
+    <section className="flex min-h-[70dvh] flex-col justify-center gap-3">
       {step === 'level' && !free && levels.map((l) => <button key={l.name} className={big} onClick={() => choose(l)}>{l.name} · XP x{l.mult}</button>)}
       {step === 'examples' && !free && (
         <>

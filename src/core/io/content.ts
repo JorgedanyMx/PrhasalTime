@@ -5,7 +5,7 @@ import { verbs, traps } from '../../data/seed/verbs';
 import { examples } from '../../data/seed/examples';
 import { extra } from '../../data/seed/extra';
 import { ExamQuestion } from '../../types/schemas';
-import { packs } from '../storage/progress';
+import { myVerbs, packs } from '../storage/progress';
 
 const URL_ = 'https://raw.githubusercontent.com/JorgedanyMx/PrhasalTime/main/packs/content.json';
 export const CONTENT_ID = 'contenido';
@@ -45,6 +45,11 @@ export const baseQuestions = toQuestions(factory);
 const base = { verbs: [...verbs], traps: { ...traps }, examples: { ...examples }, extra: { ...extra } };
 export const useContent = create<{ revision: number }>()(() => ({ revision: 0 }));
 
+let mine: ContentVerb[] = [];
+let downloaded: ContentVerb[] = [];
+/** Verbos creados por la persona: se suman a cualquier contenido. */
+export function setMine(list: ContentVerb[]) { mine = list; applyVerbs(downloaded); }
+
 /** Sin argumento vuelve a los verbos de fábrica. */
 export function applyVerbs(list: ContentVerb[] = []) {
   verbs.splice(0, verbs.length, ...base.verbs);
@@ -52,11 +57,15 @@ export function applyVerbs(list: ContentVerb[] = []) {
     for (const k of Object.keys(target)) delete (target as Record<string, unknown>)[k];
     Object.assign(target, original);
   }
+  downloaded = list;
   merge(list);
+  merge(mine);
   useContent.setState((x) => ({ revision: x.revision + 1 }));
 }
 
 export const loadContent = async () => {
+  for (const old of ['trabajo', 'diario']) await packs.remove(old); // paquetes retirados
+  setMine(await myVerbs.all());
   const stored = (await packs.all()).find((p) => p.id === CONTENT_ID);
   if (stored) applyVerbs(stored.verbs);
 };

@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-export const tabs = ['Aprender', 'Buscar', 'Biblioteca', 'Crear', 'Ajustes'] as const;
+export const tabs = ['Aprender', 'Buscar', 'Biblioteca', 'Ajustes'] as const;
 export type Tab = (typeof tabs)[number];
 interface Ui {
   ids: string[]; verb: string; practice(ids: string[], verb?: string): void;

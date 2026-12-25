@@ -1,14 +1,16 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Check, ChevronDown } from './icons';
 import { useUi } from '../stores/ui';
 
 export function Picker<T extends string | number>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
   const [open, setOpen] = useState(false);
-  const close = () => { setOpen(false); useUi.setState({ overlay: null }); };
+  const previous = useRef<(() => void) | null>(null);
+  // Al cerrar se devuelve el botón Atrás a quien lo tenía.
+  const close = () => { setOpen(false); useUi.setState({ overlay: previous.current }); };
   return (
     <>
       <button aria-label={label} aria-haspopup="listbox" className="retro flex min-h-14 w-full items-center justify-between bg-white px-3 text-left text-black"
-        onClick={() => { setOpen(true); useUi.setState({ overlay: close }); }}>
+        onClick={() => { previous.current = useUi.getState().overlay; setOpen(true); useUi.setState({ overlay: close }); }}>
         <span><small className="block text-xs">{label}</small><b>{options.find(([v]) => v === value)?.[1]}</b></span><ChevronDown aria-hidden />
       </button>
       {open && (

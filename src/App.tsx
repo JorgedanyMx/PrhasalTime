@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { App as Native } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { BookOpen, GraduationCap, Library, PlusCircle, Search, Settings } from './features/icons';
+import { BookOpen, GraduationCap, Library, Search, Settings } from './features/icons';
 import { tabs, useUi } from './stores/ui';
 import { useSettings } from './stores/settings';
 import { tts } from './core/tts/speak';
@@ -10,14 +10,13 @@ import { verbs } from './data/seed/verbs';
 import { useOnline } from './hooks/useOnline';
 import { Practice } from './features/Practice';
 import { Online } from './features/Online';
-import { Editor } from './features/Editor';
 import { Data } from './features/Data';
 import { VoiceSettings } from './features/VoiceSettings';
 import { configure } from './core/fsrs/schedule';
 import { startAutoBackup } from './core/io/files';
 import { Mosaic } from './features/Mosaic';
 import { useNotes } from './stores/notes';
-import { Packs } from './features/Packs';
+import { Content } from './features/Content';
 import { loadContent, useContent } from './core/io/content';
 import { Palettes } from './features/Palettes';
 import { VerbCard } from './features/VerbCard';
@@ -26,7 +25,7 @@ import { Picker } from './features/Picker';
 import { IconButton } from './features/IconButton';
 import { field } from './features/Exercise';
 
-const icons = [GraduationCap, Search, Library, PlusCircle, Settings];
+const icons = [GraduationCap, Search, Library, Settings];
 
 export function App() {
   const { tab, detail, go, open } = useUi();
@@ -36,7 +35,7 @@ export function App() {
   const [particle, setParticle] = useState('');
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('todos');
-  const [section, setSection] = useState<'General' | 'Progreso' | 'Paquetes'>('General');
+  const [section, setSection] = useState<'General' | 'Progreso' | 'Contenido adicional'>('General');
   const [typing, setTyping] = useState(false);
   const [audioError, setAudioError] = useState('');
   const online = useOnline();
@@ -78,8 +77,7 @@ export function App() {
         {audioError && <p role="alert" className="text-particle">{audioError}</p>}
         {tab === 'Aprender' && (onboarded ? <Practice say={say} /> : (
           <section className="space-y-3 rounded-xl bg-slate-800 p-4">
-            <p>1. Elige una meta ligera.</p>
-            <Picker label="Meta inicial" value={goal} onChange={setGoal} options={[10, 20, 30, 40, 50].map((g): [number, string] => [g, `${g} ejercicios al día`])} />
+            <p>1. Tu meta diaria empieza en 10 ejercicios; puedes cambiarla en Ajustes.</p>
             <p>2. Escucha tu primer phrasal verb: <b>give up</b>, rendirse.</p>
             <IconButton icon={Volume2} label="Escuchar" onClick={() => say('Don’t give up now.', 0.75)} />
             <p>3. Tras responder, califica cuánto te costó: la app decidirá cuándo repasarlo.</p>
@@ -90,10 +88,22 @@ export function App() {
           <>
             <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar" placeholder="🔍 Busca en inglés o español" className="retro pop min-h-14 w-full bg-white px-4 text-lg text-black" />
             {!online && <p className="text-sm text-slate-400">Sin conexión.</p>}
-            <div className="-mx-4 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3">
+            {q.trim() ? (
+              <>
+                <div className="-mx-4 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3">
               {search(q).map((v) => <div key={v.lemma} className="pop w-[88%] shrink-0 snap-center"><VerbCard verb={v} say={say} /></div>)}
             </div>
-            <Online query={q} online={online} say={say} />
+                <Online query={q} online={online} say={say} />
+              </>
+            ) : (
+              <details className="retro bg-slate-900 p-3">
+                <summary className="min-h-10 py-2 font-bold">Favoritos ({verbs.filter((v) => noteMap[v.lemma]?.fav).length})</summary>
+                <div className="-mx-3 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-3 py-2">
+                  {verbs.filter((v) => noteMap[v.lemma]?.fav).map((v) => <div key={v.lemma} className="w-[92%] shrink-0 snap-center"><VerbCard verb={v} say={say} /></div>)}
+                </div>
+                {!verbs.some((v) => noteMap[v.lemma]?.fav) && <p className="text-sm">Marca la estrella de una tarjeta para verla aquí.</p>}
+              </details>
+            )}
           </>
         )}
         {tab === 'Biblioteca' && (selected ? (
@@ -109,14 +119,13 @@ export function App() {
             {shown.map((v) => <button key={v.lemma} className="block min-h-12 w-full rounded-xl bg-slate-800 p-3 text-left" onClick={() => open(v.lemma)}><b>{v.lemma}</b> <span className="text-slate-400">{v.es}</span></button>)}
           </>
         ))}
-        {tab === 'Crear' && <Editor say={say} />}
         {tab === 'Ajustes' && (
           <>
-            <div className="grid grid-cols-3 gap-2">{(['General', 'Progreso', 'Paquetes'] as const).map((x) => <button key={x} aria-pressed={section === x} className={`retro min-h-12 text-xl ${section === x ? 'bg-ink text-cream' : 'bg-slate-800'}`} onClick={() => setSection(x)}>{x}</button>)}</div>
+            <div className="grid grid-cols-3 gap-2">{(['General', 'Progreso', 'Contenido adicional'] as const).map((x) => <button key={x} aria-pressed={section === x} className={`retro min-h-12 text-xl ${section === x ? 'bg-ink text-cream' : 'bg-slate-800'}`} onClick={() => setSection(x)}>{x}</button>)}</div>
           </>
         )}
         {tab === 'Ajustes' && section === 'Progreso' && <Data />}
-        {tab === 'Ajustes' && section === 'Paquetes' && <Packs />}
+        {tab === 'Ajustes' && section === 'Contenido adicional' && <Content say={say} />}
         {tab === 'Ajustes' && section === 'General' && (
           <>
             <Palettes value={palette} onChange={(palette) => update({ palette })} />

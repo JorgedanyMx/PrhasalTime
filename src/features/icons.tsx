@@ -39,3 +39,4 @@ export const Pencil = icon(<>{p('M3 17L15 5l4 4L7 21H3z', Y)}{p('M16 4l2-2 4 4-2
 export const Star = icon(p('M12 21C5 15 2 12 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 4-3 7-10 13z', C));
 export const Dumbbell = icon(<>{r(7, 10.500, 10, 3, K)}{r(2, 7, 4, 10, B)}{r(18, 7, 4, 10, B)}{r(5, 5, 3, 14, L)}{r(16, 5, 3, 14, L)}</>);
 export const ChevronDown = icon(p('M4 8h16l-8 10z', K));
+export const Gauge = icon(<>{p('M2 18a10 10 0 0 1 20 0h-4a6 6 0 0 0-12 0z', M)}{p('M12 8a10 10 0 0 1 10 10h-4a6 6 0 0 0-6-6z', C)}{p('M11 18l5-8 1 1-3 8z', K)}{o(12.500, 18, 2.500, K)}</>);

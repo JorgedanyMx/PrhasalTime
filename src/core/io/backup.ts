@@ -16,8 +16,11 @@ export const Log = z.object({ id: s, day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/
 
 export const Note = z.object({ lemma: s, fav: z.boolean(), text: z.string() });
 
+export const Route = z.object({ id: s, name: s, lemmas: z.array(s), ids: z.array(s) });
+export const MyVerb = z.object({ lemma: s, es: s, formal: s, example: s, exampleEs: s, separable: z.boolean(), ipa: z.string(), trap: z.string(), examples: z.array(z.tuple([z.string(), z.string()])) });
+
 const Backup = z.object({ questions: z.array(z.unknown()).default([]), saved: z.array(z.unknown()).default([]),
-  progress: z.array(z.unknown()).default([]), reviews: z.array(z.unknown()).default([]), log: z.array(z.unknown()).default([]), notes: z.array(z.unknown()).default([]) });
+  progress: z.array(z.unknown()).default([]), reviews: z.array(z.unknown()).default([]), log: z.array(z.unknown()).default([]), notes: z.array(z.unknown()).default([]), myVerbs: z.array(z.unknown()).default([]), routes: z.array(z.unknown()).default([]) });
 
 /** Valida cada fila del respaldo antes de escribir nada. */
 export function parseBackup(text: string) {
@@ -32,5 +35,5 @@ export function parseBackup(text: string) {
     });
   }
   return { questions: data.questions, errors, saved: rows('Verbos', Saved, data.saved), progress: rows('Progreso', Progress, data.progress),
-    reviews: rows('Repasos', Review, data.reviews), log: rows('Historial', Log, data.log), notes: rows('Notas', Note, data.notes) };
+    reviews: rows('Repasos', Review, data.reviews), log: rows('Historial', Log, data.log), notes: rows('Notas', Note, data.notes), myVerbs: rows('Mis verbos', MyVerb, data.myVerbs), routes: rows('Rutas', Route, data.routes) };
 }

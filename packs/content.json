@@ -1,5 +1,5 @@
 {
- "version": "3",
+ "version": "4",
  "verbs": [
   {
    "lemma": "put off",
@@ -5010,6 +5010,262 @@
     "Two runners dropped out"
    ],
    "explanation": "drop out = abandonar los estudios. Dos corredores abandonaron."
+  },
+  {
+   "id": "w1",
+   "type": "open-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "Let’s set ___ a meeting.",
+   "answers": [
+    "up"
+   ],
+   "explanation": "Set up = organizar."
+  },
+  {
+   "id": "w2",
+   "type": "open-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "Please fill ___ this expense form.",
+   "answers": [
+    "out",
+    "in"
+   ],
+   "explanation": "Fill out = rellenar."
+  },
+  {
+   "id": "w3",
+   "type": "mcq-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "She will ___ over the project.",
+   "answers": [
+    "take"
+   ],
+   "explanation": "Take over = asumir.",
+   "options": [
+    "take",
+    "get",
+    "make"
+   ]
+  },
+  {
+   "id": "w4",
+   "type": "mcq-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "We must cut down ___ costs.",
+   "answers": [
+    "on"
+   ],
+   "explanation": "Cut down on = reducir.",
+   "options": [
+    "on",
+    "in",
+    "of"
+   ]
+  },
+  {
+   "id": "w5",
+   "type": "open-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "Can you look ___ this complaint?",
+   "answers": [
+    "into"
+   ],
+   "explanation": "Look into = investigar."
+  },
+  {
+   "id": "w6",
+   "type": "context-comprehension",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "“We’ll carry out an audit.” They will…",
+   "answers": [
+    "perform it"
+   ],
+   "explanation": "Carry out = realizar.",
+   "options": [
+    "perform it",
+    "delay it",
+    "cancel it"
+   ]
+  },
+  {
+   "id": "w7",
+   "type": "dictation",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "Dictado",
+   "answers": [
+    "Please point out any errors"
+   ],
+   "explanation": "Point out = señalar."
+  },
+  {
+   "id": "w8",
+   "type": "word-order",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "off / They / the / called / launch",
+   "answers": [
+    "They called off the launch"
+   ],
+   "explanation": "Call off = cancelar."
+  },
+  {
+   "id": "w9",
+   "type": "open-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "He came up ___ a new plan.",
+   "answers": [
+    "with"
+   ],
+   "explanation": "Come up with = idear."
+  },
+  {
+   "id": "w10",
+   "type": "mcq-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "We have run ___ of envelopes.",
+   "answers": [
+    "out"
+   ],
+   "explanation": "Run out of = quedarse sin.",
+   "options": [
+    "out",
+    "off",
+    "up"
+   ]
+  },
+  {
+   "id": "d1",
+   "type": "open-cloze",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "Turn ___ the lights before you leave.",
+   "answers": [
+    "off"
+   ],
+   "explanation": "Turn off = apagar."
+  },
+  {
+   "id": "d2",
+   "type": "mcq-cloze",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "Can you pick me ___ at eight?",
+   "answers": [
+    "up"
+   ],
+   "explanation": "Pick up = recoger.",
+   "options": [
+    "up",
+    "on",
+    "in"
+   ]
+  },
+  {
+   "id": "d3",
+   "type": "open-cloze",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "Take ___ your shoes.",
+   "answers": [
+    "off"
+   ],
+   "explanation": "Take off = quitarse."
+  },
+  {
+   "id": "d4",
+   "type": "mcq-cloze",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "I work ___ three times a week.",
+   "answers": [
+    "out"
+   ],
+   "explanation": "Work out = hacer ejercicio.",
+   "options": [
+    "out",
+    "up",
+    "on"
+   ]
+  },
+  {
+   "id": "d5",
+   "type": "word-order",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "on / Hold / a / second",
+   "answers": [
+    "Hold on a second"
+   ],
+   "explanation": "Hold on = esperar."
+  },
+  {
+   "id": "d6",
+   "type": "dictation",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "Dictado",
+   "answers": [
+    "My car broke down again"
+   ],
+   "explanation": "Break down = averiarse."
+  },
+  {
+   "id": "d7",
+   "type": "open-cloze",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "I get along ___ my neighbours.",
+   "answers": [
+    "with"
+   ],
+   "explanation": "Get along with = llevarse bien."
+  },
+  {
+   "id": "d8",
+   "type": "word-order",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "up / He / late / showed",
+   "answers": [
+    "He showed up late"
+   ],
+   "explanation": "Show up = presentarse."
+  },
+  {
+   "id": "d9",
+   "type": "mcq-cloze",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "Who looks ___ your children?",
+   "answers": [
+    "after"
+   ],
+   "explanation": "Look after = cuidar.",
+   "options": [
+    "after",
+    "for",
+    "at"
+   ]
+  },
+  {
+   "id": "d10",
+   "type": "open-cloze",
+   "exam": "general",
+   "level": "B1",
+   "prompt": "Don’t give ___ now.",
+   "answers": [
+    "up"
+   ],
+   "explanation": "Give up = rendirse."
   }
  ]
 }
