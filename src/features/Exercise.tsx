@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
+import { Check, Turtle, Volume2 } from 'lucide-react';
+import { IconButton } from './IconButton';
 import { diff, grade } from '../core/linguistics/grade';
 import { tts } from '../core/tts/speak';
 import type { ExamQuestion } from '../types/schemas';
 
 export const btn = 'min-h-11 rounded-lg bg-slate-700 px-4';
-export const field = 'w-full rounded-lg bg-slate-900 p-3 text-base';
+export const field = 'retro w-full bg-white p-3 text-base text-black';
 const colors = { ok: 'text-green-400', missing: 'bg-amber-700', extra: 'bg-red-700 line-through', wrong: 'bg-red-700' };
 
-export function Exercise({ q, say, onResult }: { q: ExamQuestion; say: (t: string, r: number) => void; onResult?: (ok: boolean) => void }) {
+export function Exercise({ q, say, onResult, hideAnswer }: { q: ExamQuestion; say: (t: string, r: number) => void; onResult?: (ok: boolean) => void; hideAnswer?: boolean }) {
   const [text, setText] = useState('');
   const [picked, setPicked] = useState<number[]>([]);
   const [result, setResult] = useState<ReturnType<typeof grade>>();
@@ -25,8 +27,8 @@ export function Exercise({ q, say, onResult }: { q: ExamQuestion; say: (t: strin
     <div className="space-y-3">
       {dictation ? (
         <div className="flex gap-2">
-          <button className={btn} data-play onClick={() => say(answer, 1)}>Escuchar</button>
-          <button className={btn} data-slow onClick={() => say(answer, 0.75)}>Lento</button>
+          <IconButton icon={Volume2} label="Escuchar" onClick={() => say(answer, 1)} />
+          <IconButton icon={Turtle} label="Lento" onClick={() => say(answer, 0.75)} />
         </div>
       ) : <p className="text-lg">{q.promptEs}</p>}
       {q.keyword && <p>Usa sin cambiar: <b>{q.keyword}</b></p>}
@@ -34,18 +36,18 @@ export function Exercise({ q, say, onResult }: { q: ExamQuestion; say: (t: strin
         <>
           <p className="min-h-11 rounded-lg bg-slate-900 p-3">{value}</p>
           <div className="flex flex-wrap gap-2">{tiles.map((t) => <button key={t.id} className={`${btn} ${picked.includes(t.id) ? 'opacity-30' : ''}`} onClick={() => setPicked(picked.includes(t.id) ? picked.filter((x) => x !== t.id) : [...picked, t.id])}>{t.w}</button>)}</div>
-          <button className={btn} onClick={() => check(value)}>Comprobar</button>
+          <IconButton icon={Check} label="Comprobar" onClick={() => check(value)} />
         </>
       ) : q.options ? (
         <div className="flex flex-wrap gap-2">{q.options.map((o) => <button key={o} data-option className={btn} onClick={() => check(o)}>{o}</button>)}</div>
       ) : (
         <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); check(text); }}>
           <input aria-label="Respuesta" className={field} value={text} onChange={(e) => setText(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
-          <button className={btn}>Comprobar</button>
+          <IconButton icon={Check} label="Comprobar" />
         </form>
       )}
-      {result && <p role="status" className="motion-safe:animate-[pop_.2s_ease-out]">{result.ok ? '✅ Correcto.' : `❌ ${result.feedback ?? ''} Respuesta: ${answer}.`} {q.explanationEs}</p>}
-      {result && dictation && !result.ok && <p className="font-mono whitespace-pre-wrap">{diff(answer, text).map((m, i) => <span key={i} className={colors[m.type]}>{m.char}</span>)}</p>}
+      {result && <p role="status" className="motion-safe:animate-[pop_.2s_ease-out]">{result.ok ? '✅ Correcto.' : `❌ ${result.feedback ?? ''}${hideAnswer ? ' Inténtalo de nuevo.' : ` Respuesta: ${answer}.`}`} {!(hideAnswer && !result.ok) && q.explanationEs}</p>}
+      {result && dictation && !result.ok && !hideAnswer && <p className="font-mono whitespace-pre-wrap">{diff(answer, text).map((m, i) => <span key={i} className={colors[m.type]}>{m.char}</span>)}</p>}
     </div>
   );
 }

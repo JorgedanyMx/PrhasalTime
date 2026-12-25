@@ -8,10 +8,10 @@ afterEach(cleanup);
 test('onboarding, navegación a un verbo y volver', () => {
   window.scrollTo = () => undefined;
   render(<App />);
-  fireEvent.click(screen.getByText('Empezar'));
+  fireEvent.click(screen.getByLabelText('Empezar'));
   fireEvent.click(screen.getByRole('button', { name: 'Biblioteca' }));
   fireEvent.click(screen.getByText('put off'));
-  expect(screen.getByText('← Volver')).toBeTruthy();
-  fireEvent.click(screen.getByText('← Volver'));
+  expect(screen.getByLabelText('Volver')).toBeTruthy();
+  fireEvent.click(screen.getByLabelText('Volver'));
   expect(screen.getByLabelText('Filtro')).toBeTruthy();
 });

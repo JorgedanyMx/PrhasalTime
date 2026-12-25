@@ -14,8 +14,12 @@ import { Editor } from './features/Editor';
 import { Data } from './features/Data';
 import { VoiceSettings } from './features/VoiceSettings';
 import { configure } from './core/fsrs/schedule';
+import { startAutoBackup } from './core/io/files';
 import { VerbCard } from './features/VerbCard';
-import { btn, field } from './features/Exercise';
+import { ArrowLeft, Play, Volume2 } from 'lucide-react';
+import { Picker } from './features/Picker';
+import { IconButton } from './features/IconButton';
+import { field } from './features/Exercise';
 
 const icons = [GraduationCap, Search, Library, PlusCircle, Settings];
 
@@ -33,6 +37,9 @@ export function App() {
     setAudioError('');
     tts.speak(text, rate * speed, accent, voice).catch(() => setAudioError('No se pudo reproducir. Revisa que haya una voz en inglés instalada.'));
   };
+
+  const [backupError, setBackupError] = useState(false);
+  useEffect(() => startAutoBackup(() => setBackupError(true)), []);
 
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
@@ -54,36 +61,37 @@ export function App() {
     <div onFocus={onFocus} onBlur={() => setTyping(false)}>
       <main className="mx-auto min-h-dvh max-w-xl space-y-3 p-4 pb-28">
         <h1 className="text-2xl font-bold">{tab}</h1>
+        {backupError && <p role="alert" className="text-particle">No se pudo crear el respaldo automático. Guárdalo desde Ajustes.</p>}
         {audioError && <p role="alert" className="text-particle">{audioError}</p>}
         {tab === 'Aprender' && (onboarded ? <Practice say={say} /> : (
           <section className="space-y-3 rounded-xl bg-slate-800 p-4">
             <p>1. Elige una meta ligera.</p>
-            <select aria-label="Meta inicial" className={field} value={goal} onChange={(e) => setGoal(Number(e.target.value))}>{[10, 20, 30].map((g) => <option key={g} value={g}>{g} ejercicios al día</option>)}</select>
+            <Picker label="Meta inicial" value={goal} onChange={setGoal} options={[10, 20, 30, 40, 50].map((g): [number, string] => [g, `${g} ejercicios al día`])} />
             <p>2. Escucha tu primer phrasal verb: <b>give up</b>, rendirse.</p>
-            <button className={btn} onClick={() => say('Don’t give up now.', 0.75)}>Escuchar</button>
+            <IconButton icon={Volume2} label="Escuchar" onClick={() => say('Don’t give up now.', 0.75)} />
             <p>3. Tras responder, califica cuánto te costó: la app decidirá cuándo repasarlo.</p>
-            <button className={`${btn} ring-2 ring-verb`} onClick={() => update({ onboarded: true })}>Empezar</button>
+            <IconButton icon={Play} label="Empezar" onClick={() => update({ onboarded: true })} />
           </section>
         ))}
         {tab === 'Buscar' && (
           <>
-            <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar" placeholder="Busca en inglés o español" className={field} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar" placeholder="🔍 Busca en inglés o español" className="retro pop min-h-14 w-full bg-white px-4 text-lg text-black" />
             {!online && <p className="text-sm text-slate-400">Sin conexión.</p>}
-            {search(q).map((v) => <VerbCard key={v.lemma} verb={v} say={say} />)}
+            <div className="-mx-4 flex snap-x snap-mandatory items-start gap-3 overflow-x-auto px-4 pb-3">
+              {search(q).map((v) => <div key={v.lemma} className="pop w-[88%] shrink-0 snap-center"><VerbCard verb={v} say={say} /></div>)}
+            </div>
             <Online query={q} online={online} say={say} />
           </>
         )}
         {tab === 'Biblioteca' && (selected ? (
           <>
-            <button className={btn} onClick={() => useUi.getState().back()}>← Volver</button>
+            <IconButton icon={ArrowLeft} label="Volver" onClick={() => useUi.getState().back()} />
             <VerbCard verb={selected} say={say} />
           </>
         ) : (
           <>
-            <select aria-label="Filtro" className={field} value={filter} onChange={(e) => setFilter(e.target.value)}>
-              <option value="todos">Todos</option><option value="separables">Separables</option><option value="otros">No separables</option>
-            </select>
-            <select aria-label="Partícula" className={field} value={particle} onChange={(e) => setParticle(e.target.value)}><option value="">Todas las partículas</option>{particles.map((x) => <option key={x}>{x}</option>)}</select>
+            <Picker label="Filtro" value={filter} onChange={setFilter} options={[['todos', 'Todos'], ['separables', 'Separables'], ['otros', 'No separables']]} />
+            <Picker label="Partícula" value={particle} onChange={setParticle} options={[['', 'Todas'], ...particles.map((x): [string, string] => [x, x])]} />
             <Online query="" online={online} say={say} />
             {shown.map((v) => <button key={v.lemma} className="block min-h-12 w-full rounded-xl bg-slate-800 p-3 text-left" onClick={() => open(v.lemma)}><b>{v.lemma}</b> <span className="text-slate-400">{v.es}</span></button>)}
           </>
@@ -91,9 +99,9 @@ export function App() {
         {tab === 'Crear' && <Editor say={say} />}
         {tab === 'Ajustes' && (
           <>
-            <label className="block">Voz<select className={field} value={accent} onChange={(e) => { setAccent(e.target.value === 'en-GB' ? 'en-GB' : 'en-US'); update({ voice: -1 }); }}><option value="en-US">Inglés de Estados Unidos</option><option value="en-GB">Inglés británico</option></select></label>
-            <button className={btn} onClick={() => say('I look forward to hearing from you.', 1)}>Probar voz</button>
-            <label className="block">Meta diaria<select className={field} value={goal} onChange={(e) => setGoal(Number(e.target.value))}>{[10, 20, 30].map((g) => <option key={g} value={g}>{g} ejercicios</option>)}</select></label>
+            <Picker label="Acento" value={accent} onChange={(a) => { setAccent(a); update({ voice: -1 }); }} options={[['en-US', 'Inglés de Estados Unidos'], ['en-GB', 'Inglés británico']]} />
+            <IconButton icon={Volume2} label="Probar voz" onClick={() => say('I look forward to hearing from you.', 1)} />
+            <Picker label="Meta diaria" value={goal} onChange={setGoal} options={[10, 20, 30, 40, 50].map((g): [number, string] => [g, `${g} ejercicios`])} />
             <VoiceSettings />
             <h2 className="pt-4 font-bold">Respaldo</h2>
             <Data />

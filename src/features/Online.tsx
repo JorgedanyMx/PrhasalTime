@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { lookup, type OnlineEntry } from '../core/lookup/online';
 import { normalize } from '../core/linguistics/search';
+import { Download, Globe, Trash2, Volume2 } from 'lucide-react';
+import { IconButton } from './IconButton';
 import { saved } from '../core/storage/progress';
 
-const btn = 'min-h-11 rounded-lg bg-slate-700 px-4';
 type Say = (text: string, rate: number) => void;
 
 export function Online({ query, online, say }: { query: string; online: boolean; say: Say }) {
@@ -38,17 +39,17 @@ export function Online({ query, online, say }: { query: string; online: boolean;
       {e.sentences.map((s) => <p key={s.id} className="text-sm">{s.en} <span className="text-slate-400">{s.es}</span> <a className="underline" href={`https://tatoeba.org/es/sentences/show/${s.id}`} target="_blank" rel="noreferrer">Tatoeba, CC BY 2.0 FR</a></p>)}
       <p className="text-xs text-slate-400">Fuente: <a className="underline" href={e.url} target="_blank" rel="noreferrer">Wiktionary</a> (CC BY-SA 4.0) vía <a className="underline" href="https://freedictionaryapi.com" target="_blank" rel="noreferrer">FreeDictionaryAPI.com</a></p>
       <div className="flex gap-2">
-        <button className={btn} onClick={() => say(e.lemma, 0.75)}>Escuchar</button>
+        <IconButton icon={Volume2} label="Escuchar" onClick={() => say(e.lemma, 0.75)} />
         {isSaved
-          ? <button className={btn} onClick={() => change(saved.remove(e.lemma))}>Eliminar</button>
-          : <button className={btn} onClick={() => change(saved.put([e]))}>Guardar en local</button>}
+          ? <IconButton icon={Trash2} label="Eliminar" onClick={() => change(saved.remove(e.lemma))} />
+          : <IconButton icon={Download} label="Guardar en local" onClick={() => change(saved.put([e]))} />}
       </div>
     </article>
   );
 
   return (
     <section className="space-y-3">
-      {q && <button className={btn} disabled={!online} onClick={run}>{online ? 'Buscar en línea' : 'Sin conexión para buscar en línea'}</button>}
+      {q && <IconButton icon={Globe} label={online ? 'Buscar en línea' : 'Sin conexión para buscar en línea'} disabled={!online} onClick={run} />}
       {message && <p role="status">{message}</p>}
       {found && !mine.some((m) => m.lemma === found.lemma) && card(found, false)}
       {mine.some((m) => m.lemma.includes(q)) && <h2 className="font-bold">Guardados</h2>}

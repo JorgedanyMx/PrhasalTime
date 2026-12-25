@@ -2,7 +2,10 @@ import { useEffect, useState } from 'react';
 import { grade } from '../core/linguistics/grade';
 import { custom } from '../core/storage/progress';
 import { ExamQuestion, QuestionType } from '../types/schemas';
-import { Exercise, btn, field } from './Exercise';
+import { Copy, Pencil, Save, Trash2 } from 'lucide-react';
+import { Picker } from './Picker';
+import { IconButton } from './IconButton';
+import { Exercise, field } from './Exercise';
 
 const empty = { id: '', type: 'open-cloze', prompt: '', answers: '', options: '', keyword: '', why: '' };
 const split = (s: string) => s.split(';').map((x) => x.trim()).filter(Boolean);
@@ -30,18 +33,18 @@ export function Editor({ say }: { say: (t: string, r: number) => void }) {
   const input = (k: keyof typeof empty, label: string) => <input aria-label={label} placeholder={label} className={field} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} />;
   return (
     <section className="space-y-2">
-      <select aria-label="Tipo" className={field} value={f.type} onChange={(e) => setF({ ...f, type: e.target.value })}>{QuestionType.options.map((t) => <option key={t}>{t}</option>)}</select>
+      <Picker label="Tipo" value={f.type} options={QuestionType.options.map((t): [string, string] => [t, t])} onChange={(type) => setF({ ...f, type })} />
       {input('prompt', 'Enunciado')}{input('answers', 'Respuestas válidas (separadas por ;)')}{input('options', 'Opciones (opcional, ;)')}{input('keyword', 'Palabra clave (KWT)')}{input('why', 'Explicación')}
-      <button className={btn} onClick={save}>Guardar</button>
+      <IconButton icon={Save} label="Guardar" onClick={save} />
       {message && <p role="status">{message}</p>}
       {draft.success && <div className="rounded-xl border border-slate-600 p-3"><p className="text-sm text-slate-400">Vista previa</p><Exercise key={JSON.stringify(f)} q={draft.data} say={say} /></div>}
       {list.map((q) => (
         <div key={q.id} className="rounded-lg bg-slate-800 p-3">
           <p>{q.promptEs}</p>
           <div className="mt-2 flex gap-2">
-            <button className={btn} onClick={() => load(q, q.id)}>Editar</button>
-            <button className={btn} onClick={() => load(q, '')}>Duplicar</button>
-            <button className={btn} onClick={() => custom.remove(q.id).then(reload).catch(() => setMessage('No se pudo eliminar.'))}>Eliminar</button>
+            <IconButton icon={Pencil} label="Editar" onClick={() => load(q, q.id)} />
+            <IconButton icon={Copy} label="Duplicar" onClick={() => load(q, '')} />
+            <IconButton icon={Trash2} label="Eliminar" onClick={() => custom.remove(q.id).then(reload).catch(() => setMessage('No se pudo eliminar.'))} />
           </div>
         </div>
       ))}

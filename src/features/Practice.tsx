@@ -1,95 +1,136 @@
 import { useEffect, useState } from 'react';
+import { Check, Play, RotateCcw, Volume2 } from 'lucide-react';
 import { questions } from '../data/seed/questions';
+import { verbs } from '../data/seed/verbs';
+import { examples } from '../data/seed/examples';
 import { custom, log, reviews, storage } from '../core/storage/progress';
-import { grades, interval, rate, type Review } from '../core/fsrs/schedule';
+import { rate, type Review } from '../core/fsrs/schedule';
+import { bonus, levels, pick } from '../core/fsrs/lesson';
 import { dayOf, streak, type LogEntry } from '../core/fsrs/stats';
 import type { ExamQuestion } from '../types/schemas';
-import type { Grade } from 'ts-fsrs';
 import { useSettings } from '../stores/settings';
+import { useUi } from '../stores/ui';
+import { Wheel } from './Wheel';
+import { IconButton } from './IconButton';
 import { Exercise, btn } from './Exercise';
 
-export function Practice({ say }: { say: (text: string, rate: number) => void }) {
-  const [all, setAll] = useState<ExamQuestion[]>([]);
-  const [queue, setQueue] = useState<ExamQuestion[]>();
-  const [cards, setCards] = useState<Record<string, Review>>({});
+const big = `${btn} font-toon flex min-h-14 w-full items-center justify-center gap-2 text-2xl`;
+type Say = (text: string, rate: number) => void;
+
+export function Practice({ say }: { say: Say }) {
+  const { goal, update } = useSettings();
+  const { detail, open, back } = useUi();
   const [history, setHistory] = useState<LogEntry[]>([]);
-  const [result, setResult] = useState<boolean>();
-  const [turn, setTurn] = useState(0);
-  const goal = useSettings((s) => s.goal);
-  const [help, setHelp] = useState(false);
+  const [cards, setCards] = useState<Record<string, Review>>({});
+  const [all, setAll] = useState<ExamQuestion[]>(questions);
   const [error, setError] = useState('');
+  const [mult, setMult] = useState(1);
+  const [step, setStep] = useState<'level' | 'examples' | 'exam' | 'end'>('level');
+  const [list, setList] = useState<ExamQuestion[]>([]);
+  const [lesson, setLesson] = useState<typeof verbs>([]);
+  const [i, setI] = useState(0);
+  const [attempt, setAttempt] = useState(0);
+  const [result, setResult] = useState<boolean>();
+  const [earned, setEarned] = useState(0);
+  const free = detail === 'libre';
   const fail = () => setError('No se pudo guardar o leer el progreso.');
 
   useEffect(() => {
     Promise.all([custom.all(), reviews.all(), log.all()]).then(([mine, saved, entries]) => {
-      const list = [...mine, ...questions];
-      const map = Object.fromEntries(saved.map((r) => [r.itemId, r]));
-      const due = (q: ExamQuestion) => new Date(map[q.id]?.card.due ?? 0).getTime();
-      setAll(list); setCards(map); setHistory(entries);
-      setQueue(list.filter((q) => due(q) <= Date.now()).sort((a, b) => due(b) - due(a))); // repasos antes que nuevos
+      setAll([...mine, ...questions]); setCards(Object.fromEntries(saved.map((r) => [r.itemId, r]))); setHistory(entries);
     }).catch(fail);
   }, []);
 
-  const q = queue?.[0];
-  function answered(ok: boolean) {
-    if (!q) return;
-    setResult(ok);
-    (document.activeElement as HTMLElement | null)?.blur();
-    const entry = { id: crypto.randomUUID(), day: dayOf(), exam: q.examFramework, ok };
-    setHistory((h) => [...h, entry]);
-    // Se guarda ya con la nota sugerida, por si la app se cierra antes de calificar.
-    const provisional = rate(q.id, cards[q.id], ok ? 3 : 1);
-    Promise.all([log.put([entry]), storage.record(q.id, ok), reviews.put([provisional])]).catch(fail);
-  }
-  function score(g: Grade) {
-    if (!q || result === undefined) return;
-    const review = rate(q.id, cards[q.id], g);
-    setCards((c) => ({ ...c, [q.id]: review }));
-    reviews.put([review]).catch(fail);
-    setQueue((list) => list && [...list.slice(1), ...(g === 1 ? [q] : [])]);
-    setResult(undefined); setTurn(turn + 1);
-  }
-  const start = (list: ExamQuestion[]) => { setQueue(list); setResult(undefined); setTurn(turn + 1); };
-
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest('input, textarea, select, [contenteditable]')) return;
-      const n = Number(e.key);
-      const click = (selector: string, i = 0) => document.querySelectorAll<HTMLButtonElement>(selector)[i]?.click();
-      if (e.key === '?') setHelp((h) => !h);
-      else if (e.key === 'Escape') setHelp(false);
-      else if (n >= 1 && n <= 4) { if (result === undefined) click('[data-option]', n - 1); else score(n as Grade); }
-      else if (e.key === 'Enter' && result !== undefined && !(e.target as HTMLElement).closest('button')) score(result ? 3 : 1);
-      else if (e.key === 'r' || e.key === ' ') { e.preventDefault(); click('[data-play]'); }
-      else if (e.key === 's') click('[data-slow]');
-    }
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  });
-
   const today = history.filter((h) => h.day === dayOf()).length;
-  const xp = history.reduce((n, h) => n + (h.ok ? 10 : 2), 0);
-  const exams = [...new Set(history.map((h) => h.exam))];
-  const leeches = all.filter((x) => cards[x.id]?.isLeech);
+  const xp = history.reduce((n, h) => n + (h.xp ?? (h.ok ? 10 : 2)), 0);
+  const due = (id: string) => cards[id] ? new Date(cards[id].card.due).getTime() : undefined;
 
+  function start(mode: 'leccion' | 'libre') {
+    setStep(mode === 'libre' ? 'exam' : 'level');
+    setList(pick(all, due)); setI(0); setResult(undefined); setEarned(0); open(mode);
+  }
+  function choose(level: (typeof levels)[number]) {
+    setMult(level.mult);
+    setList(pick(all.filter((q) => level.types.includes(q.questionType)), due));
+    const first = (history.length / 10 | 0) * 3;
+    setLesson([0, 1, 2].map((k) => verbs[(first + k) % verbs.length]!));
+    setStep('examples');
+  }
+  function answered(ok: boolean) {
+    const q = list[i]!;
+    setResult(ok);
+    if (free) return;
+    const points = Math.round((ok ? 10 : 2) * mult * bonus(today + 1, goal));
+    const entry = { id: crypto.randomUUID(), day: dayOf(), exam: q.examFramework, ok, xp: points };
+    const review = rate(q.id, cards[q.id], ok ? 3 : 1);
+    setEarned((n) => n + points);
+    setHistory((h) => [...h, entry]);
+    setCards((c) => ({ ...c, [q.id]: review }));
+    Promise.all([log.put([entry]), storage.record(q.id, ok), reviews.put([review])]).catch(fail);
+  }
+  function accept() {
+    setResult(undefined);
+    if (i + 1 < list.length) setI(i + 1); else setStep('end');
+  }
+
+  if (!detail) {
+    const exams = [...new Set(history.map((h) => h.exam))];
+    return (
+      <section className="space-y-4">
+        <p className="font-toon text-center text-xl">🔥 {streak(history.map((h) => h.day))} · {xp} XP · {today}/{goal} · x{bonus(today, goal)}</p>
+        <Wheel value={goal} onChange={(v) => update({ goal: v })} />
+        <button className={`${big} ring-4 ring-verb`} onClick={() => start('leccion')}><Play aria-hidden />Lección</button>
+        <button className={big} onClick={() => start('libre')}><RotateCcw aria-hidden />Práctica libre</button>
+        {exams.map((x) => {
+          const h = history.filter((v) => v.exam === x), ok = h.filter((v) => v.ok).length;
+          const pct = Math.round((100 * ok) / h.length);
+          return (
+            <div key={x} className="rounded-xl bg-slate-800 p-3">
+              <p className="font-toon flex justify-between uppercase"><span>{x}</span><span>{pct}%</span></p>
+              <div className="h-3 rounded-full bg-slate-700"><div className="h-3 rounded-full bg-gradient-to-r from-verb to-object" style={{ width: `${pct}%` }} /></div>
+            </div>
+          );
+        })}
+        {error && <p role="alert">{error}</p>}
+      </section>
+    );
+  }
+
+  const q = list[i];
   return (
-    <section className="space-y-3 rounded-xl bg-slate-800 p-4">
-      <p>🔥 Racha: {streak(history.map((h) => h.day))} · XP: {xp} · Hoy: {today}/{goal}</p>
-      <progress className="w-full" value={Math.min(today, goal)} max={goal} />
-      {q ? (
+    <section className="space-y-3">
+      {step === 'level' && !free && levels.map((l) => <button key={l.name} className={big} onClick={() => choose(l)}>{l.name} · XP x{l.mult}</button>)}
+      {step === 'examples' && !free && (
         <>
-          <p className="text-sm text-slate-400">Pendientes: {queue.length} · {q.examFramework}</p>
-          <Exercise key={`${turn}-${q.id}`} q={q} say={say} onResult={answered} />
-          {result !== undefined && <div className="grid grid-cols-2 gap-2">{grades.map(([g, label]) => <button key={g} className={`${btn} ${g === (result ? 3 : 1) ? 'ring-2 ring-sky-400' : ''}`} onClick={() => score(g)}>{g}. {label} ({interval(cards[q.id], g)})</button>)}</div>}
+          {lesson.map((v) => (
+            <article key={v.lemma} className="space-y-2 rounded-xl bg-slate-800 p-4">
+              <h2 className="font-toon text-2xl text-verb">{v.lemma} <span className="text-base text-particle">{v.es}</span></h2>
+              {[[v.example, examples[v.lemma]?.first ?? ''] as const, ...(examples[v.lemma]?.more ?? [])].map(([en, es]) => (
+                <div key={en} className="flex items-center gap-2 border-t border-slate-700 pt-2">
+                  <button aria-label={`Escuchar: ${en}`} className={btn} onClick={() => say(en, 1)}><Volume2 aria-hidden /></button>
+                  <p>{en}<span className="block text-sm text-slate-400">{es}</span></p>
+                </div>
+              ))}
+            </article>
+          ))}
+          <IconButton icon={Check} label="Ir al examen" className="mx-auto" onClick={() => setStep('exam')} />
         </>
-      ) : <p>{queue ? 'No hay repasos pendientes.' : 'Cargando…'}</p>}
-      <div className="flex flex-wrap gap-2">
-        <button className={btn} onClick={() => start(all)}>Práctica libre</button>
-        {leeches.length > 0 && <button className={btn} onClick={() => start(leeches)}>Puntos débiles ({leeches.length})</button>}
-        <button className={btn} onClick={() => setHelp(!help)}>Atajos (?)</button>
-      </div>
-      {help && <p className="text-sm">1–4: opción o calificación · Enter: siguiente · R o espacio: audio · S: audio lento · Esc: cerrar ayuda. Los de audio sirven en el dictado.</p>}
-      {exams.map((x) => { const h = history.filter((v) => v.exam === x); return <p key={x} className="text-sm text-slate-400">{x}: {Math.round(100 * h.filter((v) => v.ok).length / h.length)}% de aciertos</p>; })}
+      )}
+      {(step === 'exam' || (free && step !== 'end')) && q && (
+        <div className="space-y-3 rounded-xl bg-slate-800 p-4">
+          <p className="font-toon">{i + 1}/{list.length}{free ? ' · sin XP' : ` · x${mult}`}</p>
+          <Exercise key={`${i}-${attempt}`} q={q} say={say} onResult={answered} hideAnswer={free} />
+          {result !== undefined && (free && !result
+            ? <IconButton icon={RotateCcw} label="Reintentar" className="mx-auto" onClick={() => { setResult(undefined); setAttempt(attempt + 1); }} />
+            : <IconButton icon={Check} label="Aceptar" className="mx-auto" onClick={accept} />)}
+        </div>
+      )}
+      {step === 'end' && (
+        <>
+          <p className="font-toon text-center text-4xl text-particle">{free ? '¡Práctica completa!' : `+${earned} XP`}</p>
+          <IconButton icon={Check} label="Aceptar" className="mx-auto" onClick={() => back()} />
+        </>
+      )}
       {error && <p role="alert">{error}</p>}
     </section>
   );

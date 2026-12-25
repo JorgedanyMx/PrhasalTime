@@ -12,7 +12,7 @@ export const Review = z.object({ itemId: s, isLeech: z.boolean(), card: z.object
   due: date.transform((v) => new Date(v)), last_review: date.transform((v) => new Date(v)).optional(),
   stability: z.number(), difficulty: z.number(), elapsed_days: z.number(), scheduled_days: z.number(),
   learning_steps: int, reps: int, lapses: int, state: z.number().int().min(0).max(3) }) });
-export const Log = z.object({ id: s, day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), exam: s, ok: z.boolean() });
+export const Log = z.object({ id: s, day: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), exam: s, ok: z.boolean(), xp: int.optional() });
 
 const Backup = z.object({ questions: z.array(z.unknown()).default([]), saved: z.array(z.unknown()).default([]),
   progress: z.array(z.unknown()).default([]), reviews: z.array(z.unknown()).default([]), log: z.array(z.unknown()).default([]) });

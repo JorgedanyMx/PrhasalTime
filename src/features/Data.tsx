@@ -1,5 +1,9 @@
 import { useState } from 'react';
-import { fromCsv, toCsv, validate } from '../core/io/io';
+import { FileSpreadsheet, FolderOpen, Save, Table, Upload } from 'lucide-react';
+import { useUi } from '../stores/ui';
+import { backupJson, saveFile } from '../core/io/files';
+import { Sheet } from './Sheet';
+import { fromCsv, parseCsv, toCsv, validate } from '../core/io/io';
 import { custom, log, restore, reviews, saved, storage } from '../core/storage/progress';
 import { parseBackup } from '../core/io/backup';
 import { btn, field } from './Exercise';
@@ -11,46 +15,52 @@ export function Data() {
   const [message, setMessage] = useState('');
   const [mode, setMode] = useState<Conflict>('omitir');
   const run = (job: () => Promise<string>) => job().then(setMessage).catch(() => setMessage('No se pudo completar. Revisa el formato.'));
-  const exportJson = async () => {
-    setText(JSON.stringify({ questions: await custom.all(), saved: await saved.all(), progress: await storage.all(), reviews: await reviews.all(), log: await log.all() }));
-    return 'Respaldo generado. Cópialo y guárdalo.';
-  };
+  const [rows, setRows] = useState<{ rows: string[][]; errors: string[] }>({ rows: [], errors: [] });
+  const { detail, open, back } = useUi();
+  const preview = () => run(async () => {
+    const r = await read();
+    setRows({ rows: parseCsv(toCsv(r.valid)), errors: r.errors });
+    open('hoja');
+    return `${r.valid.length} ejercicios, ${r.saved.length} verbos, ${r.log.length} respuestas en el historial.`;
+  });
   async function read() {
     if (!text.trim().startsWith('{')) return { ...fromCsv(text), saved: [], progress: [], reviews: [], log: [] };
     const data = parseBackup(text);
     const q = validate(data.questions);
     return { ...data, valid: q.valid, errors: [...q.errors, ...data.errors] };
   }
-  async function review(write: boolean) {
+  async function review() {
     const r = await read();
     const ids = new Set((await custom.all()).map((q) => q.id));
     const dup = r.valid.filter((q) => ids.has(q.id)).length;
     const summary = `${r.valid.length - dup} nuevos, ${dup} duplicados, ${r.saved.length} verbos, ${r.errors.length} errores. ${r.errors.join(' · ')}`;
-    if (!write) return `Vista previa: ${summary}`;
     await restore({
       custom: r.valid.flatMap((q) => !ids.has(q.id) || mode === 'sobrescribir' ? [q] : mode === 'copiar' ? [{ ...q, id: crypto.randomUUID() }] : []),
       saved: r.saved, review: r.reviews, log: r.log, progress: r.progress,
     });
     return `Importado: ${summary}`;
   }
+  const tool = 'flex min-h-16 flex-col items-center justify-center gap-1 rounded-xl bg-slate-700 p-2 text-xs';
   return (
     <section className="space-y-2">
-      <div className="flex flex-wrap gap-2">
-        <button className={btn} onClick={() => run(exportJson)}>Exportar respaldo JSON</button>
-        <button className={btn} onClick={() => run(async () => { setText(toCsv(await custom.all())); return 'CSV de tus ejercicios.'; })}>Exportar CSV</button>
-        <button className={btn} onClick={() => run(async () => { await navigator.clipboard.writeText(text); return 'Copiado.'; })}>Copiar</button>
-        <button className={btn} onClick={() => setText('questionType,examFramework,cefrLevel,promptEs,acceptedAnswers,options,keyword,explanationEs\nopen-cloze,general,B1,Turn ___ the light.,off,,,Turn off = apagar.')}>Ejemplo CSV</button>
+      <div className="grid grid-cols-3 gap-2">
+        <button className={tool} onClick={() => run(async () => { await saveFile('phrasalflow-respaldo.json', await backupJson()); return 'Archivo listo.'; })}><Save aria-hidden />Guardar</button>
+        <button className={tool} onClick={() => run(async () => { await saveFile('mis-ejercicios.csv', '\uFEFF' + toCsv(await custom.all())); return 'Archivo listo.'; })}><FileSpreadsheet aria-hidden />CSV</button>
+        <label className={tool}><FolderOpen aria-hidden />Abrir
+          <input type="file" accept=".csv,.json" className="sr-only" onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ''; if (file) void run(async () => { setText(await file.text()); return `Cargado: ${file.name}`; }); }} />
+        </label>
       </div>
-      <input type="file" accept=".csv,.json" aria-label="Archivo" onChange={(e) => { const file = e.target.files?.[0]; if (file) void run(async () => { setText(await file.text()); return 'Archivo cargado.'; }); }} />
-      <textarea aria-label="Datos" rows={8} className={field} value={text} onChange={(e) => setText(e.target.value)} />
-      <select aria-label="Duplicados" className={field} value={mode} onChange={(e) => setMode(e.target.value as Conflict)}>
-        <option value="omitir">Omitir duplicados</option><option value="sobrescribir">Sobrescribir</option><option value="copiar">Crear copia</option>
-      </select>
-      <div className="flex gap-2">
-        <button className={btn} onClick={() => run(() => review(false))}>Vista previa</button>
-        <button className={btn} onClick={() => run(() => review(true))}>Importar</button>
-      </div>
+      {text && (
+        <>
+          <div className="grid grid-cols-3 gap-2">
+            {(['omitir', 'sobrescribir', 'copiar'] as const).map((m) => <button key={m} aria-pressed={mode === m} className={`${tool} ${mode === m ? 'ring-2 ring-particle' : ''}`} onClick={() => setMode(m)}>{m}</button>)}
+            <button className={tool} onClick={preview}><Table aria-hidden />Ver hoja</button>
+            <button className={tool} onClick={() => run(() => review())}><Upload aria-hidden />Importar</button>
+          </div>
+        </>
+      )}
       {message && <p role="status">{message}</p>}
+      {detail === 'hoja' && <Sheet {...rows} onClose={back} />}
     </section>
   );
 }

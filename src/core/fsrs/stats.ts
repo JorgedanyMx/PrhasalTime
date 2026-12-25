@@ -1,4 +1,4 @@
-export interface LogEntry { id: string; day: string; exam: string; ok: boolean }
+export interface LogEntry { id: string; day: string; exam: string; ok: boolean; xp?: number }
 export const dayOf = (d = new Date()) => d.toLocaleDateString('en-CA'); // AAAA-MM-DD local
 
 export function streak(days: string[], today = dayOf()): number {

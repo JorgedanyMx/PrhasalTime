@@ -31,6 +31,9 @@ function native() {
 }
 const isNative = () => Capacitor.isNativePlatform();
 
+let changed = () => {};
+export const onChange = (listener: () => void) => { changed = listener; };
+
 function collection<K extends keyof Docs>(c: K) {
   return {
     all: async (): Promise<Docs[K][]> => {
@@ -42,10 +45,12 @@ function collection<K extends keyof Docs>(c: K) {
       if (!list.length) return;
       if (!isNative()) await table<Docs[K]>(c).bulkPut(list);
       else await (await native()).executeSet(toDocs(c, list).map((d) => docStatement(d)));
+      changed();
     },
     remove: async (id: string) => {
       if (!isNative()) await table(c).delete(id);
       else await (await native()).run('DELETE FROM docs WHERE collection = ? AND id = ?', [c, id]);
+      changed();
     },
   };
 }
@@ -56,6 +61,7 @@ export const storage = {
   record: async (questionId: string, ok: boolean) => {
     if (isNative()) {
       await (await native()).run('INSERT INTO progress VALUES (?,?,?) ON CONFLICT(questionId) DO UPDATE SET correct = correct + excluded.correct, wrong = wrong + excluded.wrong', [questionId, ok ? 1 : 0, ok ? 0 : 1]);
+      changed();
       return;
     }
     await idb.transaction('rw', table('progress'), async () => {
@@ -70,6 +76,7 @@ export async function restore(data: { [K in keyof Docs]: Docs[K][] } & { progres
   if (isNative()) {
     const set = [...names.flatMap((c) => toDocs(c, data[c]).map((d) => docStatement(d))), ...data.progress.map(progressStatement)];
     if (set.length) await (await native()).executeSet(set);
+    changed();
     return;
   }
   await idb.transaction('rw', idb.tables, async () => {
