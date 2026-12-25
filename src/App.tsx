@@ -36,7 +36,6 @@ export function App() {
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('todos');
   const [section, setSection] = useState<'Estudio y voz' | 'Temas' | 'Progreso' | 'Contenido adicional'>('Estudio y voz');
-  const [typing, setTyping] = useState(false);
   const [audioError, setAudioError] = useState('');
   const online = useOnline();
   useContent((s) => s.revision); // vuelve a dibujar cuando cambian los verbos
@@ -64,11 +63,9 @@ export function App() {
   const shown = verbs.filter((v) => filter === 'todos' || (filter === 'favoritos' ? noteMap[v.lemma]?.fav : v.separable === (filter === 'separables'))).filter((v) => !particle || v.lemma.split(' ').includes(particle));
   const particles = [...new Set(verbs.flatMap((v) => v.lemma.split(' ').slice(1)))].sort();
   const selected = verbs.find((v) => v.lemma === detail);
-  // Con el teclado abierto se oculta la barra para dejar libre el botón de acción.
-  const onFocus = (e: React.FocusEvent) => setTyping(e.target.matches('textarea, input:not([type=file])'));
 
   return (
-    <div onFocus={onFocus} onBlur={() => setTyping(false)}>
+    <div>
       <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-3 pt-4">
         <h1 className="flex items-center gap-2 px-5 text-2xl uppercase tracking-widest"><Globe size={28} />{tab}</h1>
         {tab === 'Aprender' && !detail && <div className="px-4"><Mosaic /></div>}
@@ -136,7 +133,7 @@ export function App() {
         )}
         </div>
       </main>
-      {!typing && (
+      {!(tab === 'Aprender' && detail) && (
         <nav className="fixed inset-x-0 bottom-0 flex bg-nav pb-[env(safe-area-inset-bottom)]">
           {tabs.map((t, i) => {
             const Icon = icons[i] ?? BookOpen;

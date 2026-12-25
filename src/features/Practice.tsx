@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Play, RotateCcw, Volume2 } from './icons';
+import { Back, Check, Play, RotateCcw, Volume2 } from './icons';
 import { baseQuestions as questions } from '../core/io/content';
 import { verbs } from '../data/seed/verbs';
 import { examples } from '../data/seed/examples';
@@ -11,7 +11,7 @@ import type { ExamQuestion } from '../types/schemas';
 import { useSettings } from '../stores/settings';
 import { useUi } from '../stores/ui';
 import { linked, units } from '../core/linguistics/units';
-import { packs, routes, type Route } from '../core/storage/progress';
+import { myVerbs, packs, routes, type Route } from '../core/storage/progress';
 import { Tile } from './Mosaic';
 import { IconButton } from './IconButton';
 import { Exercise, btn } from './Exercise';
@@ -47,12 +47,27 @@ export function Practice({ say }: { say: Say }) {
 
   const { ids, verb } = useUi();
   const [paths, setPaths] = useState<Route[]>([]);
-  useEffect(() => { routes.all().then(setPaths).catch(() => setError('No se pudieron leer tus rutas.')); }, []);
+  useEffect(() => { Promise.all([routes.all(), myVerbs.all(), custom.all()]).then(([saved, words, mine]) => {
+      // Las palabras con ejercicios que no estén en ninguna colección también se muestran.
+      const loose = words.filter((w) => !saved.some((r) => r.lemmas.includes(w.lemma)))
+        .map((w) => ({ id: w.lemma, name: w.lemma, lemmas: [w.lemma], ids: mine.filter((q) => q.linkedVerbIds.includes(w.lemma)).map((q) => q.id) }))
+        .filter((r) => r.ids.length);
+      setPaths([...saved, ...loose]);
+    }).catch(() => setError('No se pudieron leer tus rutas.')); }, []);
   useEffect(() => {
     if (detail !== 'unidad') return;
     setList(pick(all.filter((q) => ids.includes(q.id) || q.linkedVerbIds.includes(verb)), () => undefined));
     setI(0); setResult(undefined); setEarned(0); setMult(1); setStep('exam');
   }, [detail, ids, verb, all]);
+  const [asking, setAsking] = useState(false);
+  const active = detail !== null && step !== 'end';
+  // Atrás abre la confirmación; con ella abierta, la cierra.
+  useEffect(() => {
+    if (!active) return;
+    useUi.setState({ overlay: () => setAsking(!asking) });
+    return () => useUi.setState({ overlay: null });
+  }, [active, asking]);
+  const leave = () => { setAsking(false); useUi.setState({ overlay: null, detail: null }); };
   const today = history.filter((h) => h.day === dayOf()).length;
   const xp = history.reduce((n, h) => n + (h.xp ?? (h.ok ? 10 : 2)), 0);
   const due = (id: string) => cards[id] ? new Date(cards[id].card.due).getTime() : undefined;
@@ -102,7 +117,8 @@ export function Practice({ say }: { say: Say }) {
             </div>
           );
         })}
-        {paths.length > 0 && <h2 className="text-xl">Mis Rutas</h2>}
+        <h2 className="text-xl">Mis Rutas</h2>
+        {!paths.length && <p>Crea una palabra con ejercicios en Ajustes → Contenido adicional.</p>}
         {paths.map((r) => (
           <button key={r.id} className="retro block w-full bg-slate-900 p-3 text-left" onClick={() => useUi.getState().practice(r.ids)}>
             <b>{r.name}</b><small className="block">{r.lemmas.join(', ')} · {r.ids.length} ejercicios</small>
@@ -130,6 +146,23 @@ export function Practice({ say }: { say: Say }) {
   const q = list[i];
   return (
     <section className="flex min-h-[70dvh] flex-col justify-center gap-3">
+      {step !== 'end' && <IconButton icon={Back} label="Salir del ejercicio" className="self-start" onClick={() => setAsking(true)} />}
+      {(step === 'exam' || free) && step !== 'end' && list.length > 0 && (
+        <div role="progressbar" aria-label="Avance" aria-valuemin={0} aria-valuemax={list.length} aria-valuenow={i + (result === undefined ? 0 : 1)} className="h-4 shrink-0 overflow-hidden rounded-full border-2 border-ink bg-slate-900">
+          <div className="h-full origin-left bg-coral transition-transform duration-1000 ease-[cubic-bezier(0.8,0,0.9,0.4)] motion-reduce:transition-none" style={{ transform: `scaleX(${(i + (result === undefined ? 0 : 1)) / list.length})` }} />
+        </div>
+      )}
+      {asking && (
+        <div className="fixed inset-0 z-30 grid place-items-center bg-black/70 p-6">
+          <div role="alertdialog" aria-label="Confirmar salida" className="retro pop w-full max-w-sm space-y-4 bg-slate-900 p-4">
+            <p>¿Quieres salir? Lo que ya respondiste queda guardado.</p>
+            <div className="grid grid-cols-2 gap-3">
+              <button className={big} onClick={() => setAsking(false)}>Seguir aquí</button>
+              <button className={big} onClick={leave}>Salir</button>
+            </div>
+          </div>
+        </div>
+      )}
       {step === 'level' && !free && levels.map((l) => <button key={l.name} className={big} onClick={() => choose(l)}>{l.name} · XP x{l.mult}</button>)}
       {step === 'examples' && !free && (
         <>

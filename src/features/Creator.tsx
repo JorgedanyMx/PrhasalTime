@@ -74,10 +74,10 @@ export function Creator({ onClose }: { onClose: () => void }) {
     const made = drafts.filter((d) => d.prompt || d.answer).map((d) => toQuestion(d, lemma));
     if (made.some((q) => !q)) return setMessage('Hay un ejercicio incompleto. Revisa enunciado, respuesta y opciones.');
     const questions = made as ExamQuestion[];
-    const old = list.find((r) => r.id === route);
+    const old = list.find((r) => (route ? r.id === route : r.name === 'Mis palabras'));
     if (!old && route === 'nueva' && !name.trim()) return setMessage('Ponle nombre a la colección.');
     await custom.put(questions);
-    if (route) await routes.put([{ id: old?.id ?? crypto.randomUUID(), name: old?.name ?? name.trim(), lemmas: [...new Set([...(old?.lemmas ?? []), lemma])], ids: [...(old?.ids ?? []), ...questions.map((q) => q.id)] }]);
+    await routes.put([{ id: old?.id ?? crypto.randomUUID(), name: old?.name ?? (route ? name.trim() : 'Mis palabras'), lemmas: [...new Set([...(old?.lemmas ?? []), lemma])], ids: [...(old?.ids ?? []), ...questions.map((q) => q.id)] }]);
     onClose();
   }
   const fail = () => setMessage('No se pudo guardar. Inténtalo de nuevo.');
@@ -136,8 +136,8 @@ export function Creator({ onClose }: { onClose: () => void }) {
           </div>
         </>)}
         {step === 'ruta' && (<>
-          <h2 className="text-2xl">¿Añadir a Mis Rutas?</h2>
-          <Picker label="Colección" value={route} onChange={setRoute} options={[['', 'No añadir'], ['nueva', 'Nueva colección'], ...list.map((r): [string, string] => [r.id, r.name])]} />
+          <h2 className="text-2xl">¿En qué ruta la guardas?</h2>
+          <Picker label="Colección" value={route} onChange={setRoute} options={[['', 'Mis palabras'], ['nueva', 'Nueva colección'], ...list.map((r): [string, string] => [r.id, r.name])]} />
           {route === 'nueva' && input('Nombre de la colección', name, setName)}
           <button className={big} onClick={() => finish().catch(fail)}><Check />Terminar</button>
         </>)}

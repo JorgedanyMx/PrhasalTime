@@ -28,7 +28,9 @@ export function VoiceSettings() {
   const select = (label: string, value: number, options: [number, string][], set: (n: number) => void) => <Picker label={label} value={value} options={options} onChange={set} />;
   return (
     <>
-      <h2>Voces</h2>
+      <details className="retro bg-slate-900 p-3">
+        <summary className="min-h-10 py-2 font-bold">Voces: {voices.find((v) => v.index === voice)?.name ?? 'Predeterminada'}</summary>
+        <div className="space-y-2 py-2">
       {[{ index: -1, name: 'Predeterminada', ready: true }, ...voices].map((v) => (
         <div key={v.index} className={`flex gap-2 ${v.ready ? '' : 'opacity-50 grayscale'}`}>
           <button aria-pressed={voice === v.index} disabled={!v.ready} className={`retro min-h-14 flex-1 bg-slate-900 px-4 text-left ${voice === v.index ? 'ring-4 ring-ink' : ''}`} onClick={() => update({ voice: v.index })}>{v.name}</button>
@@ -37,6 +39,8 @@ export function VoiceSettings() {
           </button>
         </div>
       ))}
+        </div>
+      </details>
       {message && <p role="alert">{message}</p>}
       {select('Velocidad general', speed, [[0.8, 'Más lenta'], [1, 'Normal'], [1.2, 'Más rápida']], (n) => update({ speed: n }))}
       {select('Retención deseada (FSRS)', retention, [[0.85, '85 %: menos repasos'], [0.9, '90 %: equilibrado'], [0.95, '95 %: más repasos']], (n) => update({ retention: n }))}
