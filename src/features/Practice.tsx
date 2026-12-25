@@ -146,14 +146,14 @@ export function Practice({ say }: { say: Say }) {
           <Exercise key={`${i}-${attempt}`} q={q} say={say} onResult={answered} hideAnswer={free} />
           {result !== undefined && (free && !result
             ? <IconButton icon={RotateCcw} label="Reintentar" className="mx-auto" onClick={() => { setResult(undefined); setAttempt(attempt + 1); }} />
-            : <IconButton icon={Check} label="Aceptar" className="mx-auto" onClick={accept} />)}
+            : <button className={big} onClick={accept}>Continuar</button>)}
         </div>
       )}
       {step === 'exam' && !q && <p>Este verbo aún no tiene ejercicios. Crea uno en Crear.</p>}
       {step === 'end' && (
         <>
           <p className="font-toon text-center text-4xl text-particle">{free ? '¡Práctica completa!' : `+${earned} XP`}</p>
-          <IconButton icon={Check} label="Aceptar" className="mx-auto" onClick={() => back()} />
+          <button className={big} onClick={() => back()}>Continuar</button>
         </>
       )}
       {error && <p role="alert">{error}</p>}

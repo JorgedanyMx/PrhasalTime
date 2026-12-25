@@ -1,8 +1,11 @@
+import { irregular as forms } from './conjugate';
 import { verbs, type SeedVerb } from '../../data/seed/verbs';
 
 const irregular: Record<string, string> = { gave: 'give', given: 'give', ran: 'run', broke: 'break', broken: 'break', brought: 'bring', came: 'come', got: 'get', gotten: 'get', went: 'go', gone: 'go', took: 'take', taken: 'take', found: 'find', held: 'hold' };
 
 export const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z\s]/g, ' ').trim().replace(/\s+/g, ' ');
+
+for (const [base, [past, participle]] of Object.entries(forms)) { irregular[past] ??= base; irregular[participle] ??= base; }
 
 /** Posibles formas base de una palabra conjugada. */
 function bases(w: string): string[] {

@@ -34,16 +34,18 @@ export function Exercise({ q, say, onResult, hideAnswer }: { q: ExamQuestion; sa
       {q.keyword && <p>Usa sin cambiar: <b>{q.keyword}</b></p>}
       {order ? (
         <>
-          <p className="min-h-11 rounded-lg bg-slate-900 p-3">{value}</p>
-          <div className="flex flex-wrap gap-2">{tiles.map((t) => <button key={t.id} className={`${btn} ${picked.includes(t.id) ? 'opacity-30' : ''}`} onClick={() => setPicked(picked.includes(t.id) ? picked.filter((x) => x !== t.id) : [...picked, t.id])}>{t.w}</button>)}</div>
-          <IconButton icon={Check} label="Comprobar" onClick={() => check(value)} />
+          <div aria-label="Tu oración" className="flex min-h-16 flex-wrap gap-2 rounded-lg border-2 border-dashed border-ink p-2">
+            {picked.map((id) => <button key={id} disabled={!!result} className={btn} onClick={() => setPicked(picked.filter((x) => x !== id))}>{tiles.find((t) => t.id === id)?.w} {!result && '✕'}</button>)}
+          </div>
+          <div className="flex flex-wrap gap-2">{tiles.filter((t) => !picked.includes(t.id)).map((t) => <button key={t.id} disabled={!!result} className={btn} onClick={() => setPicked([...picked, t.id])}>{t.w}</button>)}</div>
+          {!result && <IconButton icon={Check} label="Comprobar" onClick={() => check(value)} />}
         </>
       ) : q.options ? (
         <div className="flex flex-wrap gap-2">{q.options.map((o) => <button key={o} data-option className={btn} onClick={() => check(o)}>{o}</button>)}</div>
       ) : (
         <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); check(text); }}>
           <input aria-label="Respuesta" className={field} value={text} onChange={(e) => setText(e.target.value)} autoCapitalize="off" autoCorrect="off" spellCheck={false} />
-          <IconButton icon={Check} label="Comprobar" />
+          {!result && <IconButton icon={Check} label="Comprobar" />}
         </form>
       )}
       {result && <p role="status" className="motion-safe:animate-[pop_.2s_ease-out]">{result.ok ? '✅ Correcto.' : `❌ ${result.feedback ?? ''}${hideAnswer ? ' Inténtalo de nuevo.' : ` Respuesta: ${answer}.`}`} {!(hideAnswer && !result.ok) && q.explanationEs}</p>}

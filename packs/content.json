@@ -1,5 +1,5 @@
 {
- "version": "1",
+ "version": "2",
  "verbs": [
   {
    "lemma": "put off",
@@ -720,6 +720,823 @@
    ],
    "ipa": "ˌdrɑp ˈɔf",
    "trap": "También quedarse dormido."
+  },
+  {
+   "lemma": "make up",
+   "es": "inventar; reconciliarse",
+   "formal": "invent",
+   "separable": true,
+   "ipa": "ˌmeɪk ˈʌp",
+   "example": "He made up a story.",
+   "exampleEs": "Él inventó una historia.",
+   "examples": [
+    [
+     "They kissed and made up.",
+     "Se besaron y se reconciliaron."
+    ],
+    [
+     "Don’t make up excuses.",
+     "No inventes excusas."
+    ]
+   ]
+  },
+  {
+   "lemma": "throw away",
+   "es": "tirar a la basura",
+   "formal": "discard",
+   "separable": true,
+   "ipa": "ˌθroʊ əˈweɪ",
+   "example": "Don’t throw away the receipt.",
+   "exampleEs": "No tires el recibo.",
+   "examples": [
+    [
+     "She threw away old letters.",
+     "Ella tiró cartas viejas."
+    ],
+    [
+     "I never throw away books.",
+     "Nunca tiro libros."
+    ]
+   ]
+  },
+  {
+   "lemma": "keep up with",
+   "es": "seguir el ritmo de",
+   "formal": "match",
+   "separable": false,
+   "ipa": "ˌkip ˈʌp wɪð",
+   "example": "I can’t keep up with you.",
+   "exampleEs": "No puedo seguirte el ritmo.",
+   "examples": [
+    [
+     "He keeps up with the news.",
+     "Se mantiene al día con las noticias."
+    ],
+    [
+     "Try to keep up with us.",
+     "Intenta seguirnos el paso."
+    ]
+   ]
+  },
+  {
+   "lemma": "stick to",
+   "es": "atenerse a",
+   "formal": "adhere to",
+   "separable": false,
+   "ipa": "ˈstɪk tə",
+   "example": "Please stick to the plan.",
+   "exampleEs": "Sigue el plan, por favor.",
+   "examples": [
+    [
+     "I stick to my decision.",
+     "Mantengo mi decisión."
+    ],
+    [
+     "We must stick to the budget.",
+     "Debemos ceñirnos al presupuesto."
+    ]
+   ]
+  },
+  {
+   "lemma": "stand for",
+   "es": "significar (siglas)",
+   "formal": "represent",
+   "separable": false,
+   "ipa": "ˈstænd fɔr",
+   "example": "What does UN stand for?",
+   "exampleEs": "¿Qué significa UN?",
+   "examples": [
+    [
+     "The dove stands for peace.",
+     "La paloma representa la paz."
+    ],
+    [
+     "I stand for equal rights.",
+     "Defiendo la igualdad de derechos."
+    ]
+   ]
+  },
+  {
+   "lemma": "stand out",
+   "es": "destacar",
+   "formal": "excel",
+   "separable": false,
+   "ipa": "ˌstænd ˈaʊt",
+   "example": "Her red coat stands out.",
+   "exampleEs": "Su abrigo rojo destaca.",
+   "examples": [
+    [
+     "You really stand out.",
+     "De verdad destacas."
+    ],
+    [
+     "One candidate stood out.",
+     "Un candidato destacó."
+    ]
+   ]
+  },
+  {
+   "lemma": "sit down",
+   "es": "sentarse",
+   "formal": "be seated",
+   "separable": false,
+   "ipa": "ˌsɪt ˈdaʊn",
+   "example": "Please sit down here.",
+   "exampleEs": "Siéntate aquí, por favor.",
+   "examples": [
+    [
+     "We sat down to eat.",
+     "Nos sentamos a comer."
+    ],
+    [
+     "Sit down and relax.",
+     "Siéntate y relájate."
+    ]
+   ]
+  },
+  {
+   "lemma": "write down",
+   "es": "anotar",
+   "formal": "record",
+   "separable": true,
+   "ipa": "ˌraɪt ˈdaʊn",
+   "example": "Write down your name.",
+   "exampleEs": "Anota tu nombre.",
+   "examples": [
+    [
+     "I wrote down the address.",
+     "Anoté la dirección."
+    ],
+    [
+     "Please write it down.",
+     "Anótalo, por favor."
+    ]
+   ]
+  },
+  {
+   "lemma": "hang out",
+   "es": "pasar el rato",
+   "formal": "socialize",
+   "separable": false,
+   "ipa": "ˌhæŋ ˈaʊt",
+   "example": "We hang out every Friday.",
+   "exampleEs": "Quedamos todos los viernes.",
+   "examples": [
+    [
+     "Do you want to hang out?",
+     "¿Quieres pasar el rato?"
+    ],
+    [
+     "Teens hang out at malls.",
+     "Los adolescentes pasan el rato en centros comerciales."
+    ]
+   ]
+  },
+  {
+   "lemma": "hang up",
+   "es": "colgar (el teléfono)",
+   "formal": "end the call",
+   "separable": false,
+   "ipa": "ˌhæŋ ˈʌp",
+   "example": "Don’t hang up yet.",
+   "exampleEs": "No cuelgues todavía.",
+   "examples": [
+    [
+     "She hung up on me.",
+     "Me colgó."
+    ],
+    [
+     "I have to hang up now.",
+     "Tengo que colgar ya."
+    ]
+   ]
+  },
+  {
+   "lemma": "leave out",
+   "es": "omitir",
+   "formal": "omit",
+   "separable": true,
+   "ipa": "ˌliv ˈaʊt",
+   "example": "You left out a word.",
+   "exampleEs": "Omitiste una palabra.",
+   "examples": [
+    [
+     "Don’t leave me out.",
+     "No me excluyas."
+    ],
+    [
+     "We can leave out this part.",
+     "Podemos omitir esta parte."
+    ]
+   ]
+  },
+  {
+   "lemma": "think over",
+   "es": "pensar bien",
+   "formal": "consider",
+   "separable": true,
+   "ipa": "ˌθɪŋk ˈoʊvɚ",
+   "example": "Think it over tonight.",
+   "exampleEs": "Piénsalo esta noche.",
+   "examples": [
+    [
+     "I need to think it over.",
+     "Necesito pensarlo bien."
+    ],
+    [
+     "She thought the offer over.",
+     "Meditó la oferta."
+    ]
+   ]
+  },
+  {
+   "lemma": "speak up",
+   "es": "hablar más alto; opinar",
+   "formal": "speak louder",
+   "separable": false,
+   "ipa": "ˌspik ˈʌp",
+   "example": "Please speak up a bit.",
+   "exampleEs": "Habla un poco más alto.",
+   "examples": [
+    [
+     "Nobody spoke up for him.",
+     "Nadie habló en su defensa."
+    ],
+    [
+     "Speak up if you disagree.",
+     "Di algo si no estás de acuerdo."
+    ]
+   ]
+  },
+  {
+   "lemma": "hear from",
+   "es": "tener noticias de",
+   "formal": "receive news from",
+   "separable": false,
+   "ipa": "ˈhɪr frəm",
+   "example": "I hope to hear from you.",
+   "exampleEs": "Espero tener noticias tuyas.",
+   "examples": [
+    [
+     "Did you hear from Ana?",
+     "¿Supiste algo de Ana?"
+    ],
+    [
+     "We never heard from him.",
+     "Nunca supimos de él."
+    ]
+   ]
+  },
+  {
+   "lemma": "fall apart",
+   "es": "desmoronarse",
+   "formal": "disintegrate",
+   "separable": false,
+   "ipa": "ˌfɔl əˈpɑrt",
+   "example": "My shoes are falling apart.",
+   "exampleEs": "Mis zapatos se caen a pedazos.",
+   "examples": [
+    [
+     "The plan fell apart.",
+     "El plan se vino abajo."
+    ],
+    [
+     "Old books fall apart easily.",
+     "Los libros viejos se deshacen fácilmente."
+    ]
+   ]
+  },
+  {
+   "lemma": "catch up",
+   "es": "ponerse al día",
+   "formal": "reach",
+   "separable": false,
+   "ipa": "ˌkætʃ ˈʌp",
+   "example": "Let’s catch up soon.",
+   "exampleEs": "Pongámonos al día pronto.",
+   "examples": [
+    [
+     "You go; I’ll catch up.",
+     "Ve tú; te alcanzo."
+    ],
+    [
+     "I need to catch up on sleep.",
+     "Necesito recuperar sueño."
+    ]
+   ]
+  },
+  {
+   "lemma": "blow up",
+   "es": "explotar; inflar",
+   "formal": "explode",
+   "separable": true,
+   "ipa": "ˌbloʊ ˈʌp",
+   "example": "Can you blow up the balloons?",
+   "exampleEs": "¿Puedes inflar los globos?",
+   "examples": [
+    [
+     "The car blew up.",
+     "El coche explotó."
+    ],
+    [
+     "Don’t blow up at me.",
+     "No me grites."
+    ]
+   ]
+  },
+  {
+   "lemma": "get up",
+   "es": "levantarse",
+   "formal": "rise",
+   "separable": false,
+   "ipa": "ˌɡɛt ˈʌp",
+   "example": "I get up at seven.",
+   "exampleEs": "Me levanto a las siete.",
+   "examples": [
+    [
+     "He got up very late.",
+     "Se levantó muy tarde."
+    ],
+    [
+     "Get up and stretch.",
+     "Levántate y estírate."
+    ]
+   ]
+  },
+  {
+   "lemma": "get over",
+   "es": "superar",
+   "formal": "recover from",
+   "separable": false,
+   "ipa": "ˌɡɛt ˈoʊvɚ",
+   "example": "She got over the flu.",
+   "exampleEs": "Se recuperó de la gripe.",
+   "examples": [
+    [
+     "I can’t get over it.",
+     "No puedo superarlo."
+    ],
+    [
+     "You’ll get over him.",
+     "Lo superarás."
+    ]
+   ]
+  },
+  {
+   "lemma": "get by",
+   "es": "arreglárselas",
+   "formal": "manage",
+   "separable": false,
+   "ipa": "ˌɡɛt ˈbaɪ",
+   "example": "We get by on one salary.",
+   "exampleEs": "Nos las arreglamos con un sueldo.",
+   "examples": [
+    [
+     "I can get by in French.",
+     "Me defiendo en francés."
+    ],
+    [
+     "How do you get by?",
+     "¿Cómo te las arreglas?"
+    ]
+   ]
+  },
+  {
+   "lemma": "pay back",
+   "es": "devolver dinero",
+   "formal": "repay",
+   "separable": true,
+   "ipa": "ˌpeɪ ˈbæk",
+   "example": "I’ll pay you back tomorrow.",
+   "exampleEs": "Te lo devuelvo mañana.",
+   "examples": [
+    [
+     "He paid back the loan.",
+     "Devolvió el préstamo."
+    ],
+    [
+     "Did you pay her back?",
+     "¿Le devolviste el dinero?"
+    ]
+   ]
+  },
+  {
+   "lemma": "sell out",
+   "es": "agotarse",
+   "formal": "be exhausted",
+   "separable": false,
+   "ipa": "ˌsɛl ˈaʊt",
+   "example": "Tickets sold out fast.",
+   "exampleEs": "Las entradas se agotaron rápido.",
+   "examples": [
+    [
+     "The bread has sold out.",
+     "Se acabó el pan."
+    ],
+    [
+     "Shows often sell out.",
+     "Los espectáculos suelen agotarse."
+    ]
+   ]
+  },
+  {
+   "lemma": "wake up",
+   "es": "despertarse",
+   "formal": "awaken",
+   "separable": true,
+   "ipa": "ˌweɪk ˈʌp",
+   "example": "Wake me up at six.",
+   "exampleEs": "Despiértame a las seis.",
+   "examples": [
+    [
+     "I woke up early today.",
+     "Hoy desperté temprano."
+    ],
+    [
+     "The noise woke up the baby.",
+     "El ruido despertó al bebé."
+    ]
+   ]
+  },
+  {
+   "lemma": "grow up",
+   "es": "crecer, madurar",
+   "formal": "mature",
+   "separable": false,
+   "ipa": "ˌɡroʊ ˈʌp",
+   "example": "I grew up in Mexico.",
+   "exampleEs": "Crecí en México.",
+   "examples": [
+    [
+     "Kids grow up so fast.",
+     "Los niños crecen muy rápido."
+    ],
+    [
+     "Please grow up.",
+     "Madura, por favor."
+    ]
+   ]
+  },
+  {
+   "lemma": "shut down",
+   "es": "cerrar; apagar",
+   "formal": "close",
+   "separable": true,
+   "ipa": "ˌʃʌt ˈdaʊn",
+   "example": "Shut down the computer.",
+   "exampleEs": "Apaga la computadora.",
+   "examples": [
+    [
+     "The factory shut down.",
+     "La fábrica cerró."
+    ],
+    [
+     "They shut down the website.",
+     "Cerraron el sitio web."
+    ]
+   ]
+  },
+  {
+   "lemma": "let down",
+   "es": "decepcionar",
+   "formal": "disappoint",
+   "separable": true,
+   "ipa": "ˌlɛt ˈdaʊn",
+   "example": "Don’t let me down.",
+   "exampleEs": "No me falles.",
+   "examples": [
+    [
+     "He let down his team.",
+     "Decepcionó a su equipo."
+    ],
+    [
+     "I feel let down.",
+     "Me siento decepcionado."
+    ]
+   ]
+  },
+  {
+   "lemma": "wear out",
+   "es": "desgastar; agotar",
+   "formal": "exhaust",
+   "separable": true,
+   "ipa": "ˌwɛr ˈaʊt",
+   "example": "These kids wear me out.",
+   "exampleEs": "Estos niños me agotan.",
+   "examples": [
+    [
+     "My boots wore out.",
+     "Mis botas se gastaron."
+    ],
+    [
+     "Running wears out shoes.",
+     "Correr desgasta el calzado."
+    ]
+   ]
+  },
+  {
+   "lemma": "check in",
+   "es": "registrarse",
+   "formal": "register",
+   "separable": false,
+   "ipa": "ˌtʃɛk ˈɪn",
+   "example": "We checked in at noon.",
+   "exampleEs": "Nos registramos al mediodía.",
+   "examples": [
+    [
+     "Check in online today.",
+     "Haz el registro en línea hoy."
+    ],
+    [
+     "Where do I check in?",
+     "¿Dónde me registro?"
+    ]
+   ]
+  },
+  {
+   "lemma": "check out",
+   "es": "dejar el hotel; revisar",
+   "formal": "leave",
+   "separable": true,
+   "ipa": "ˌtʃɛk ˈaʊt",
+   "example": "We check out tomorrow.",
+   "exampleEs": "Dejamos el hotel mañana.",
+   "examples": [
+    [
+     "Check out this song.",
+     "Escucha esta canción."
+    ],
+    [
+     "Guests must check out early.",
+     "Los huéspedes deben salir temprano."
+    ]
+   ]
+  },
+  {
+   "lemma": "back up",
+   "es": "respaldar",
+   "formal": "support",
+   "separable": true,
+   "ipa": "ˌbæk ˈʌp",
+   "example": "Back up your files.",
+   "exampleEs": "Respalda tus archivos.",
+   "examples": [
+    [
+     "Will you back me up?",
+     "¿Me apoyarás?"
+    ],
+    [
+     "I backed up the photos.",
+     "Respaldé las fotos."
+    ]
+   ]
+  },
+  {
+   "lemma": "sort out",
+   "es": "solucionar, ordenar",
+   "formal": "resolve",
+   "separable": true,
+   "ipa": "ˌsɔrt ˈaʊt",
+   "example": "We’ll sort it out.",
+   "exampleEs": "Lo solucionaremos.",
+   "examples": [
+    [
+     "I sorted out my desk.",
+     "Ordené mi escritorio."
+    ],
+    [
+     "Can you sort out this mess?",
+     "¿Puedes arreglar este lío?"
+    ]
+   ]
+  },
+  {
+   "lemma": "calm down",
+   "es": "calmarse",
+   "formal": "relax",
+   "separable": true,
+   "ipa": "ˌkɑm ˈdaʊn",
+   "example": "Please calm down now.",
+   "exampleEs": "Cálmate ya, por favor.",
+   "examples": [
+    [
+     "She calmed the baby down.",
+     "Calmó al bebé."
+    ],
+    [
+     "He soon calmed down.",
+     "Pronto se calmó."
+    ]
+   ]
+  },
+  {
+   "lemma": "deal with",
+   "es": "encargarse de",
+   "formal": "handle",
+   "separable": false,
+   "ipa": "ˈdil wɪð",
+   "example": "I’ll deal with it.",
+   "exampleEs": "Yo me encargo.",
+   "examples": [
+    [
+     "We deal with complaints daily.",
+     "Atendemos quejas a diario."
+    ],
+    [
+     "How do you deal with stress?",
+     "¿Cómo manejas el estrés?"
+    ]
+   ]
+  },
+  {
+   "lemma": "end up",
+   "es": "terminar (haciendo)",
+   "formal": "finish",
+   "separable": false,
+   "ipa": "ˌɛnd ˈʌp",
+   "example": "We ended up at home.",
+   "exampleEs": "Terminamos en casa.",
+   "examples": [
+    [
+     "You’ll end up tired.",
+     "Acabarás cansado."
+    ],
+    [
+     "I ended up paying.",
+     "Acabé pagando yo."
+    ]
+   ]
+  },
+  {
+   "lemma": "hand in",
+   "es": "entregar (tarea)",
+   "formal": "submit",
+   "separable": true,
+   "ipa": "ˌhænd ˈɪn",
+   "example": "Hand in your essay today.",
+   "exampleEs": "Entrega hoy tu ensayo.",
+   "examples": [
+    [
+     "I handed in the form.",
+     "Entregué el formulario."
+    ],
+    [
+     "Did you hand it in?",
+     "¿Lo entregaste?"
+    ]
+   ]
+  },
+  {
+   "lemma": "hand out",
+   "es": "repartir",
+   "formal": "distribute",
+   "separable": true,
+   "ipa": "ˌhænd ˈaʊt",
+   "example": "Please hand out the copies.",
+   "exampleEs": "Reparte las copias, por favor.",
+   "examples": [
+    [
+     "They handed out free water.",
+     "Repartieron agua gratis."
+    ],
+    [
+     "She is handing out flyers.",
+     "Está repartiendo volantes."
+    ]
+   ]
+  },
+  {
+   "lemma": "try on",
+   "es": "probarse ropa",
+   "formal": "test",
+   "separable": true,
+   "ipa": "ˌtraɪ ˈɑn",
+   "example": "Can I try it on?",
+   "exampleEs": "¿Puedo probármelo?",
+   "examples": [
+    [
+     "He tried on a suit.",
+     "Se probó un traje."
+    ],
+    [
+     "Try on these shoes.",
+     "Pruébate estos zapatos."
+    ]
+   ]
+  },
+  {
+   "lemma": "look up",
+   "es": "buscar (un dato)",
+   "formal": "consult",
+   "separable": true,
+   "ipa": "ˌlʊk ˈʌp",
+   "example": "Look it up online.",
+   "exampleEs": "Búscalo en internet.",
+   "examples": [
+    [
+     "I looked up the word.",
+     "Busqué la palabra."
+    ],
+    [
+     "Can you look up his number?",
+     "¿Puedes buscar su número?"
+    ]
+   ]
+  },
+  {
+   "lemma": "come back",
+   "es": "regresar",
+   "formal": "return",
+   "separable": false,
+   "ipa": "ˌkʌm ˈbæk",
+   "example": "Come back soon.",
+   "exampleEs": "Vuelve pronto.",
+   "examples": [
+    [
+     "He came back last night.",
+     "Regresó anoche."
+    ],
+    [
+     "I’ll come back after lunch.",
+     "Volveré después de comer."
+    ]
+   ]
+  },
+  {
+   "lemma": "call back",
+   "es": "devolver la llamada",
+   "formal": "return a call",
+   "separable": true,
+   "ipa": "ˌkɔl ˈbæk",
+   "example": "I’ll call you back.",
+   "exampleEs": "Te devuelvo la llamada.",
+   "examples": [
+    [
+     "She never called back.",
+     "Nunca devolvió la llamada."
+    ],
+    [
+     "Please call me back today.",
+     "Llámame hoy, por favor."
+    ]
+   ]
+  },
+  {
+   "lemma": "cheer up",
+   "es": "animar(se)",
+   "formal": "encourage",
+   "separable": true,
+   "ipa": "ˌtʃɪr ˈʌp",
+   "example": "Cheer up, my friend.",
+   "exampleEs": "Anímate, amigo.",
+   "examples": [
+    [
+     "This song cheers me up.",
+     "Esta canción me anima."
+    ],
+    [
+     "We tried to cheer him up.",
+     "Intentamos animarlo."
+    ]
+   ]
+  },
+  {
+   "lemma": "clean up",
+   "es": "limpiar, recoger",
+   "formal": "tidy",
+   "separable": true,
+   "ipa": "ˌklin ˈʌp",
+   "example": "Clean up your room.",
+   "exampleEs": "Limpia tu cuarto.",
+   "examples": [
+    [
+     "We cleaned up after dinner.",
+     "Recogimos después de cenar."
+    ],
+    [
+     "Who will clean it up?",
+     "¿Quién lo limpiará?"
+    ]
+   ]
+  },
+  {
+   "lemma": "drop out",
+   "es": "abandonar los estudios",
+   "formal": "withdraw",
+   "separable": false,
+   "ipa": "ˌdrɑp ˈaʊt",
+   "example": "He dropped out of college.",
+   "exampleEs": "Dejó la universidad.",
+   "examples": [
+    [
+     "Don’t drop out now.",
+     "No abandones ahora."
+    ],
+    [
+     "Two runners dropped out.",
+     "Dos corredores abandonaron."
+    ]
+   ]
   }
  ],
  "questions": [
@@ -1306,6 +2123,2850 @@
     "Nobody showed up yesterday"
    ],
    "explanation": "Show up = presentarse."
+  },
+  {
+   "id": "x-put-off-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "put off",
+   "type": "open-cloze",
+   "prompt": "We had to put it ___. (Tuvimos que posponerlo.)",
+   "answers": [
+    "off"
+   ],
+   "explanation": "put off = posponer."
+  },
+  {
+   "id": "x-put-off-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "put off",
+   "type": "word-order",
+   "prompt": "Ordena: Tuvimos que posponerlo.",
+   "answers": [
+    "We had to put it off"
+   ],
+   "explanation": "put off = posponer."
+  },
+  {
+   "id": "x-put-off-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "put off",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "The game was put off until Friday"
+   ],
+   "explanation": "put off = posponer. El partido se pospuso hasta el viernes."
+  },
+  {
+   "id": "x-give-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "give up",
+   "type": "open-cloze",
+   "prompt": "Don’t give ___ now. (No te rindas ahora.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "give up = rendirse, dejar de."
+  },
+  {
+   "id": "x-give-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "give up",
+   "type": "word-order",
+   "prompt": "Ordena: No te rindas ahora.",
+   "answers": [
+    "Don’t give up now"
+   ],
+   "explanation": "give up = rendirse, dejar de."
+  },
+  {
+   "id": "x-give-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "give up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I give up tell me the answer"
+   ],
+   "explanation": "give up = rendirse, dejar de. Me rindo, dime la respuesta."
+  },
+  {
+   "id": "x-turn-down-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn down",
+   "type": "open-cloze",
+   "prompt": "They turned the offer ___. (Rechazaron la oferta.)",
+   "answers": [
+    "down"
+   ],
+   "explanation": "turn down = rechazar."
+  },
+  {
+   "id": "x-turn-down-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn down",
+   "type": "word-order",
+   "prompt": "Ordena: Rechazaron la oferta.",
+   "answers": [
+    "They turned the offer down"
+   ],
+   "explanation": "turn down = rechazar."
+  },
+  {
+   "id": "x-turn-down-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn down",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Please turn down the music"
+   ],
+   "explanation": "turn down = rechazar. Baja la música, por favor."
+  },
+  {
+   "id": "x-look-after-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look after",
+   "type": "open-cloze",
+   "prompt": "Can you look ___ my dog? (¿Puedes cuidar a mi perro?)",
+   "answers": [
+    "after"
+   ],
+   "explanation": "look after = cuidar."
+  },
+  {
+   "id": "x-look-after-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look after",
+   "type": "word-order",
+   "prompt": "Ordena: ¿Puedes cuidar a mi perro?",
+   "answers": [
+    "Can you look after my dog"
+   ],
+   "explanation": "look after = cuidar."
+  },
+  {
+   "id": "x-look-after-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look after",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Look after yourself"
+   ],
+   "explanation": "look after = cuidar. Cuídate."
+  },
+  {
+   "id": "x-put-up-with-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "put up with",
+   "type": "open-cloze",
+   "prompt": "I can’t put ___ the noise. (No aguanto el ruido.)",
+   "answers": [
+    "up with"
+   ],
+   "explanation": "put up with = tolerar, aguantar."
+  },
+  {
+   "id": "x-put-up-with-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "put up with",
+   "type": "word-order",
+   "prompt": "Ordena: No aguanto el ruido.",
+   "answers": [
+    "I can’t put up with the noise"
+   ],
+   "explanation": "put up with = tolerar, aguantar."
+  },
+  {
+   "id": "x-put-up-with-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "put up with",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Why do you put up with him"
+   ],
+   "explanation": "put up with = tolerar, aguantar. ¿Por qué lo toleras?"
+  },
+  {
+   "id": "x-carry-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "carry out",
+   "type": "open-cloze",
+   "prompt": "We carried ___ a survey. (Realizamos una encuesta.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "carry out = llevar a cabo."
+  },
+  {
+   "id": "x-carry-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "carry out",
+   "type": "word-order",
+   "prompt": "Ordena: Realizamos una encuesta.",
+   "answers": [
+    "We carried out a survey"
+   ],
+   "explanation": "carry out = llevar a cabo."
+  },
+  {
+   "id": "x-carry-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "carry out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Tests are carried out daily"
+   ],
+   "explanation": "carry out = llevar a cabo. Las pruebas se realizan a diario."
+  },
+  {
+   "id": "x-run-out-of-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "run out of",
+   "type": "open-cloze",
+   "prompt": "We ran ___ time. (Nos quedamos sin tiempo.)",
+   "answers": [
+    "out of"
+   ],
+   "explanation": "run out of = quedarse sin."
+  },
+  {
+   "id": "x-run-out-of-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "run out of",
+   "type": "word-order",
+   "prompt": "Ordena: Nos quedamos sin tiempo.",
+   "answers": [
+    "We ran out of time"
+   ],
+   "explanation": "run out of = quedarse sin."
+  },
+  {
+   "id": "x-run-out-of-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "run out of",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I’m running out of ideas"
+   ],
+   "explanation": "run out of = quedarse sin. Se me acaban las ideas."
+  },
+  {
+   "id": "x-call-off-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "call off",
+   "type": "open-cloze",
+   "prompt": "They called the meeting ___. (Cancelaron la reunión.)",
+   "answers": [
+    "off"
+   ],
+   "explanation": "call off = cancelar."
+  },
+  {
+   "id": "x-call-off-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "call off",
+   "type": "word-order",
+   "prompt": "Ordena: Cancelaron la reunión.",
+   "answers": [
+    "They called the meeting off"
+   ],
+   "explanation": "call off = cancelar."
+  },
+  {
+   "id": "x-call-off-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "call off",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "They called off the wedding"
+   ],
+   "explanation": "call off = cancelar. Cancelaron la boda."
+  },
+  {
+   "id": "x-bring-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "bring up",
+   "type": "open-cloze",
+   "prompt": "She brought it ___ at lunch. (Lo mencionó en el almuerzo.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "bring up = mencionar un tema; criar."
+  },
+  {
+   "id": "x-bring-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "bring up",
+   "type": "word-order",
+   "prompt": "Ordena: Lo mencionó en el almuerzo.",
+   "answers": [
+    "She brought it up at lunch"
+   ],
+   "explanation": "bring up = mencionar un tema; criar."
+  },
+  {
+   "id": "x-bring-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "bring up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "She was brought up by her aunt"
+   ],
+   "explanation": "bring up = mencionar un tema; criar. La crio su tía."
+  },
+  {
+   "id": "x-come-across-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come across",
+   "type": "open-cloze",
+   "prompt": "I came ___ an old photo. (Encontré una foto antigua.)",
+   "answers": [
+    "across"
+   ],
+   "explanation": "come across = encontrar por casualidad."
+  },
+  {
+   "id": "x-come-across-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come across",
+   "type": "word-order",
+   "prompt": "Ordena: Encontré una foto antigua.",
+   "answers": [
+    "I came across an old photo"
+   ],
+   "explanation": "come across = encontrar por casualidad."
+  },
+  {
+   "id": "x-come-across-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come across",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Have you come across my keys"
+   ],
+   "explanation": "come across = encontrar por casualidad. ¿Has visto por ahí mis llaves?"
+  },
+  {
+   "id": "x-look-forward-to-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look forward to",
+   "type": "open-cloze",
+   "prompt": "I look ___ meeting you. (Espero con ganas conocerte.)",
+   "answers": [
+    "forward to"
+   ],
+   "explanation": "look forward to = esperar con ilusión."
+  },
+  {
+   "id": "x-look-forward-to-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look forward to",
+   "type": "word-order",
+   "prompt": "Ordena: Espero con ganas conocerte.",
+   "answers": [
+    "I look forward to meeting you"
+   ],
+   "explanation": "look forward to = esperar con ilusión."
+  },
+  {
+   "id": "x-look-forward-to-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look forward to",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I’m looking forward to seeing you"
+   ],
+   "explanation": "look forward to = esperar con ilusión. Tengo muchas ganas de verte."
+  },
+  {
+   "id": "x-get-away-with-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get away with",
+   "type": "open-cloze",
+   "prompt": "He got ___ cheating. (Se salió con la suya haciendo trampa.)",
+   "answers": [
+    "away with"
+   ],
+   "explanation": "get away with = salirse con la suya."
+  },
+  {
+   "id": "x-get-away-with-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get away with",
+   "type": "word-order",
+   "prompt": "Ordena: Se salió con la suya haciendo trampa.",
+   "answers": [
+    "He got away with cheating"
+   ],
+   "explanation": "get away with = salirse con la suya."
+  },
+  {
+   "id": "x-get-away-with-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get away with",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "He gets away with everything"
+   ],
+   "explanation": "get away with = salirse con la suya. Siempre se sale con la suya."
+  },
+  {
+   "id": "x-live-up-to-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "live up to",
+   "type": "open-cloze",
+   "prompt": "The film lived ___ the hype. (La película estuvo a la altura.)",
+   "answers": [
+    "up to"
+   ],
+   "explanation": "live up to = estar a la altura de."
+  },
+  {
+   "id": "x-live-up-to-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "live up to",
+   "type": "word-order",
+   "prompt": "Ordena: La película estuvo a la altura.",
+   "answers": [
+    "The film lived up to the hype"
+   ],
+   "explanation": "live up to = estar a la altura de."
+  },
+  {
+   "id": "x-live-up-to-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "live up to",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "It’s hard to live up to expectations"
+   ],
+   "explanation": "live up to = estar a la altura de. Es difícil cumplir las expectativas."
+  },
+  {
+   "id": "x-turn-off-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn off",
+   "type": "open-cloze",
+   "prompt": "Turn the TV ___. (Apaga la tele.)",
+   "answers": [
+    "off"
+   ],
+   "explanation": "turn off = apagar."
+  },
+  {
+   "id": "x-turn-off-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn off",
+   "type": "word-order",
+   "prompt": "Ordena: Apaga la tele.",
+   "answers": [
+    "Turn the TV off"
+   ],
+   "explanation": "turn off = apagar."
+  },
+  {
+   "id": "x-turn-off-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn off",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I turned my phone off"
+   ],
+   "explanation": "turn off = apagar. Apagué mi teléfono."
+  },
+  {
+   "id": "x-turn-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn up",
+   "type": "open-cloze",
+   "prompt": "He turned ___ late. (Llegó tarde.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "turn up = aparecer; subir volumen."
+  },
+  {
+   "id": "x-turn-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn up",
+   "type": "word-order",
+   "prompt": "Ordena: Llegó tarde.",
+   "answers": [
+    "He turned up late"
+   ],
+   "explanation": "turn up = aparecer; subir volumen."
+  },
+  {
+   "id": "x-turn-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "turn up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Turn up the volume"
+   ],
+   "explanation": "turn up = aparecer; subir volumen. Sube el volumen."
+  },
+  {
+   "id": "x-pick-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "pick up",
+   "type": "open-cloze",
+   "prompt": "I’ll pick her ___ at six. (La recogeré a las seis.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "pick up = recoger; aprender."
+  },
+  {
+   "id": "x-pick-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "pick up",
+   "type": "word-order",
+   "prompt": "Ordena: La recogeré a las seis.",
+   "answers": [
+    "I’ll pick her up at six"
+   ],
+   "explanation": "pick up = recoger; aprender."
+  },
+  {
+   "id": "x-pick-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "pick up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Pick up your clothes"
+   ],
+   "explanation": "pick up = recoger; aprender. Recoge tu ropa."
+  },
+  {
+   "id": "x-break-down-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "break down",
+   "type": "open-cloze",
+   "prompt": "My car broke ___. (Se me averió el coche.)",
+   "answers": [
+    "down"
+   ],
+   "explanation": "break down = averiarse; derrumbarse."
+  },
+  {
+   "id": "x-break-down-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "break down",
+   "type": "word-order",
+   "prompt": "Ordena: Se me averió el coche.",
+   "answers": [
+    "My car broke down"
+   ],
+   "explanation": "break down = averiarse; derrumbarse."
+  },
+  {
+   "id": "x-break-down-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "break down",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "She broke down in tears"
+   ],
+   "explanation": "break down = averiarse; derrumbarse. Se echó a llorar."
+  },
+  {
+   "id": "x-break-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "break up",
+   "type": "open-cloze",
+   "prompt": "They broke ___ last year. (Rompieron el año pasado.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "break up = separarse, romper."
+  },
+  {
+   "id": "x-break-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "break up",
+   "type": "word-order",
+   "prompt": "Ordena: Rompieron el año pasado.",
+   "answers": [
+    "They broke up last year"
+   ],
+   "explanation": "break up = separarse, romper."
+  },
+  {
+   "id": "x-break-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "break up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "The band broke up in 2010"
+   ],
+   "explanation": "break up = separarse, romper. La banda se separó en 2010."
+  },
+  {
+   "id": "x-find-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "find out",
+   "type": "open-cloze",
+   "prompt": "I found ___ the truth. (Averigüé la verdad.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "find out = averiguar."
+  },
+  {
+   "id": "x-find-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "find out",
+   "type": "word-order",
+   "prompt": "Ordena: Averigüé la verdad.",
+   "answers": [
+    "I found out the truth"
+   ],
+   "explanation": "find out = averiguar."
+  },
+  {
+   "id": "x-find-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "find out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "We found out too late"
+   ],
+   "explanation": "find out = averiguar. Nos enteramos demasiado tarde."
+  },
+  {
+   "id": "x-figure-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "figure out",
+   "type": "open-cloze",
+   "prompt": "We figured it ___. (Lo resolvimos.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "figure out = entender, resolver."
+  },
+  {
+   "id": "x-figure-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "figure out",
+   "type": "word-order",
+   "prompt": "Ordena: Lo resolvimos.",
+   "answers": [
+    "We figured it out"
+   ],
+   "explanation": "figure out = entender, resolver."
+  },
+  {
+   "id": "x-figure-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "figure out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Figure it out yourself"
+   ],
+   "explanation": "figure out = entender, resolver. Resuélvelo tú."
+  },
+  {
+   "id": "x-fill-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "fill out",
+   "type": "open-cloze",
+   "prompt": "Please fill this form ___. (Rellena este formulario, por favor.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "fill out = rellenar (formulario)."
+  },
+  {
+   "id": "x-fill-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "fill out",
+   "type": "word-order",
+   "prompt": "Ordena: Rellena este formulario, por favor.",
+   "answers": [
+    "Please fill this form out"
+   ],
+   "explanation": "fill out = rellenar (formulario)."
+  },
+  {
+   "id": "x-fill-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "fill out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Fill it out in capitals"
+   ],
+   "explanation": "fill out = rellenar (formulario). Rellénalo con mayúsculas."
+  },
+  {
+   "id": "x-set-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "set up",
+   "type": "open-cloze",
+   "prompt": "She set ___ a company. (Ella montó una empresa.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "set up = montar, establecer."
+  },
+  {
+   "id": "x-set-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "set up",
+   "type": "word-order",
+   "prompt": "Ordena: Ella montó una empresa.",
+   "answers": [
+    "She set up a company"
+   ],
+   "explanation": "set up = montar, establecer."
+  },
+  {
+   "id": "x-set-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "set up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "He set the tent up"
+   ],
+   "explanation": "set up = montar, establecer. Montó la tienda de campaña."
+  },
+  {
+   "id": "x-take-off-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take off",
+   "type": "open-cloze",
+   "prompt": "Take your shoes ___. (Quítate los zapatos.)",
+   "answers": [
+    "off"
+   ],
+   "explanation": "take off = despegar; quitarse."
+  },
+  {
+   "id": "x-take-off-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take off",
+   "type": "word-order",
+   "prompt": "Ordena: Quítate los zapatos.",
+   "answers": [
+    "Take your shoes off"
+   ],
+   "explanation": "take off = despegar; quitarse."
+  },
+  {
+   "id": "x-take-off-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take off",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "He took off his jacket"
+   ],
+   "explanation": "take off = despegar; quitarse. Se quitó la chaqueta."
+  },
+  {
+   "id": "x-take-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take up",
+   "type": "open-cloze",
+   "prompt": "I took ___ yoga. (Empecé yoga.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "take up = empezar (afición)."
+  },
+  {
+   "id": "x-take-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take up",
+   "type": "word-order",
+   "prompt": "Ordena: Empecé yoga.",
+   "answers": [
+    "I took up yoga"
+   ],
+   "explanation": "take up = empezar (afición)."
+  },
+  {
+   "id": "x-take-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "The bed takes up too much space"
+   ],
+   "explanation": "take up = empezar (afición). La cama ocupa demasiado espacio."
+  },
+  {
+   "id": "x-take-over-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take over",
+   "type": "open-cloze",
+   "prompt": "A rival took the firm ___. (Un rival tomó el control de la empresa.)",
+   "answers": [
+    "over"
+   ],
+   "explanation": "take over = asumir el control."
+  },
+  {
+   "id": "x-take-over-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take over",
+   "type": "word-order",
+   "prompt": "Ordena: Un rival tomó el control de la empresa.",
+   "answers": [
+    "A rival took the firm over"
+   ],
+   "explanation": "take over = asumir el control."
+  },
+  {
+   "id": "x-take-over-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "take over",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "She took over as director"
+   ],
+   "explanation": "take over = asumir el control. Asumió como directora."
+  },
+  {
+   "id": "x-look-into-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look into",
+   "type": "open-cloze",
+   "prompt": "We’ll look ___ the complaint. (Investigaremos la queja.)",
+   "answers": [
+    "into"
+   ],
+   "explanation": "look into = investigar."
+  },
+  {
+   "id": "x-look-into-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look into",
+   "type": "word-order",
+   "prompt": "Ordena: Investigaremos la queja.",
+   "answers": [
+    "We’ll look into the complaint"
+   ],
+   "explanation": "look into = investigar."
+  },
+  {
+   "id": "x-look-into-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look into",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I’ll look into it"
+   ],
+   "explanation": "look into = investigar. Lo voy a revisar."
+  },
+  {
+   "id": "x-get-along-with-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get along with",
+   "type": "open-cloze",
+   "prompt": "I get ___ my boss. (Me llevo bien con mi jefe.)",
+   "answers": [
+    "along with"
+   ],
+   "explanation": "get along with = llevarse bien con."
+  },
+  {
+   "id": "x-get-along-with-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get along with",
+   "type": "word-order",
+   "prompt": "Ordena: Me llevo bien con mi jefe.",
+   "answers": [
+    "I get along with my boss"
+   ],
+   "explanation": "get along with = llevarse bien con."
+  },
+  {
+   "id": "x-get-along-with-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get along with",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "He gets along with everyone"
+   ],
+   "explanation": "get along with = llevarse bien con. Se lleva bien con todos."
+  },
+  {
+   "id": "x-come-up-with-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come up with",
+   "type": "open-cloze",
+   "prompt": "She came ___ a plan. (Se le ocurrió un plan.)",
+   "answers": [
+    "up with"
+   ],
+   "explanation": "come up with = idear, proponer."
+  },
+  {
+   "id": "x-come-up-with-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come up with",
+   "type": "word-order",
+   "prompt": "Ordena: Se le ocurrió un plan.",
+   "answers": [
+    "She came up with a plan"
+   ],
+   "explanation": "come up with = idear, proponer."
+  },
+  {
+   "id": "x-come-up-with-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come up with",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Who came up with that"
+   ],
+   "explanation": "come up with = idear, proponer. ¿A quién se le ocurrió eso?"
+  },
+  {
+   "id": "x-go-through-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "go through",
+   "type": "open-cloze",
+   "prompt": "He went ___ a hard time. (Pasó por un momento difícil.)",
+   "answers": [
+    "through"
+   ],
+   "explanation": "go through = pasar por; revisar."
+  },
+  {
+   "id": "x-go-through-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "go through",
+   "type": "word-order",
+   "prompt": "Ordena: Pasó por un momento difícil.",
+   "answers": [
+    "He went through a hard time"
+   ],
+   "explanation": "go through = pasar por; revisar."
+  },
+  {
+   "id": "x-go-through-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "go through",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "She went through a lot"
+   ],
+   "explanation": "go through = pasar por; revisar. Ella pasó por mucho."
+  },
+  {
+   "id": "x-point-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "point out",
+   "type": "open-cloze",
+   "prompt": "He pointed ___ a mistake. (Señaló un error.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "point out = señalar, destacar."
+  },
+  {
+   "id": "x-point-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "point out",
+   "type": "word-order",
+   "prompt": "Ordena: Señaló un error.",
+   "answers": [
+    "He pointed out a mistake"
+   ],
+   "explanation": "point out = señalar, destacar."
+  },
+  {
+   "id": "x-point-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "point out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Can you point her out"
+   ],
+   "explanation": "point out = señalar, destacar. ¿Puedes señalármela?"
+  },
+  {
+   "id": "x-work-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "work out",
+   "type": "open-cloze",
+   "prompt": "I work ___ every morning. (Hago ejercicio cada mañana.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "work out = resolver; hacer ejercicio."
+  },
+  {
+   "id": "x-work-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "work out",
+   "type": "word-order",
+   "prompt": "Ordena: Hago ejercicio cada mañana.",
+   "answers": [
+    "I work out every morning"
+   ],
+   "explanation": "work out = resolver; hacer ejercicio."
+  },
+  {
+   "id": "x-work-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "work out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "We worked out the total"
+   ],
+   "explanation": "work out = resolver; hacer ejercicio. Calculamos el total."
+  },
+  {
+   "id": "x-hold-on-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hold on",
+   "type": "open-cloze",
+   "prompt": "Hold ___ a minute. (Espera un momento.)",
+   "answers": [
+    "on"
+   ],
+   "explanation": "hold on = esperar."
+  },
+  {
+   "id": "x-hold-on-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hold on",
+   "type": "word-order",
+   "prompt": "Ordena: Espera un momento.",
+   "answers": [
+    "Hold on a minute"
+   ],
+   "explanation": "hold on = esperar."
+  },
+  {
+   "id": "x-hold-on-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hold on",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Can you hold on please"
+   ],
+   "explanation": "hold on = esperar. ¿Puede esperar, por favor?"
+  },
+  {
+   "id": "x-show-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "show up",
+   "type": "open-cloze",
+   "prompt": "Nobody showed ___. (No se presentó nadie.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "show up = presentarse."
+  },
+  {
+   "id": "x-show-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "show up",
+   "type": "word-order",
+   "prompt": "Ordena: No se presentó nadie.",
+   "answers": [
+    "Nobody showed up"
+   ],
+   "explanation": "show up = presentarse."
+  },
+  {
+   "id": "x-show-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "show up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "She never shows up on time"
+   ],
+   "explanation": "show up = presentarse. Nunca llega a tiempo."
+  },
+  {
+   "id": "x-cut-down-on-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "cut down on",
+   "type": "open-cloze",
+   "prompt": "I’m cutting ___ sugar. (Estoy reduciendo el azúcar.)",
+   "answers": [
+    "down on"
+   ],
+   "explanation": "cut down on = reducir el consumo de."
+  },
+  {
+   "id": "x-cut-down-on-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "cut down on",
+   "type": "word-order",
+   "prompt": "Ordena: Estoy reduciendo el azúcar.",
+   "answers": [
+    "I’m cutting down on sugar"
+   ],
+   "explanation": "cut down on = reducir el consumo de."
+  },
+  {
+   "id": "x-cut-down-on-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "cut down on",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "We cut down on expenses"
+   ],
+   "explanation": "cut down on = reducir el consumo de. Redujimos los gastos."
+  },
+  {
+   "id": "x-rely-on-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "rely on",
+   "type": "open-cloze",
+   "prompt": "You can rely ___ me. (Puedes contar conmigo.)",
+   "answers": [
+    "on"
+   ],
+   "explanation": "rely on = depender de, contar con."
+  },
+  {
+   "id": "x-rely-on-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "rely on",
+   "type": "word-order",
+   "prompt": "Ordena: Puedes contar conmigo.",
+   "answers": [
+    "You can rely on me"
+   ],
+   "explanation": "rely on = depender de, contar con."
+  },
+  {
+   "id": "x-rely-on-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "rely on",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Don’t rely on luck"
+   ],
+   "explanation": "rely on = depender de, contar con. No te fíes de la suerte."
+  },
+  {
+   "id": "x-drop-off-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "drop off",
+   "type": "open-cloze",
+   "prompt": "Can you drop me ___ here? (¿Puedes dejarme aquí?)",
+   "answers": [
+    "off"
+   ],
+   "explanation": "drop off = dejar (a alguien)."
+  },
+  {
+   "id": "x-drop-off-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "drop off",
+   "type": "word-order",
+   "prompt": "Ordena: ¿Puedes dejarme aquí?",
+   "answers": [
+    "Can you drop me off here"
+   ],
+   "explanation": "drop off = dejar (a alguien)."
+  },
+  {
+   "id": "x-drop-off-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "drop off",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Drop off the package today"
+   ],
+   "explanation": "drop off = dejar (a alguien). Entrega el paquete hoy."
+  },
+  {
+   "id": "x-make-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "make up",
+   "type": "open-cloze",
+   "prompt": "He made ___ a story. (Él inventó una historia.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "make up = inventar; reconciliarse."
+  },
+  {
+   "id": "x-make-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "make up",
+   "type": "word-order",
+   "prompt": "Ordena: Él inventó una historia.",
+   "answers": [
+    "He made up a story"
+   ],
+   "explanation": "make up = inventar; reconciliarse."
+  },
+  {
+   "id": "x-make-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "make up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Don’t make up excuses"
+   ],
+   "explanation": "make up = inventar; reconciliarse. No inventes excusas."
+  },
+  {
+   "id": "x-throw-away-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "throw away",
+   "type": "open-cloze",
+   "prompt": "Don’t throw ___ the receipt. (No tires el recibo.)",
+   "answers": [
+    "away"
+   ],
+   "explanation": "throw away = tirar a la basura."
+  },
+  {
+   "id": "x-throw-away-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "throw away",
+   "type": "word-order",
+   "prompt": "Ordena: No tires el recibo.",
+   "answers": [
+    "Don’t throw away the receipt"
+   ],
+   "explanation": "throw away = tirar a la basura."
+  },
+  {
+   "id": "x-throw-away-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "throw away",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I never throw away books"
+   ],
+   "explanation": "throw away = tirar a la basura. Nunca tiro libros."
+  },
+  {
+   "id": "x-keep-up-with-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "keep up with",
+   "type": "open-cloze",
+   "prompt": "I can’t keep ___ you. (No puedo seguirte el ritmo.)",
+   "answers": [
+    "up with"
+   ],
+   "explanation": "keep up with = seguir el ritmo de."
+  },
+  {
+   "id": "x-keep-up-with-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "keep up with",
+   "type": "word-order",
+   "prompt": "Ordena: No puedo seguirte el ritmo.",
+   "answers": [
+    "I can’t keep up with you"
+   ],
+   "explanation": "keep up with = seguir el ritmo de."
+  },
+  {
+   "id": "x-keep-up-with-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "keep up with",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Try to keep up with us"
+   ],
+   "explanation": "keep up with = seguir el ritmo de. Intenta seguirnos el paso."
+  },
+  {
+   "id": "x-stick-to-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stick to",
+   "type": "open-cloze",
+   "prompt": "Please stick ___ the plan. (Sigue el plan, por favor.)",
+   "answers": [
+    "to"
+   ],
+   "explanation": "stick to = atenerse a."
+  },
+  {
+   "id": "x-stick-to-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stick to",
+   "type": "word-order",
+   "prompt": "Ordena: Sigue el plan, por favor.",
+   "answers": [
+    "Please stick to the plan"
+   ],
+   "explanation": "stick to = atenerse a."
+  },
+  {
+   "id": "x-stick-to-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stick to",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "We must stick to the budget"
+   ],
+   "explanation": "stick to = atenerse a. Debemos ceñirnos al presupuesto."
+  },
+  {
+   "id": "x-stand-for-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stand for",
+   "type": "open-cloze",
+   "prompt": "What does UN stand ___? (¿Qué significa UN?)",
+   "answers": [
+    "for"
+   ],
+   "explanation": "stand for = significar (siglas)."
+  },
+  {
+   "id": "x-stand-for-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stand for",
+   "type": "word-order",
+   "prompt": "Ordena: ¿Qué significa UN?",
+   "answers": [
+    "What does UN stand for"
+   ],
+   "explanation": "stand for = significar (siglas)."
+  },
+  {
+   "id": "x-stand-for-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stand for",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I stand for equal rights"
+   ],
+   "explanation": "stand for = significar (siglas). Defiendo la igualdad de derechos."
+  },
+  {
+   "id": "x-stand-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stand out",
+   "type": "open-cloze",
+   "prompt": "Her red coat stands ___. (Su abrigo rojo destaca.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "stand out = destacar."
+  },
+  {
+   "id": "x-stand-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stand out",
+   "type": "word-order",
+   "prompt": "Ordena: Su abrigo rojo destaca.",
+   "answers": [
+    "Her red coat stands out"
+   ],
+   "explanation": "stand out = destacar."
+  },
+  {
+   "id": "x-stand-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "stand out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "One candidate stood out"
+   ],
+   "explanation": "stand out = destacar. Un candidato destacó."
+  },
+  {
+   "id": "x-sit-down-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sit down",
+   "type": "open-cloze",
+   "prompt": "Please sit ___ here. (Siéntate aquí, por favor.)",
+   "answers": [
+    "down"
+   ],
+   "explanation": "sit down = sentarse."
+  },
+  {
+   "id": "x-sit-down-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sit down",
+   "type": "word-order",
+   "prompt": "Ordena: Siéntate aquí, por favor.",
+   "answers": [
+    "Please sit down here"
+   ],
+   "explanation": "sit down = sentarse."
+  },
+  {
+   "id": "x-sit-down-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sit down",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Sit down and relax"
+   ],
+   "explanation": "sit down = sentarse. Siéntate y relájate."
+  },
+  {
+   "id": "x-write-down-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "write down",
+   "type": "open-cloze",
+   "prompt": "Write ___ your name. (Anota tu nombre.)",
+   "answers": [
+    "down"
+   ],
+   "explanation": "write down = anotar."
+  },
+  {
+   "id": "x-write-down-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "write down",
+   "type": "word-order",
+   "prompt": "Ordena: Anota tu nombre.",
+   "answers": [
+    "Write down your name"
+   ],
+   "explanation": "write down = anotar."
+  },
+  {
+   "id": "x-write-down-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "write down",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Please write it down"
+   ],
+   "explanation": "write down = anotar. Anótalo, por favor."
+  },
+  {
+   "id": "x-hang-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hang out",
+   "type": "open-cloze",
+   "prompt": "We hang ___ every Friday. (Quedamos todos los viernes.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "hang out = pasar el rato."
+  },
+  {
+   "id": "x-hang-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hang out",
+   "type": "word-order",
+   "prompt": "Ordena: Quedamos todos los viernes.",
+   "answers": [
+    "We hang out every Friday"
+   ],
+   "explanation": "hang out = pasar el rato."
+  },
+  {
+   "id": "x-hang-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hang out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Teens hang out at malls"
+   ],
+   "explanation": "hang out = pasar el rato. Los adolescentes pasan el rato en centros comerciales."
+  },
+  {
+   "id": "x-hang-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hang up",
+   "type": "open-cloze",
+   "prompt": "Don’t hang ___ yet. (No cuelgues todavía.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "hang up = colgar (el teléfono)."
+  },
+  {
+   "id": "x-hang-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hang up",
+   "type": "word-order",
+   "prompt": "Ordena: No cuelgues todavía.",
+   "answers": [
+    "Don’t hang up yet"
+   ],
+   "explanation": "hang up = colgar (el teléfono)."
+  },
+  {
+   "id": "x-hang-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hang up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I have to hang up now"
+   ],
+   "explanation": "hang up = colgar (el teléfono). Tengo que colgar ya."
+  },
+  {
+   "id": "x-leave-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "leave out",
+   "type": "open-cloze",
+   "prompt": "You left ___ a word. (Omitiste una palabra.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "leave out = omitir."
+  },
+  {
+   "id": "x-leave-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "leave out",
+   "type": "word-order",
+   "prompt": "Ordena: Omitiste una palabra.",
+   "answers": [
+    "You left out a word"
+   ],
+   "explanation": "leave out = omitir."
+  },
+  {
+   "id": "x-leave-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "leave out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "We can leave out this part"
+   ],
+   "explanation": "leave out = omitir. Podemos omitir esta parte."
+  },
+  {
+   "id": "x-think-over-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "think over",
+   "type": "open-cloze",
+   "prompt": "Think it ___ tonight. (Piénsalo esta noche.)",
+   "answers": [
+    "over"
+   ],
+   "explanation": "think over = pensar bien."
+  },
+  {
+   "id": "x-think-over-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "think over",
+   "type": "word-order",
+   "prompt": "Ordena: Piénsalo esta noche.",
+   "answers": [
+    "Think it over tonight"
+   ],
+   "explanation": "think over = pensar bien."
+  },
+  {
+   "id": "x-think-over-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "think over",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "She thought the offer over"
+   ],
+   "explanation": "think over = pensar bien. Meditó la oferta."
+  },
+  {
+   "id": "x-speak-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "speak up",
+   "type": "open-cloze",
+   "prompt": "Please speak ___ a bit. (Habla un poco más alto.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "speak up = hablar más alto; opinar."
+  },
+  {
+   "id": "x-speak-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "speak up",
+   "type": "word-order",
+   "prompt": "Ordena: Habla un poco más alto.",
+   "answers": [
+    "Please speak up a bit"
+   ],
+   "explanation": "speak up = hablar más alto; opinar."
+  },
+  {
+   "id": "x-speak-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "speak up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Speak up if you disagree"
+   ],
+   "explanation": "speak up = hablar más alto; opinar. Di algo si no estás de acuerdo."
+  },
+  {
+   "id": "x-hear-from-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hear from",
+   "type": "open-cloze",
+   "prompt": "I hope to hear ___ you. (Espero tener noticias tuyas.)",
+   "answers": [
+    "from"
+   ],
+   "explanation": "hear from = tener noticias de."
+  },
+  {
+   "id": "x-hear-from-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hear from",
+   "type": "word-order",
+   "prompt": "Ordena: Espero tener noticias tuyas.",
+   "answers": [
+    "I hope to hear from you"
+   ],
+   "explanation": "hear from = tener noticias de."
+  },
+  {
+   "id": "x-hear-from-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hear from",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "We never heard from him"
+   ],
+   "explanation": "hear from = tener noticias de. Nunca supimos de él."
+  },
+  {
+   "id": "x-fall-apart-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "fall apart",
+   "type": "open-cloze",
+   "prompt": "My shoes are falling ___. (Mis zapatos se caen a pedazos.)",
+   "answers": [
+    "apart"
+   ],
+   "explanation": "fall apart = desmoronarse."
+  },
+  {
+   "id": "x-fall-apart-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "fall apart",
+   "type": "word-order",
+   "prompt": "Ordena: Mis zapatos se caen a pedazos.",
+   "answers": [
+    "My shoes are falling apart"
+   ],
+   "explanation": "fall apart = desmoronarse."
+  },
+  {
+   "id": "x-fall-apart-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "fall apart",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Old books fall apart easily"
+   ],
+   "explanation": "fall apart = desmoronarse. Los libros viejos se deshacen fácilmente."
+  },
+  {
+   "id": "x-catch-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "catch up",
+   "type": "open-cloze",
+   "prompt": "Let’s catch ___ soon. (Pongámonos al día pronto.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "catch up = ponerse al día."
+  },
+  {
+   "id": "x-catch-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "catch up",
+   "type": "word-order",
+   "prompt": "Ordena: Pongámonos al día pronto.",
+   "answers": [
+    "Let’s catch up soon"
+   ],
+   "explanation": "catch up = ponerse al día."
+  },
+  {
+   "id": "x-catch-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "catch up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I need to catch up on sleep"
+   ],
+   "explanation": "catch up = ponerse al día. Necesito recuperar sueño."
+  },
+  {
+   "id": "x-blow-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "blow up",
+   "type": "open-cloze",
+   "prompt": "Can you blow ___ the balloons? (¿Puedes inflar los globos?)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "blow up = explotar; inflar."
+  },
+  {
+   "id": "x-blow-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "blow up",
+   "type": "word-order",
+   "prompt": "Ordena: ¿Puedes inflar los globos?",
+   "answers": [
+    "Can you blow up the balloons"
+   ],
+   "explanation": "blow up = explotar; inflar."
+  },
+  {
+   "id": "x-blow-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "blow up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Don’t blow up at me"
+   ],
+   "explanation": "blow up = explotar; inflar. No me grites."
+  },
+  {
+   "id": "x-get-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get up",
+   "type": "open-cloze",
+   "prompt": "I get ___ at seven. (Me levanto a las siete.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "get up = levantarse."
+  },
+  {
+   "id": "x-get-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get up",
+   "type": "word-order",
+   "prompt": "Ordena: Me levanto a las siete.",
+   "answers": [
+    "I get up at seven"
+   ],
+   "explanation": "get up = levantarse."
+  },
+  {
+   "id": "x-get-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Get up and stretch"
+   ],
+   "explanation": "get up = levantarse. Levántate y estírate."
+  },
+  {
+   "id": "x-get-over-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get over",
+   "type": "open-cloze",
+   "prompt": "She got ___ the flu. (Se recuperó de la gripe.)",
+   "answers": [
+    "over"
+   ],
+   "explanation": "get over = superar."
+  },
+  {
+   "id": "x-get-over-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get over",
+   "type": "word-order",
+   "prompt": "Ordena: Se recuperó de la gripe.",
+   "answers": [
+    "She got over the flu"
+   ],
+   "explanation": "get over = superar."
+  },
+  {
+   "id": "x-get-over-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get over",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "You’ll get over him"
+   ],
+   "explanation": "get over = superar. Lo superarás."
+  },
+  {
+   "id": "x-get-by-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get by",
+   "type": "open-cloze",
+   "prompt": "We get ___ on one salary. (Nos las arreglamos con un sueldo.)",
+   "answers": [
+    "by"
+   ],
+   "explanation": "get by = arreglárselas."
+  },
+  {
+   "id": "x-get-by-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get by",
+   "type": "word-order",
+   "prompt": "Ordena: Nos las arreglamos con un sueldo.",
+   "answers": [
+    "We get by on one salary"
+   ],
+   "explanation": "get by = arreglárselas."
+  },
+  {
+   "id": "x-get-by-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "get by",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "How do you get by"
+   ],
+   "explanation": "get by = arreglárselas. ¿Cómo te las arreglas?"
+  },
+  {
+   "id": "x-pay-back-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "pay back",
+   "type": "open-cloze",
+   "prompt": "I’ll pay you ___ tomorrow. (Te lo devuelvo mañana.)",
+   "answers": [
+    "back"
+   ],
+   "explanation": "pay back = devolver dinero."
+  },
+  {
+   "id": "x-pay-back-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "pay back",
+   "type": "word-order",
+   "prompt": "Ordena: Te lo devuelvo mañana.",
+   "answers": [
+    "I’ll pay you back tomorrow"
+   ],
+   "explanation": "pay back = devolver dinero."
+  },
+  {
+   "id": "x-pay-back-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "pay back",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Did you pay her back"
+   ],
+   "explanation": "pay back = devolver dinero. ¿Le devolviste el dinero?"
+  },
+  {
+   "id": "x-sell-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sell out",
+   "type": "open-cloze",
+   "prompt": "Tickets sold ___ fast. (Las entradas se agotaron rápido.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "sell out = agotarse."
+  },
+  {
+   "id": "x-sell-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sell out",
+   "type": "word-order",
+   "prompt": "Ordena: Las entradas se agotaron rápido.",
+   "answers": [
+    "Tickets sold out fast"
+   ],
+   "explanation": "sell out = agotarse."
+  },
+  {
+   "id": "x-sell-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sell out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Shows often sell out"
+   ],
+   "explanation": "sell out = agotarse. Los espectáculos suelen agotarse."
+  },
+  {
+   "id": "x-wake-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "wake up",
+   "type": "open-cloze",
+   "prompt": "Wake me ___ at six. (Despiértame a las seis.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "wake up = despertarse."
+  },
+  {
+   "id": "x-wake-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "wake up",
+   "type": "word-order",
+   "prompt": "Ordena: Despiértame a las seis.",
+   "answers": [
+    "Wake me up at six"
+   ],
+   "explanation": "wake up = despertarse."
+  },
+  {
+   "id": "x-wake-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "wake up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "The noise woke up the baby"
+   ],
+   "explanation": "wake up = despertarse. El ruido despertó al bebé."
+  },
+  {
+   "id": "x-grow-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "grow up",
+   "type": "open-cloze",
+   "prompt": "I grew ___ in Mexico. (Crecí en México.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "grow up = crecer, madurar."
+  },
+  {
+   "id": "x-grow-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "grow up",
+   "type": "word-order",
+   "prompt": "Ordena: Crecí en México.",
+   "answers": [
+    "I grew up in Mexico"
+   ],
+   "explanation": "grow up = crecer, madurar."
+  },
+  {
+   "id": "x-grow-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "grow up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Please grow up"
+   ],
+   "explanation": "grow up = crecer, madurar. Madura, por favor."
+  },
+  {
+   "id": "x-shut-down-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "shut down",
+   "type": "open-cloze",
+   "prompt": "Shut ___ the computer. (Apaga la computadora.)",
+   "answers": [
+    "down"
+   ],
+   "explanation": "shut down = cerrar; apagar."
+  },
+  {
+   "id": "x-shut-down-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "shut down",
+   "type": "word-order",
+   "prompt": "Ordena: Apaga la computadora.",
+   "answers": [
+    "Shut down the computer"
+   ],
+   "explanation": "shut down = cerrar; apagar."
+  },
+  {
+   "id": "x-shut-down-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "shut down",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "They shut down the website"
+   ],
+   "explanation": "shut down = cerrar; apagar. Cerraron el sitio web."
+  },
+  {
+   "id": "x-let-down-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "let down",
+   "type": "open-cloze",
+   "prompt": "Don’t let me ___. (No me falles.)",
+   "answers": [
+    "down"
+   ],
+   "explanation": "let down = decepcionar."
+  },
+  {
+   "id": "x-let-down-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "let down",
+   "type": "word-order",
+   "prompt": "Ordena: No me falles.",
+   "answers": [
+    "Don’t let me down"
+   ],
+   "explanation": "let down = decepcionar."
+  },
+  {
+   "id": "x-let-down-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "let down",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I feel let down"
+   ],
+   "explanation": "let down = decepcionar. Me siento decepcionado."
+  },
+  {
+   "id": "x-wear-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "wear out",
+   "type": "open-cloze",
+   "prompt": "These kids wear me ___. (Estos niños me agotan.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "wear out = desgastar; agotar."
+  },
+  {
+   "id": "x-wear-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "wear out",
+   "type": "word-order",
+   "prompt": "Ordena: Estos niños me agotan.",
+   "answers": [
+    "These kids wear me out"
+   ],
+   "explanation": "wear out = desgastar; agotar."
+  },
+  {
+   "id": "x-wear-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "wear out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Running wears out shoes"
+   ],
+   "explanation": "wear out = desgastar; agotar. Correr desgasta el calzado."
+  },
+  {
+   "id": "x-check-in-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "check in",
+   "type": "open-cloze",
+   "prompt": "We checked ___ at noon. (Nos registramos al mediodía.)",
+   "answers": [
+    "in"
+   ],
+   "explanation": "check in = registrarse."
+  },
+  {
+   "id": "x-check-in-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "check in",
+   "type": "word-order",
+   "prompt": "Ordena: Nos registramos al mediodía.",
+   "answers": [
+    "We checked in at noon"
+   ],
+   "explanation": "check in = registrarse."
+  },
+  {
+   "id": "x-check-in-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "check in",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Where do I check in"
+   ],
+   "explanation": "check in = registrarse. ¿Dónde me registro?"
+  },
+  {
+   "id": "x-check-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "check out",
+   "type": "open-cloze",
+   "prompt": "We check ___ tomorrow. (Dejamos el hotel mañana.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "check out = dejar el hotel; revisar."
+  },
+  {
+   "id": "x-check-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "check out",
+   "type": "word-order",
+   "prompt": "Ordena: Dejamos el hotel mañana.",
+   "answers": [
+    "We check out tomorrow"
+   ],
+   "explanation": "check out = dejar el hotel; revisar."
+  },
+  {
+   "id": "x-check-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "check out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Guests must check out early"
+   ],
+   "explanation": "check out = dejar el hotel; revisar. Los huéspedes deben salir temprano."
+  },
+  {
+   "id": "x-back-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "back up",
+   "type": "open-cloze",
+   "prompt": "Back ___ your files. (Respalda tus archivos.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "back up = respaldar."
+  },
+  {
+   "id": "x-back-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "back up",
+   "type": "word-order",
+   "prompt": "Ordena: Respalda tus archivos.",
+   "answers": [
+    "Back up your files"
+   ],
+   "explanation": "back up = respaldar."
+  },
+  {
+   "id": "x-back-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "back up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I backed up the photos"
+   ],
+   "explanation": "back up = respaldar. Respaldé las fotos."
+  },
+  {
+   "id": "x-sort-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sort out",
+   "type": "open-cloze",
+   "prompt": "We’ll sort it ___. (Lo solucionaremos.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "sort out = solucionar, ordenar."
+  },
+  {
+   "id": "x-sort-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sort out",
+   "type": "word-order",
+   "prompt": "Ordena: Lo solucionaremos.",
+   "answers": [
+    "We’ll sort it out"
+   ],
+   "explanation": "sort out = solucionar, ordenar."
+  },
+  {
+   "id": "x-sort-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "sort out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Can you sort out this mess"
+   ],
+   "explanation": "sort out = solucionar, ordenar. ¿Puedes arreglar este lío?"
+  },
+  {
+   "id": "x-calm-down-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "calm down",
+   "type": "open-cloze",
+   "prompt": "Please calm ___ now. (Cálmate ya, por favor.)",
+   "answers": [
+    "down"
+   ],
+   "explanation": "calm down = calmarse."
+  },
+  {
+   "id": "x-calm-down-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "calm down",
+   "type": "word-order",
+   "prompt": "Ordena: Cálmate ya, por favor.",
+   "answers": [
+    "Please calm down now"
+   ],
+   "explanation": "calm down = calmarse."
+  },
+  {
+   "id": "x-calm-down-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "calm down",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "He soon calmed down"
+   ],
+   "explanation": "calm down = calmarse. Pronto se calmó."
+  },
+  {
+   "id": "x-deal-with-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "deal with",
+   "type": "open-cloze",
+   "prompt": "I’ll deal ___ it. (Yo me encargo.)",
+   "answers": [
+    "with"
+   ],
+   "explanation": "deal with = encargarse de."
+  },
+  {
+   "id": "x-deal-with-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "deal with",
+   "type": "word-order",
+   "prompt": "Ordena: Yo me encargo.",
+   "answers": [
+    "I’ll deal with it"
+   ],
+   "explanation": "deal with = encargarse de."
+  },
+  {
+   "id": "x-deal-with-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "deal with",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "How do you deal with stress"
+   ],
+   "explanation": "deal with = encargarse de. ¿Cómo manejas el estrés?"
+  },
+  {
+   "id": "x-end-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "end up",
+   "type": "open-cloze",
+   "prompt": "We ended ___ at home. (Terminamos en casa.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "end up = terminar (haciendo)."
+  },
+  {
+   "id": "x-end-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "end up",
+   "type": "word-order",
+   "prompt": "Ordena: Terminamos en casa.",
+   "answers": [
+    "We ended up at home"
+   ],
+   "explanation": "end up = terminar (haciendo)."
+  },
+  {
+   "id": "x-end-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "end up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I ended up paying"
+   ],
+   "explanation": "end up = terminar (haciendo). Acabé pagando yo."
+  },
+  {
+   "id": "x-hand-in-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hand in",
+   "type": "open-cloze",
+   "prompt": "Hand ___ your essay today. (Entrega hoy tu ensayo.)",
+   "answers": [
+    "in"
+   ],
+   "explanation": "hand in = entregar (tarea)."
+  },
+  {
+   "id": "x-hand-in-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hand in",
+   "type": "word-order",
+   "prompt": "Ordena: Entrega hoy tu ensayo.",
+   "answers": [
+    "Hand in your essay today"
+   ],
+   "explanation": "hand in = entregar (tarea)."
+  },
+  {
+   "id": "x-hand-in-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hand in",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Did you hand it in"
+   ],
+   "explanation": "hand in = entregar (tarea). ¿Lo entregaste?"
+  },
+  {
+   "id": "x-hand-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hand out",
+   "type": "open-cloze",
+   "prompt": "Please hand ___ the copies. (Reparte las copias, por favor.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "hand out = repartir."
+  },
+  {
+   "id": "x-hand-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hand out",
+   "type": "word-order",
+   "prompt": "Ordena: Reparte las copias, por favor.",
+   "answers": [
+    "Please hand out the copies"
+   ],
+   "explanation": "hand out = repartir."
+  },
+  {
+   "id": "x-hand-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "hand out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "She is handing out flyers"
+   ],
+   "explanation": "hand out = repartir. Está repartiendo volantes."
+  },
+  {
+   "id": "x-try-on-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "try on",
+   "type": "open-cloze",
+   "prompt": "Can I try it ___? (¿Puedo probármelo?)",
+   "answers": [
+    "on"
+   ],
+   "explanation": "try on = probarse ropa."
+  },
+  {
+   "id": "x-try-on-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "try on",
+   "type": "word-order",
+   "prompt": "Ordena: ¿Puedo probármelo?",
+   "answers": [
+    "Can I try it on"
+   ],
+   "explanation": "try on = probarse ropa."
+  },
+  {
+   "id": "x-try-on-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "try on",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Try on these shoes"
+   ],
+   "explanation": "try on = probarse ropa. Pruébate estos zapatos."
+  },
+  {
+   "id": "x-look-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look up",
+   "type": "open-cloze",
+   "prompt": "Look it ___ online. (Búscalo en internet.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "look up = buscar (un dato)."
+  },
+  {
+   "id": "x-look-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look up",
+   "type": "word-order",
+   "prompt": "Ordena: Búscalo en internet.",
+   "answers": [
+    "Look it up online"
+   ],
+   "explanation": "look up = buscar (un dato)."
+  },
+  {
+   "id": "x-look-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "look up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Can you look up his number"
+   ],
+   "explanation": "look up = buscar (un dato). ¿Puedes buscar su número?"
+  },
+  {
+   "id": "x-come-back-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come back",
+   "type": "open-cloze",
+   "prompt": "Come ___ soon. (Vuelve pronto.)",
+   "answers": [
+    "back"
+   ],
+   "explanation": "come back = regresar."
+  },
+  {
+   "id": "x-come-back-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come back",
+   "type": "word-order",
+   "prompt": "Ordena: Vuelve pronto.",
+   "answers": [
+    "Come back soon"
+   ],
+   "explanation": "come back = regresar."
+  },
+  {
+   "id": "x-come-back-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "come back",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "I’ll come back after lunch"
+   ],
+   "explanation": "come back = regresar. Volveré después de comer."
+  },
+  {
+   "id": "x-call-back-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "call back",
+   "type": "open-cloze",
+   "prompt": "I’ll call you ___. (Te devuelvo la llamada.)",
+   "answers": [
+    "back"
+   ],
+   "explanation": "call back = devolver la llamada."
+  },
+  {
+   "id": "x-call-back-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "call back",
+   "type": "word-order",
+   "prompt": "Ordena: Te devuelvo la llamada.",
+   "answers": [
+    "I’ll call you back"
+   ],
+   "explanation": "call back = devolver la llamada."
+  },
+  {
+   "id": "x-call-back-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "call back",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Please call me back today"
+   ],
+   "explanation": "call back = devolver la llamada. Llámame hoy, por favor."
+  },
+  {
+   "id": "x-cheer-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "cheer up",
+   "type": "open-cloze",
+   "prompt": "Cheer ___, my friend. (Anímate, amigo.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "cheer up = animar(se)."
+  },
+  {
+   "id": "x-cheer-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "cheer up",
+   "type": "word-order",
+   "prompt": "Ordena: Esta canción me anima.",
+   "answers": [
+    "This song cheers me up"
+   ],
+   "explanation": "cheer up = animar(se)."
+  },
+  {
+   "id": "x-cheer-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "cheer up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "We tried to cheer him up"
+   ],
+   "explanation": "cheer up = animar(se). Intentamos animarlo."
+  },
+  {
+   "id": "x-clean-up-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "clean up",
+   "type": "open-cloze",
+   "prompt": "Clean ___ your room. (Limpia tu cuarto.)",
+   "answers": [
+    "up"
+   ],
+   "explanation": "clean up = limpiar, recoger."
+  },
+  {
+   "id": "x-clean-up-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "clean up",
+   "type": "word-order",
+   "prompt": "Ordena: Limpia tu cuarto.",
+   "answers": [
+    "Clean up your room"
+   ],
+   "explanation": "clean up = limpiar, recoger."
+  },
+  {
+   "id": "x-clean-up-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "clean up",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Who will clean it up"
+   ],
+   "explanation": "clean up = limpiar, recoger. ¿Quién lo limpiará?"
+  },
+  {
+   "id": "x-drop-out-c",
+   "level": "B2",
+   "exam": "general",
+   "verb": "drop out",
+   "type": "open-cloze",
+   "prompt": "He dropped ___ of college. (Dejó la universidad.)",
+   "answers": [
+    "out"
+   ],
+   "explanation": "drop out = abandonar los estudios."
+  },
+  {
+   "id": "x-drop-out-w",
+   "level": "B2",
+   "exam": "general",
+   "verb": "drop out",
+   "type": "word-order",
+   "prompt": "Ordena: Dejó la universidad.",
+   "answers": [
+    "He dropped out of college"
+   ],
+   "explanation": "drop out = abandonar los estudios."
+  },
+  {
+   "id": "x-drop-out-d",
+   "level": "B2",
+   "exam": "general",
+   "verb": "drop out",
+   "type": "dictation",
+   "prompt": "Dictado",
+   "answers": [
+    "Two runners dropped out"
+   ],
+   "explanation": "drop out = abandonar los estudios. Dos corredores abandonaron."
   }
  ]
 }
