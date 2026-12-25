@@ -7,7 +7,7 @@ import type { ExamQuestion } from '../types/schemas';
 
 export const btn = 'min-h-11 rounded-lg bg-slate-700 px-4';
 export const field = 'retro w-full bg-white p-3 text-base text-black';
-const colors = { ok: 'text-green-400', missing: 'bg-amber-700', extra: 'bg-red-700 line-through', wrong: 'bg-red-700' };
+const colors = { ok: 'text-object', missing: 'bg-amber-200', extra: 'bg-red-200 line-through', wrong: 'bg-red-200' };
 
 export function Exercise({ q, say, onResult, hideAnswer }: { q: ExamQuestion; say: (t: string, r: number) => void; onResult?: (ok: boolean) => void; hideAnswer?: boolean }) {
   const [text, setText] = useState('');

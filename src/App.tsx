@@ -15,6 +15,7 @@ import { Data } from './features/Data';
 import { VoiceSettings } from './features/VoiceSettings';
 import { configure } from './core/fsrs/schedule';
 import { startAutoBackup } from './core/io/files';
+import { Mosaic } from './features/Mosaic';
 import { VerbCard } from './features/VerbCard';
 import { ArrowLeft, Play, Volume2 } from 'lucide-react';
 import { Picker } from './features/Picker';
@@ -30,6 +31,7 @@ export function App() {
   const [particle, setParticle] = useState('');
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('todos');
+  const [section, setSection] = useState<'General' | 'Progreso'>('General');
   const [typing, setTyping] = useState(false);
   const [audioError, setAudioError] = useState('');
   const online = useOnline();
@@ -59,8 +61,10 @@ export function App() {
 
   return (
     <div onFocus={onFocus} onBlur={() => setTyping(false)}>
-      <main className="mx-auto min-h-dvh max-w-xl space-y-3 p-4 pb-28">
-        <h1 className="text-2xl font-bold">{tab}</h1>
+      <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-3 pt-4">
+        <h1 className="px-5 text-3xl uppercase">{tab}</h1>
+        {tab === 'Aprender' && !detail && <div className="px-4"><Mosaic /></div>}
+        <div className="panel flex-1 space-y-3 p-4 pt-6 pb-28">
         {backupError && <p role="alert" className="text-particle">No se pudo crear el respaldo automático. Guárdalo desde Ajustes.</p>}
         {audioError && <p role="alert" className="text-particle">{audioError}</p>}
         {tab === 'Aprender' && (onboarded ? <Practice say={say} /> : (
@@ -99,21 +103,26 @@ export function App() {
         {tab === 'Crear' && <Editor say={say} />}
         {tab === 'Ajustes' && (
           <>
+            <div className="grid grid-cols-2 gap-3">{(['General', 'Progreso'] as const).map((x) => <button key={x} aria-pressed={section === x} className={`retro min-h-12 text-xl ${section === x ? 'bg-ink text-cream' : 'bg-slate-800'}`} onClick={() => setSection(x)}>{x}</button>)}</div>
+          </>
+        )}
+        {tab === 'Ajustes' && section === 'Progreso' && <Data />}
+        {tab === 'Ajustes' && section === 'General' && (
+          <>
             <Picker label="Acento" value={accent} onChange={(a) => { setAccent(a); update({ voice: -1 }); }} options={[['en-US', 'Inglés de Estados Unidos'], ['en-GB', 'Inglés británico']]} />
             <IconButton icon={Volume2} label="Probar voz" onClick={() => say('I look forward to hearing from you.', 1)} />
             <Picker label="Meta diaria" value={goal} onChange={setGoal} options={[10, 20, 30, 40, 50].map((g): [number, string] => [g, `${g} ejercicios`])} />
             <VoiceSettings />
-            <h2 className="pt-4 font-bold">Respaldo</h2>
-            <Data />
           </>
         )}
+        </div>
       </main>
       {!typing && (
-        <nav className="fixed inset-x-0 bottom-0 flex border-t border-slate-700 bg-slate-800 pb-[env(safe-area-inset-bottom)]">
+        <nav className="fixed inset-x-0 bottom-0 flex bg-coral pb-[env(safe-area-inset-bottom)]">
           {tabs.map((t, i) => {
             const Icon = icons[i] ?? BookOpen;
             return (
-              <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs ${tab === t ? 'font-bold text-verb' : 'text-slate-400'}`}>
+              <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs ${tab === t ? 'bg-cream font-bold text-ink rounded-t-2xl' : 'text-ink'}`}>
                 <Icon size={22} aria-hidden />{t}
               </button>
             );

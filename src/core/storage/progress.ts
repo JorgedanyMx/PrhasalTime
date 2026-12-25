@@ -84,3 +84,13 @@ export async function restore(data: { [K in keyof Docs]: Docs[K][] } & { progres
     await table('progress').bulkPut(data.progress);
   });
 }
+
+/** Borra aciertos, repasos e historial; conserva tus ejercicios y verbos guardados. */
+export async function resetProgress() {
+  if (isNative()) await (await native()).executeSet([
+    { statement: 'DELETE FROM progress', values: [] },
+    { statement: "DELETE FROM docs WHERE collection IN ('review','log')", values: [] },
+  ]);
+  else await idb.transaction('rw', idb.tables, async () => { for (const t of ['progress', 'review', 'log']) await table(t).clear(); });
+  changed();
+}

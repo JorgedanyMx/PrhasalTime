@@ -52,8 +52,13 @@ export function Online({ query, online, say }: { query: string; online: boolean;
       {q && <IconButton icon={Globe} label={online ? 'Buscar en línea' : 'Sin conexión para buscar en línea'} disabled={!online} onClick={run} />}
       {message && <p role="status">{message}</p>}
       {found && !mine.some((m) => m.lemma === found.lemma) && card(found, false)}
-      {mine.some((m) => m.lemma.includes(q)) && <h2 className="font-bold">Guardados</h2>}
-      {mine.filter((m) => m.lemma.includes(q)).map((m) => card(m, true))}
+      <details className="retro bg-slate-800 p-2">
+        <summary className="font-toon min-h-12 py-3">Guardados ({mine.filter((m) => m.lemma.includes(q)).length})</summary>
+        <div className="space-y-3">
+          {mine.filter((m) => m.lemma.includes(q)).map((m) => card(m, true))}
+          {!mine.length && <p className="text-sm">Aún no has guardado verbos.</p>}
+        </div>
+      </details>
     </section>
   );
 }
