@@ -18,7 +18,7 @@
   --color-particle: #9c2f1b;
 }
 :root { color-scheme: light; }
-body { background: var(--head); color: #382a46; }
+body { background: var(--head); color: var(--color-ink); }
 #root { padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left); }
 @keyframes pop { from { opacity: 0; transform: scale(0.96); } }
 h1, h2 { font-weight: 700; letter-spacing: 0.08em; }
@@ -46,3 +46,13 @@ progress { accent-color: var(--color-ink); }
 :root[data-palette='durazno'] { --head:#fff3e6; --sheet:#ffcdbd; --color-nav:#ffe19a; --card1:#fdf8f1; --bar1:#ff8a73; --card2:#ffeab5; --bar2:#f5bc3f; --card3:#d5efe2; --bar3:#5fc49a; }
 :root[data-palette='cielo'] { --head:#d9d0f0; --sheet:#cbe8f8; --color-nav:#b9e6d2; --card1:#fdf8f1; --bar1:#5aaed6; --card2:#ffe5a3; --bar2:#f5bc3f; --card3:#ffd9ce; --bar3:#ff8a73; }
 h1 + * + .panel, .panel { border-radius: 40px 40px 0 0; }
+:root[data-palette='noche'] { --head:#161321; --sheet:#231d35; --color-nav:#3a2f55; --card1:#2f2946; --card2:#3a2a3d; --card3:#25334a; --color-slate-900:#2f2946; --color-slate-800:#2f2946; --color-cream:#161321; --color-coral:#3a2f55; --color-teal:#3a2f55; --color-slate-700:#3a2f55; }
+:root[data-palette='bosque'] { --head:#0f1c18; --sheet:#172b24; --color-nav:#27483b; --card1:#20382f; --card2:#2f3b25; --card3:#1d3a41; --color-slate-900:#20382f; --color-slate-800:#20382f; --color-cream:#0f1c18; --color-coral:#27483b; --color-teal:#27483b; --color-slate-700:#27483b; }
+:root[data-palette='vino'] { --head:#20121a; --sheet:#311b29; --color-nav:#54293f; --card1:#452236; --card2:#47292a; --card3:#382644; --color-slate-900:#452236; --color-slate-800:#452236; --color-cream:#20121a; --color-coral:#54293f; --color-teal:#54293f; --color-slate-700:#54293f; }
+:root[data-palette='oceano'] { --head:#0d1826; --sheet:#142538; --color-nav:#213f5c; --card1:#1c324b; --card2:#163b42; --card3:#2a2f52; --color-slate-900:#1c324b; --color-slate-800:#1c324b; --color-cream:#0d1826; --color-coral:#213f5c; --color-teal:#213f5c; --color-slate-700:#213f5c; }
+:root[data-mode='dark'] { color-scheme: dark; --color-ink: #f4eefc; --color-slate-400: #c9bfd9; --color-slate-600: #5a5072; --color-verb: #8fd8ee; --color-object: #9be3b0; --color-particle: #ffb3a1; }
+/* Cambio de tema como pasar la hoja de un libro. */
+::view-transition-old(root) { animation: page-turn .7s ease-in-out forwards; transform-origin: left center; z-index: 2; backface-visibility: hidden; }
+::view-transition-new(root) { animation: none; }
+@keyframes page-turn { to { transform: perspective(1600px) rotateY(-100deg); box-shadow: 20px 0 40px #0006; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root) { animation: none; opacity: 0; } }

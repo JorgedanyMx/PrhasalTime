@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { custom, myVerbs, routes, type Route } from '../core/storage/progress';
 import { setMine, type ContentVerb } from '../core/io/content';
 import { grade } from '../core/linguistics/grade';
@@ -42,7 +42,10 @@ export function Creator({ onClose }: { onClose: () => void }) {
   const go = (s: Step) => { setMessage(''); setStep(s); };
   const previous = () => (n === 0 ? onClose() : go(steps[n - 1]!));
   // El botón Atrás de Android retrocede un paso.
-  useEffect(() => { useUi.setState({ overlay: previous }); return () => useUi.setState({ overlay: null }); });
+  // Se registra una sola vez: hacerlo en cada dibujo provocaba un bucle que vaciaba la pantalla.
+  const latest = useRef(previous);
+  latest.current = previous;
+  useEffect(() => { useUi.setState({ overlay: () => latest.current() }); return () => useUi.setState({ overlay: null }); }, []);
   useEffect(() => { routes.all().then(setList).catch(() => setMessage('No se pudieron leer tus rutas.')); }, []);
 
   const input = (label: string, value: string, set: (s: string) => void) => (

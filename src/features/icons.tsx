@@ -1,7 +1,7 @@
 /** Iconos propios: formas geométricas de color sólido, sin contornos. */
 import type { ReactNode } from 'react';
 export type Icon = (p: { size?: number; className?: string; 'aria-hidden'?: boolean }) => ReactNode;
-const C = '#ff8a73', M = '#5fc49a', Y = '#f5bc3f', L = '#a98bd0', B = '#5aaed6', K = '#382a46';
+const C = '#ff8a73', M = '#5fc49a', Y = '#f5bc3f', L = '#a98bd0', B = '#5aaed6', K = 'currentColor';
 const icon = (body: ReactNode): Icon => ({ size = 26, className }) => <svg width={size} height={size} viewBox="0 0 24 24" className={className} aria-hidden="true">{body}</svg>;
 const r = (x: number, y: number, w: number, h: number, fill: string, rx = 1.5) => <rect x={x} y={y} width={w} height={h} rx={rx} fill={fill} />;
 const p = (d: string, fill: string) => <path d={d} fill={fill} />;

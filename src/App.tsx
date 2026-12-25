@@ -18,7 +18,7 @@ import { Mosaic } from './features/Mosaic';
 import { useNotes } from './stores/notes';
 import { Content } from './features/Content';
 import { loadContent, useContent } from './core/io/content';
-import { Palettes } from './features/Palettes';
+import { applyTheme, Themes } from './features/Themes';
 import { VerbCard } from './features/VerbCard';
 import { ArrowLeft, Globe, Play, Volume2 } from './features/icons';
 import { Picker } from './features/Picker';
@@ -30,12 +30,12 @@ const icons = [GraduationCap, Search, Library, Settings];
 export function App() {
   const { tab, detail, go, open } = useUi();
   const { accent, goal, setAccent, setGoal, voice, speed, retention, maxDays, onboarded, update, palette } = useSettings();
-  useEffect(() => { document.documentElement.dataset.palette = palette; }, [palette]);
+  useEffect(() => { applyTheme(palette); }, [palette]);
   configure(retention, maxDays);
   const [particle, setParticle] = useState('');
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState('todos');
-  const [section, setSection] = useState<'General' | 'Progreso' | 'Contenido adicional'>('General');
+  const [section, setSection] = useState<'Estudio y voz' | 'Temas' | 'Progreso' | 'Contenido adicional'>('Estudio y voz');
   const [typing, setTyping] = useState(false);
   const [audioError, setAudioError] = useState('');
   const online = useOnline();
@@ -121,16 +121,15 @@ export function App() {
         ))}
         {tab === 'Ajustes' && (
           <>
-            <div className="grid grid-cols-3 gap-2">{(['General', 'Progreso', 'Contenido adicional'] as const).map((x) => <button key={x} aria-pressed={section === x} className={`retro min-h-12 text-xl ${section === x ? 'bg-ink text-cream' : 'bg-slate-800'}`} onClick={() => setSection(x)}>{x}</button>)}</div>
+            <div className="grid grid-cols-2 gap-2">{(['Estudio y voz', 'Temas', 'Progreso', 'Contenido adicional'] as const).map((x) => <button key={x} aria-pressed={section === x} className={`retro min-h-12 text-xl ${section === x ? 'bg-ink text-cream' : 'bg-slate-800'}`} onClick={() => setSection(x)}>{x}</button>)}</div>
           </>
         )}
+        {tab === 'Ajustes' && section === 'Temas' && <Themes />}
         {tab === 'Ajustes' && section === 'Progreso' && <Data />}
         {tab === 'Ajustes' && section === 'Contenido adicional' && <Content say={say} />}
-        {tab === 'Ajustes' && section === 'General' && (
+        {tab === 'Ajustes' && section === 'Estudio y voz' && (
           <>
-            <Palettes value={palette} onChange={(palette) => update({ palette })} />
             <Picker label="Acento" value={accent} onChange={(a) => { setAccent(a); update({ voice: -1 }); }} options={[['en-US', 'Inglés de Estados Unidos'], ['en-GB', 'Inglés británico']]} />
-            <IconButton icon={Volume2} label="Probar voz" onClick={() => say('I look forward to hearing from you.', 1)} />
             <Picker label="Meta diaria" value={goal} onChange={setGoal} options={[10, 20, 30, 40, 50].map((g): [number, string] => [g, `${g} ejercicios`])} />
             <VoiceSettings />
           </>
