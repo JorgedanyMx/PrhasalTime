@@ -1,4 +1,4 @@
-import { Dumbbell, Snail, Turtle, Volume2, Type } from 'lucide-react';
+import { Dumbbell, Snail, Turtle, Volume2, Type } from './icons';
 import { traps, type SeedVerb } from '../data/seed/verbs';
 import { examples } from '../data/seed/examples';
 import { conjugate } from '../core/linguistics/conjugate';

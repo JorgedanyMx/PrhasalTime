@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FileSpreadsheet, FolderOpen, Save, SaveAll, Table, Trash2, Upload, X } from 'lucide-react';
+import { FileSpreadsheet, FolderOpen, Save, SaveAll, Table, Trash2, Upload, X } from './icons';
 import { fromCsv, parseCsv, toCsv, validate } from '../core/io/io';
 import { parseBackup } from '../core/io/backup';
 import { backupJson, safetyCopy, save, saveAs } from '../core/io/files';
@@ -31,8 +31,8 @@ export function Data() {
   return (
     <section className="space-y-3">
       <div className="grid grid-cols-2 gap-3">
-        <button className={`${tool} bg-ink text-cream`} onClick={() => run(async () => `Guardado en ${await save(await backupJson())}`)}><Save aria-hidden />Guardar</button>
-        <button className={`${tool} bg-teal text-ink`} onClick={() => run(async () => { await saveAs('phrasalflow.json', await backupJson(), 'application/json'); return 'Archivo guardado.'; })}><SaveAll aria-hidden />Guardar como</button>
+        <button className={`${tool} bg-slate-900 text-ink`} onClick={() => run(async () => `Guardado en ${await save(await backupJson())}`)}><Save aria-hidden />Guardar</button>
+        <button className={`${tool} bg-slate-900 text-ink`} onClick={() => run(async () => { await saveAs('phrasalflow.json', await backupJson(), 'application/json'); return 'Archivo guardado.'; })}><SaveAll aria-hidden />Guardar como</button>
         <label className={`${tool} bg-slate-900 text-ink`}><FolderOpen aria-hidden />Abrir
           <input type="file" accept=".csv,.json" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void run(() => load(f)); }} />
         </label>
@@ -49,7 +49,7 @@ export function Data() {
           })}><Upload aria-hidden />Importar CSV</button>
         </div>
       )}
-      <button className={`${tool} w-full bg-red-600 text-white`} onClick={() => { setConfirm(true); useUi.setState({ overlay: close }); }}><Trash2 aria-hidden />Reiniciar progreso</button>
+      <button className={`${tool} w-full bg-slate-900 text-ink`} onClick={() => { setConfirm(true); useUi.setState({ overlay: close }); }}><Trash2 aria-hidden />Reiniciar progreso</button>
       {message && <p role="status" className="retro break-all bg-white p-3 text-black">{message}</p>}
       {confirm && (
         <div className="fixed inset-0 z-30 grid place-items-center bg-black/70 p-6">
@@ -58,7 +58,7 @@ export function Data() {
             <p>Se borrarán XP, racha, aciertos y repasos. Tus ejercicios y verbos guardados se conservan. Antes se crea una copia en Documentos/PhrasalFlow.</p>
             <div className="grid grid-cols-2 gap-3">
               <button className={`${tool} bg-white text-black`} onClick={close}><X aria-hidden />Cancelar</button>
-              <button className={`${tool} bg-red-600`} onClick={() => { close(); void safetyCopy().then(resetProgress).then(() => setMessage('Progreso reiniciado.')).catch(() => setMessage('No se reinició: falló la copia o el borrado.')); }}><Trash2 aria-hidden />Reiniciar</button>
+              <button className={`${tool} bg-slate-900 text-ink`} onClick={() => { close(); void safetyCopy().then(resetProgress).then(() => setMessage('Progreso reiniciado.')).catch(() => setMessage('No se reinició: falló la copia o el borrado.')); }}><Trash2 aria-hidden />Reiniciar</button>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { X } from 'lucide-react';
+import { X } from './icons';
 
 export function Sheet({ rows, errors, onClose }: { rows: string[][]; errors: string[]; onClose: () => void }) {
   const cell = 'border border-slate-300 px-2 py-1 whitespace-nowrap';

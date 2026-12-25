@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Download, RefreshCw, RotateCcw, Trash2, X } from 'lucide-react';
+import { Check, Download, RefreshCw, RotateCcw, Trash2, X } from './icons';
 import { catalog, install, type PackInfo } from '../core/io/packs';
 import { packs, type Pack } from '../core/storage/progress';
 import { checkUpdate, CONTENT_ID, factoryReset } from '../core/io/content';
@@ -24,7 +24,7 @@ export function Packs() {
   const rows = [...list, ...mine.filter((m) => !list.some((p) => p.id === m.id)).map((m) => ({ id: m.id, title: m.id, version: m.version, file: '', count: m.questions.length, kb: 1 }))];
   return (
     <section className="space-y-3">
-      <button className="retro flex min-h-14 w-full items-center justify-center gap-2 bg-ink text-cream" disabled={!!busy} onClick={() => run(CONTENT_ID, () => checkUpdate().then(setMessage))}>
+      <button className="retro flex min-h-14 w-full items-center justify-center gap-2 bg-slate-900 text-ink" disabled={!!busy} onClick={() => run(CONTENT_ID, () => checkUpdate().then(setMessage))}>
         <RefreshCw aria-hidden />{busy === CONTENT_ID ? 'Buscando…' : 'Buscar actualizaciones'}
       </button>
       <button className="retro flex min-h-14 w-full items-center justify-center gap-2 bg-slate-800" disabled={!!busy} onClick={() => { setConfirm(true); useUi.setState({ overlay: close }); }}>

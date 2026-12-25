@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Save, Star } from 'lucide-react';
+import { Save, Star } from './icons';
 import { useNotes } from '../stores/notes';
 import { IconButton } from './IconButton';
 import { field } from './Exercise';

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { grade } from '../core/linguistics/grade';
 import { custom } from '../core/storage/progress';
 import { ExamQuestion, QuestionType } from '../types/schemas';
-import { Copy, Pencil, Save, Trash2 } from 'lucide-react';
+import { Copy, Pencil, Save, Trash2 } from './icons';
 import { verbs } from '../data/seed/verbs';
 import { Picker } from './Picker';
 import { IconButton } from './IconButton';

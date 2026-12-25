@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Play, RotateCcw, Volume2 } from 'lucide-react';
+import { Check, Play, RotateCcw, Volume2 } from './icons';
 import { baseQuestions as questions } from '../core/io/content';
 import { verbs } from '../data/seed/verbs';
 import { examples } from '../data/seed/examples';
@@ -12,6 +12,7 @@ import { useSettings } from '../stores/settings';
 import { useUi } from '../stores/ui';
 import { linked, units } from '../core/linguistics/units';
 import { packs } from '../core/storage/progress';
+import { Tile } from './Mosaic';
 import { Wheel } from './Wheel';
 import { IconButton } from './IconButton';
 import { Exercise, btn } from './Exercise';
@@ -108,8 +109,8 @@ export function Practice({ say }: { say: Say }) {
             return (
               <li key={name}>
                 <button className="retro flex w-full items-center gap-3 bg-slate-800 p-3 text-left" onClick={() => useUi.getState().practice(qs)}>
-                  <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-xl text-cream">{n + 1}</span>
-                  <span className="flex-1"><b>{name}</b><small className="block">{verbs_.join(', ')}</small><progress className="w-full" value={done} max={qs.length} /></span>
+                  <Tile n={n} />
+                  <span className="flex-1"><b>{n + 1}. {name}</b><small className="block">{verbs_.join(', ')}</small><progress className="w-full" value={done} max={qs.length} /></span>
                 </button>
               </li>
             );

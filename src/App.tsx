@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { App as Native } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { BookOpen, GraduationCap, Library, PlusCircle, Search, Settings } from 'lucide-react';
+import { BookOpen, GraduationCap, Library, PlusCircle, Search, Settings } from './features/icons';
 import { tabs, useUi } from './stores/ui';
 import { useSettings } from './stores/settings';
 import { tts } from './core/tts/speak';
@@ -19,8 +19,9 @@ import { Mosaic } from './features/Mosaic';
 import { useNotes } from './stores/notes';
 import { Packs } from './features/Packs';
 import { loadContent, useContent } from './core/io/content';
+import { Palettes } from './features/Palettes';
 import { VerbCard } from './features/VerbCard';
-import { ArrowLeft, Play, Volume2 } from 'lucide-react';
+import { ArrowLeft, Globe, Play, Volume2 } from './features/icons';
 import { Picker } from './features/Picker';
 import { IconButton } from './features/IconButton';
 import { field } from './features/Exercise';
@@ -70,7 +71,7 @@ export function App() {
   return (
     <div onFocus={onFocus} onBlur={() => setTyping(false)}>
       <main className="mx-auto flex min-h-dvh max-w-xl flex-col gap-3 pt-4">
-        <h1 className="px-5 text-3xl uppercase">{tab}</h1>
+        <h1 className="flex items-center gap-2 px-5 text-2xl uppercase tracking-widest"><Globe size={28} />{tab}</h1>
         {tab === 'Aprender' && !detail && <div className="px-4"><Mosaic /></div>}
         <div className="panel flex-1 space-y-3 p-4 pt-6 pb-28">
         {backupError && <p role="alert" className="text-particle">No se pudo crear el respaldo automático. Guárdalo desde Ajustes.</p>}
@@ -118,7 +119,7 @@ export function App() {
         {tab === 'Ajustes' && section === 'Paquetes' && <Packs />}
         {tab === 'Ajustes' && section === 'General' && (
           <>
-            <Picker label="Color pastel" value={palette} onChange={(palette) => update({ palette })} options={[['coral', 'Coral'], ['lavanda', 'Lavanda'], ['menta', 'Menta'], ['cielo', 'Cielo']]} />
+            <Palettes value={palette} onChange={(palette) => update({ palette })} />
             <Picker label="Acento" value={accent} onChange={(a) => { setAccent(a); update({ voice: -1 }); }} options={[['en-US', 'Inglés de Estados Unidos'], ['en-GB', 'Inglés británico']]} />
             <IconButton icon={Volume2} label="Probar voz" onClick={() => say('I look forward to hearing from you.', 1)} />
             <Picker label="Meta diaria" value={goal} onChange={setGoal} options={[10, 20, 30, 40, 50].map((g): [number, string] => [g, `${g} ejercicios`])} />
@@ -128,11 +129,11 @@ export function App() {
         </div>
       </main>
       {!typing && (
-        <nav className="fixed inset-x-0 bottom-0 flex bg-coral pb-[env(safe-area-inset-bottom)]">
+        <nav className="fixed inset-x-0 bottom-0 flex bg-nav pb-[env(safe-area-inset-bottom)]">
           {tabs.map((t, i) => {
             const Icon = icons[i] ?? BookOpen;
             return (
-              <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs ${tab === t ? 'bg-cream font-bold text-ink rounded-t-2xl' : 'text-ink'}`}>
+              <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => go(t)} className={`flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-xs ${tab === t ? 'bg-slate-900 font-bold text-ink rounded-t-2xl' : 'text-ink'}`}>
                 <Icon size={22} aria-hidden />{t}
               </button>
             );

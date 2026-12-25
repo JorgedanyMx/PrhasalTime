@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { useSettings } from '../stores/settings';
-import { Download } from 'lucide-react';
+import { Download } from './icons';
 import { Picker } from './Picker';
 import { IconButton } from './IconButton';
 

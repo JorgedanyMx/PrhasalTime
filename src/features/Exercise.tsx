@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check, Turtle, Volume2 } from 'lucide-react';
+import { Check, Turtle, Volume2 } from './icons';
 import { IconButton } from './IconButton';
 import { diff, grade } from '../core/linguistics/grade';
 import { tts } from '../core/tts/speak';

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { lookup, type OnlineEntry } from '../core/lookup/online';
 import { normalize } from '../core/linguistics/search';
-import { Download, Globe, Trash2, Volume2 } from 'lucide-react';
+import { Download, Globe, Trash2, Volume2 } from './icons';
 import { NoteBox } from './NoteBox';
 import { IconButton } from './IconButton';
 import { saved } from '../core/storage/progress';
