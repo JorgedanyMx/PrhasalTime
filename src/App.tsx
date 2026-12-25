@@ -18,6 +18,7 @@ import { startAutoBackup } from './core/io/files';
 import { Mosaic } from './features/Mosaic';
 import { useNotes } from './stores/notes';
 import { Packs } from './features/Packs';
+import { loadContent, useContent } from './core/io/content';
 import { VerbCard } from './features/VerbCard';
 import { ArrowLeft, Play, Volume2 } from 'lucide-react';
 import { Picker } from './features/Picker';
@@ -38,6 +39,8 @@ export function App() {
   const [typing, setTyping] = useState(false);
   const [audioError, setAudioError] = useState('');
   const online = useOnline();
+  useContent((s) => s.revision); // vuelve a dibujar cuando cambian los verbos
+  useEffect(() => { loadContent().catch(() => undefined); }, []);
   const noteMap = useNotes((s) => s.map);
   const say = (text: string, rate: number) => {
     setAudioError('');

@@ -1,0 +1,1311 @@
+{
+ "version": "1",
+ "verbs": [
+  {
+   "lemma": "put off",
+   "es": "posponer",
+   "formal": "postpone",
+   "example": "We had to put it off.",
+   "separable": true,
+   "exampleEs": "Tuvimos que posponerlo.",
+   "examples": [
+    [
+     "Don’t put off your homework.",
+     "No pospongas tu tarea."
+    ],
+    [
+     "The game was put off until Friday.",
+     "El partido se pospuso hasta el viernes."
+    ]
+   ],
+   "ipa": "ˌpʊt ˈɔf",
+   "trap": "El pronombre va en medio: “put it off”, no “put off it”."
+  },
+  {
+   "lemma": "give up",
+   "es": "rendirse, dejar de",
+   "formal": "quit",
+   "example": "Don’t give up now.",
+   "separable": true,
+   "exampleEs": "No te rindas ahora.",
+   "examples": [
+    [
+     "He gave up smoking.",
+     "Dejó de fumar."
+    ],
+    [
+     "I give up, tell me the answer.",
+     "Me rindo, dime la respuesta."
+    ]
+   ],
+   "ipa": "ˌɡɪv ˈʌp",
+   "trap": "Con verbo usa -ing: “give up smoking”, no “give up to smoke”."
+  },
+  {
+   "lemma": "turn down",
+   "es": "rechazar",
+   "formal": "reject",
+   "example": "They turned the offer down.",
+   "separable": true,
+   "exampleEs": "Rechazaron la oferta.",
+   "examples": [
+    [
+     "She turned down the job.",
+     "Ella rechazó el empleo."
+    ],
+    [
+     "Please turn down the music.",
+     "Baja la música, por favor."
+    ]
+   ],
+   "ipa": "ˌtɝn ˈdaʊn",
+   "trap": "También significa bajar el volumen."
+  },
+  {
+   "lemma": "look after",
+   "es": "cuidar",
+   "formal": "take care of",
+   "example": "Can you look after my dog?",
+   "separable": false,
+   "exampleEs": "¿Puedes cuidar a mi perro?",
+   "examples": [
+    [
+     "She looks after her grandmother.",
+     "Ella cuida a su abuela."
+    ],
+    [
+     "Look after yourself.",
+     "Cuídate."
+    ]
+   ],
+   "ipa": "ˌlʊk ˈæftɚ",
+   "trap": "Es cuidar; “look for” es buscar."
+  },
+  {
+   "lemma": "put up with",
+   "es": "tolerar, aguantar",
+   "formal": "tolerate",
+   "example": "I can’t put up with the noise.",
+   "separable": false,
+   "exampleEs": "No aguanto el ruido.",
+   "examples": [
+    [
+     "I put up with the heat.",
+     "Aguanto el calor."
+    ],
+    [
+     "Why do you put up with him?",
+     "¿Por qué lo toleras?"
+    ]
+   ],
+   "ipa": "ˌpʊt ˈʌp wɪð",
+   "trap": "No es “poner”; es aguantar."
+  },
+  {
+   "lemma": "carry out",
+   "es": "llevar a cabo",
+   "formal": "conduct",
+   "example": "We carried out a survey.",
+   "separable": true,
+   "exampleEs": "Realizamos una encuesta.",
+   "examples": [
+    [
+     "They carried out the plan.",
+     "Llevaron a cabo el plan."
+    ],
+    [
+     "Tests are carried out daily.",
+     "Las pruebas se realizan a diario."
+    ]
+   ],
+   "ipa": "ˌkæri ˈaʊt",
+   "trap": "No es “sacar cargando”."
+  },
+  {
+   "lemma": "run out of",
+   "es": "quedarse sin",
+   "formal": "exhaust",
+   "example": "We ran out of time.",
+   "separable": false,
+   "exampleEs": "Nos quedamos sin tiempo.",
+   "examples": [
+    [
+     "We’ve run out of milk.",
+     "Nos quedamos sin leche."
+    ],
+    [
+     "I’m running out of ideas.",
+     "Se me acaban las ideas."
+    ]
+   ],
+   "ipa": "ˌrʌn ˈaʊt əv",
+   "trap": "No olvides “of” antes del objeto."
+  },
+  {
+   "lemma": "call off",
+   "es": "cancelar",
+   "formal": "cancel",
+   "example": "They called the meeting off.",
+   "separable": true,
+   "exampleEs": "Cancelaron la reunión.",
+   "examples": [
+    [
+     "The strike was called off.",
+     "Se canceló la huelga."
+    ],
+    [
+     "They called off the wedding.",
+     "Cancelaron la boda."
+    ]
+   ],
+   "ipa": "ˌkɔl ˈɔf",
+   "trap": "No significa llamar por teléfono."
+  },
+  {
+   "lemma": "bring up",
+   "es": "mencionar un tema; criar",
+   "formal": "raise",
+   "example": "She brought it up at lunch.",
+   "separable": true,
+   "exampleEs": "Lo mencionó en el almuerzo.",
+   "examples": [
+    [
+     "Don’t bring up politics.",
+     "No saques el tema de la política."
+    ],
+    [
+     "She was brought up by her aunt.",
+     "La crio su tía."
+    ]
+   ],
+   "ipa": "ˌbrɪŋ ˈʌp",
+   "trap": "Criar: “I was brought up in Lima”."
+  },
+  {
+   "lemma": "come across",
+   "es": "encontrar por casualidad",
+   "formal": "encounter",
+   "example": "I came across an old photo.",
+   "separable": false,
+   "exampleEs": "Encontré una foto antigua.",
+   "examples": [
+    [
+     "I came across this word today.",
+     "Hoy me topé con esta palabra."
+    ],
+    [
+     "Have you come across my keys?",
+     "¿Has visto por ahí mis llaves?"
+    ]
+   ],
+   "ipa": "ˌkʌm əˈkrɔs",
+   "trap": "No es “venir a través”."
+  },
+  {
+   "lemma": "look forward to",
+   "es": "esperar con ilusión",
+   "formal": "anticipate",
+   "example": "I look forward to meeting you.",
+   "separable": false,
+   "exampleEs": "Espero con ganas conocerte.",
+   "examples": [
+    [
+     "We look forward to the trip.",
+     "Esperamos el viaje con ilusión."
+    ],
+    [
+     "I’m looking forward to seeing you.",
+     "Tengo muchas ganas de verte."
+    ]
+   ],
+   "ipa": "ˌlʊk ˈfɔrwɚd tə",
+   "trap": "Sigue -ing: “to seeing you”."
+  },
+  {
+   "lemma": "get away with",
+   "es": "salirse con la suya",
+   "formal": "escape punishment",
+   "example": "He got away with cheating.",
+   "separable": false,
+   "exampleEs": "Se salió con la suya haciendo trampa.",
+   "examples": [
+    [
+     "You won’t get away with this.",
+     "No te saldrás con la tuya."
+    ],
+    [
+     "He gets away with everything.",
+     "Siempre se sale con la suya."
+    ]
+   ],
+   "ipa": "ˌɡɛt əˈweɪ wɪð",
+   "trap": "No confundir con “get away” (escapar)."
+  },
+  {
+   "lemma": "live up to",
+   "es": "estar a la altura de",
+   "formal": "fulfil",
+   "example": "The film lived up to the hype.",
+   "separable": false,
+   "exampleEs": "La película estuvo a la altura.",
+   "examples": [
+    [
+     "He lived up to his promise.",
+     "Cumplió su promesa."
+    ],
+    [
+     "It’s hard to live up to expectations.",
+     "Es difícil cumplir las expectativas."
+    ]
+   ],
+   "ipa": "ˌlɪv ˈʌp tə",
+   "trap": "Suele ir con “expectations”."
+  },
+  {
+   "lemma": "turn off",
+   "es": "apagar",
+   "formal": "switch off",
+   "example": "Turn the TV off.",
+   "separable": true,
+   "exampleEs": "Apaga la tele.",
+   "examples": [
+    [
+     "Turn off the lights.",
+     "Apaga las luces."
+    ],
+    [
+     "I turned my phone off.",
+     "Apagué mi teléfono."
+    ]
+   ],
+   "ipa": "ˌtɝn ˈɔf",
+   "trap": "No digas “close the TV”."
+  },
+  {
+   "lemma": "turn up",
+   "es": "aparecer; subir volumen",
+   "formal": "arrive",
+   "example": "He turned up late.",
+   "separable": true,
+   "exampleEs": "Llegó tarde.",
+   "examples": [
+    [
+     "Only five people turned up.",
+     "Solo aparecieron cinco personas."
+    ],
+    [
+     "Turn up the volume.",
+     "Sube el volumen."
+    ]
+   ],
+   "ipa": "ˌtɝn ˈʌp",
+   "trap": "“Turn up the radio”: subir el volumen."
+  },
+  {
+   "lemma": "pick up",
+   "es": "recoger; aprender",
+   "formal": "collect",
+   "example": "I’ll pick her up at six.",
+   "separable": true,
+   "exampleEs": "La recogeré a las seis.",
+   "examples": [
+    [
+     "I picked up some Italian.",
+     "Aprendí algo de italiano."
+    ],
+    [
+     "Pick up your clothes.",
+     "Recoge tu ropa."
+    ]
+   ],
+   "ipa": "ˌpɪk ˈʌp",
+   "trap": "Aprender de forma informal, sin estudiar."
+  },
+  {
+   "lemma": "break down",
+   "es": "averiarse; derrumbarse",
+   "formal": "fail",
+   "example": "My car broke down.",
+   "separable": false,
+   "exampleEs": "Se me averió el coche.",
+   "examples": [
+    [
+     "The lift broke down again.",
+     "El ascensor volvió a averiarse."
+    ],
+    [
+     "She broke down in tears.",
+     "Se echó a llorar."
+    ]
+   ],
+   "ipa": "ˌbreɪk ˈdaʊn",
+   "trap": "También: romper a llorar."
+  },
+  {
+   "lemma": "break up",
+   "es": "separarse, romper",
+   "formal": "separate",
+   "example": "They broke up last year.",
+   "separable": false,
+   "exampleEs": "Rompieron el año pasado.",
+   "examples": [
+    [
+     "He broke up with his girlfriend.",
+     "Rompió con su novia."
+    ],
+    [
+     "The band broke up in 2010.",
+     "La banda se separó en 2010."
+    ]
+   ],
+   "ipa": "ˌbreɪk ˈʌp",
+   "trap": "Con pareja: “break up with”, no “break with”."
+  },
+  {
+   "lemma": "find out",
+   "es": "averiguar",
+   "formal": "discover",
+   "example": "I found out the truth.",
+   "separable": true,
+   "exampleEs": "Averigüé la verdad.",
+   "examples": [
+    [
+     "Can you find out the price?",
+     "¿Puedes averiguar el precio?"
+    ],
+    [
+     "We found out too late.",
+     "Nos enteramos demasiado tarde."
+    ]
+   ],
+   "ipa": "ˌfaɪnd ˈaʊt",
+   "trap": "Descubrir un dato; “find” es hallar un objeto."
+  },
+  {
+   "lemma": "figure out",
+   "es": "entender, resolver",
+   "formal": "solve",
+   "example": "We figured it out.",
+   "separable": true,
+   "exampleEs": "Lo resolvimos.",
+   "examples": [
+    [
+     "I can’t figure out this app.",
+     "No logro entender esta app."
+    ],
+    [
+     "Figure it out yourself.",
+     "Resuélvelo tú."
+    ]
+   ],
+   "ipa": "ˌfɪɡjɚ ˈaʊt",
+   "trap": "Implica razonar hasta entender."
+  },
+  {
+   "lemma": "fill out",
+   "es": "rellenar (formulario)",
+   "formal": "complete",
+   "example": "Please fill this form out.",
+   "separable": true,
+   "exampleEs": "Rellena este formulario, por favor.",
+   "examples": [
+    [
+     "I filled out the application.",
+     "Rellené la solicitud."
+    ],
+    [
+     "Fill it out in capitals.",
+     "Rellénalo con mayúsculas."
+    ]
+   ],
+   "ipa": "ˌfɪl ˈaʊt",
+   "trap": "En inglés británico es común “fill in”."
+  },
+  {
+   "lemma": "set up",
+   "es": "montar, establecer",
+   "formal": "establish",
+   "example": "She set up a company.",
+   "separable": true,
+   "exampleEs": "Ella montó una empresa.",
+   "examples": [
+    [
+     "Let’s set up a meeting.",
+     "Organicemos una reunión."
+    ],
+    [
+     "He set the tent up.",
+     "Montó la tienda de campaña."
+    ]
+   ],
+   "ipa": "ˌsɛt ˈʌp",
+   "trap": "Como sustantivo: “setup”."
+  },
+  {
+   "lemma": "take off",
+   "es": "despegar; quitarse",
+   "formal": "remove",
+   "example": "Take your shoes off.",
+   "separable": true,
+   "exampleEs": "Quítate los zapatos.",
+   "examples": [
+    [
+     "The plane took off at noon.",
+     "El avión despegó al mediodía."
+    ],
+    [
+     "He took off his jacket.",
+     "Se quitó la chaqueta."
+    ]
+   ],
+   "ipa": "ˌteɪk ˈɔf",
+   "trap": "Quitarse ropa o despegar."
+  },
+  {
+   "lemma": "take up",
+   "es": "empezar (afición)",
+   "formal": "start",
+   "example": "I took up yoga.",
+   "separable": true,
+   "exampleEs": "Empecé yoga.",
+   "examples": [
+    [
+     "He took up the guitar.",
+     "Empezó a tocar la guitarra."
+    ],
+    [
+     "The bed takes up too much space.",
+     "La cama ocupa demasiado espacio."
+    ]
+   ],
+   "ipa": "ˌteɪk ˈʌp",
+   "trap": "También ocupar espacio o tiempo."
+  },
+  {
+   "lemma": "take over",
+   "es": "asumir el control",
+   "formal": "assume control",
+   "example": "A rival took the firm over.",
+   "separable": true,
+   "exampleEs": "Un rival tomó el control de la empresa.",
+   "examples": [
+    [
+     "Can you take over for an hour?",
+     "¿Puedes relevarme una hora?"
+    ],
+    [
+     "She took over as director.",
+     "Asumió como directora."
+    ]
+   ],
+   "ipa": "ˌteɪk ˈoʊvɚ",
+   "trap": "Como sustantivo: “takeover”."
+  },
+  {
+   "lemma": "look into",
+   "es": "investigar",
+   "formal": "investigate",
+   "example": "We’ll look into the complaint.",
+   "separable": false,
+   "exampleEs": "Investigaremos la queja.",
+   "examples": [
+    [
+     "Police are looking into the case.",
+     "La policía investiga el caso."
+    ],
+    [
+     "I’ll look into it.",
+     "Lo voy a revisar."
+    ]
+   ],
+   "ipa": "ˌlʊk ˈɪntu",
+   "trap": "No es “mirar dentro” en este sentido."
+  },
+  {
+   "lemma": "get along with",
+   "es": "llevarse bien con",
+   "formal": "be friendly with",
+   "example": "I get along with my boss.",
+   "separable": false,
+   "exampleEs": "Me llevo bien con mi jefe.",
+   "examples": [
+    [
+     "Do you get along with her?",
+     "¿Te llevas bien con ella?"
+    ],
+    [
+     "He gets along with everyone.",
+     "Se lleva bien con todos."
+    ]
+   ],
+   "ipa": "ˌɡɛt əˈlɔŋ wɪð",
+   "trap": "En británico: “get on with”."
+  },
+  {
+   "lemma": "come up with",
+   "es": "idear, proponer",
+   "formal": "devise",
+   "example": "She came up with a plan.",
+   "separable": false,
+   "exampleEs": "Se le ocurrió un plan.",
+   "examples": [
+    [
+     "We need to come up with a name.",
+     "Tenemos que idear un nombre."
+    ],
+    [
+     "Who came up with that?",
+     "¿A quién se le ocurrió eso?"
+    ]
+   ],
+   "ipa": "ˌkʌm ˈʌp wɪð",
+   "trap": "No confundir con “come up” (surgir)."
+  },
+  {
+   "lemma": "go through",
+   "es": "pasar por; revisar",
+   "formal": "experience",
+   "example": "He went through a hard time.",
+   "separable": false,
+   "exampleEs": "Pasó por un momento difícil.",
+   "examples": [
+    [
+     "Let’s go through the report.",
+     "Revisemos el informe."
+    ],
+    [
+     "She went through a lot.",
+     "Ella pasó por mucho."
+    ]
+   ],
+   "ipa": "ˌɡoʊ ˈθru",
+   "trap": "No es simplemente “ir”."
+  },
+  {
+   "lemma": "point out",
+   "es": "señalar, destacar",
+   "formal": "indicate",
+   "example": "He pointed out a mistake.",
+   "separable": true,
+   "exampleEs": "Señaló un error.",
+   "examples": [
+    [
+     "He pointed out the risks.",
+     "Destacó los riesgos."
+    ],
+    [
+     "Can you point her out?",
+     "¿Puedes señalármela?"
+    ]
+   ],
+   "ipa": "ˌpɔɪnt ˈaʊt",
+   "trap": "No es apuntar con un arma: “point at” es señalar con el dedo."
+  },
+  {
+   "lemma": "work out",
+   "es": "resolver; hacer ejercicio",
+   "formal": "solve",
+   "example": "I work out every morning.",
+   "separable": true,
+   "exampleEs": "Hago ejercicio cada mañana.",
+   "examples": [
+    [
+     "Things will work out.",
+     "Las cosas saldrán bien."
+    ],
+    [
+     "We worked out the total.",
+     "Calculamos el total."
+    ]
+   ],
+   "ipa": "ˌwɝk ˈaʊt",
+   "trap": "Ejercicio: sustantivo “workout”."
+  },
+  {
+   "lemma": "hold on",
+   "es": "esperar",
+   "formal": "wait",
+   "example": "Hold on a minute.",
+   "separable": false,
+   "exampleEs": "Espera un momento.",
+   "examples": [
+    [
+     "Hold on, I’m coming.",
+     "Espera, ya voy."
+    ],
+    [
+     "Can you hold on, please?",
+     "¿Puede esperar, por favor?"
+    ]
+   ],
+   "ipa": "ˌhoʊld ˈɑn",
+   "trap": "Muy usado al teléfono."
+  },
+  {
+   "lemma": "show up",
+   "es": "presentarse",
+   "formal": "appear",
+   "example": "Nobody showed up.",
+   "separable": false,
+   "exampleEs": "No se presentó nadie.",
+   "examples": [
+    [
+     "He showed up at midnight.",
+     "Apareció a medianoche."
+    ],
+    [
+     "She never shows up on time.",
+     "Nunca llega a tiempo."
+    ]
+   ],
+   "ipa": "ˌʃoʊ ˈʌp",
+   "trap": "“Show off” es presumir."
+  },
+  {
+   "lemma": "cut down on",
+   "es": "reducir el consumo de",
+   "formal": "reduce",
+   "example": "I’m cutting down on sugar.",
+   "separable": false,
+   "exampleEs": "Estoy reduciendo el azúcar.",
+   "examples": [
+    [
+     "Cut down on coffee.",
+     "Reduce el café."
+    ],
+    [
+     "We cut down on expenses.",
+     "Redujimos los gastos."
+    ]
+   ],
+   "ipa": "ˌkʌt ˈdaʊn ɑn",
+   "trap": "Reducir, no eliminar (“cut out”)."
+  },
+  {
+   "lemma": "rely on",
+   "es": "depender de, contar con",
+   "formal": "depend on",
+   "example": "You can rely on me.",
+   "separable": false,
+   "exampleEs": "Puedes contar conmigo.",
+   "examples": [
+    [
+     "I rely on my phone.",
+     "Dependo de mi teléfono."
+    ],
+    [
+     "Don’t rely on luck.",
+     "No te fíes de la suerte."
+    ]
+   ],
+   "ipa": "rɪˈlaɪ ɑn",
+   "trap": "Calco a evitar: “rely of”."
+  },
+  {
+   "lemma": "drop off",
+   "es": "dejar (a alguien)",
+   "formal": "deliver",
+   "example": "Can you drop me off here?",
+   "separable": true,
+   "exampleEs": "¿Puedes dejarme aquí?",
+   "examples": [
+    [
+     "I dropped the kids off at school.",
+     "Dejé a los niños en la escuela."
+    ],
+    [
+     "Drop off the package today.",
+     "Entrega el paquete hoy."
+    ]
+   ],
+   "ipa": "ˌdrɑp ˈɔf",
+   "trap": "También quedarse dormido."
+  }
+ ],
+ "questions": [
+  {
+   "id": "seed-1",
+   "type": "mcq-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "They had to ___ off the match because of rain.",
+   "answers": [
+    "call"
+   ],
+   "options": [
+    "call",
+    "take",
+    "bring",
+    "make"
+   ],
+   "explanation": "Call off = cancelar."
+  },
+  {
+   "id": "seed-2",
+   "type": "mcq-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "I can’t ___ up with this noise.",
+   "answers": [
+    "put"
+   ],
+   "options": [
+    "put",
+    "get",
+    "stand",
+    "take"
+   ],
+   "explanation": "Put up with = tolerate."
+  },
+  {
+   "id": "seed-3",
+   "type": "mcq-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "We have ___ out of printer paper.",
+   "answers": [
+    "run"
+   ],
+   "options": [
+    "run",
+    "gone",
+    "come",
+    "left"
+   ],
+   "explanation": "Run out of = quedarse sin."
+  },
+  {
+   "id": "seed-4",
+   "type": "mcq-cloze",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "She ___ across an old letter while cleaning.",
+   "answers": [
+    "came"
+   ],
+   "options": [
+    "came",
+    "went",
+    "found",
+    "met"
+   ],
+   "explanation": "Come across = encontrar por casualidad."
+  },
+  {
+   "id": "seed-5",
+   "type": "mcq-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "He promised to look ___ the complaint.",
+   "answers": [
+    "into"
+   ],
+   "options": [
+    "into",
+    "after",
+    "up",
+    "over"
+   ],
+   "explanation": "Look into = investigar."
+  },
+  {
+   "id": "seed-6",
+   "type": "mcq-cloze",
+   "exam": "toefl",
+   "level": "B2",
+   "prompt": "The team carried ___ a survey.",
+   "answers": [
+    "out"
+   ],
+   "options": [
+    "out",
+    "on",
+    "off",
+    "up"
+   ],
+   "explanation": "Carry out = conduct."
+  },
+  {
+   "id": "seed-7",
+   "type": "mcq-cloze",
+   "exam": "ielts",
+   "level": "B2",
+   "prompt": "You can always rely ___ her.",
+   "answers": [
+    "on"
+   ],
+   "options": [
+    "on",
+    "of",
+    "in",
+    "at"
+   ],
+   "explanation": "Se dice rely on, no “rely of”."
+  },
+  {
+   "id": "seed-8",
+   "type": "mcq-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "My car broke ___ on the motorway.",
+   "answers": [
+    "down"
+   ],
+   "options": [
+    "down",
+    "up",
+    "off",
+    "out"
+   ],
+   "explanation": "Break down = averiarse."
+  },
+  {
+   "id": "seed-9",
+   "type": "open-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "The meeting was called ___ at the last minute.",
+   "answers": [
+    "off"
+   ],
+   "explanation": "Call off = cancelar."
+  },
+  {
+   "id": "seed-10",
+   "type": "open-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "Never give ___ on your dreams.",
+   "answers": [
+    "up"
+   ],
+   "explanation": "Give up on = renunciar a algo."
+  },
+  {
+   "id": "seed-11",
+   "type": "open-cloze",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "I look forward ___ hearing from you.",
+   "answers": [
+    "to"
+   ],
+   "explanation": "Tras “to” va un verbo en -ing."
+  },
+  {
+   "id": "seed-12",
+   "type": "open-cloze",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "Please fill ___ the form.",
+   "answers": [
+    "out",
+    "in"
+   ],
+   "explanation": "Fill out/in = rellenar."
+  },
+  {
+   "id": "seed-13",
+   "type": "open-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "He turned ___ the job offer.",
+   "answers": [
+    "down"
+   ],
+   "explanation": "Turn down = rechazar."
+  },
+  {
+   "id": "seed-14",
+   "type": "open-cloze",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "She came up ___ a brilliant idea.",
+   "answers": [
+    "with"
+   ],
+   "explanation": "Come up with = idear."
+  },
+  {
+   "id": "seed-15",
+   "type": "open-cloze",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "I get ___ well with my sister.",
+   "answers": [
+    "along",
+    "on"
+   ],
+   "explanation": "Get along/on with = llevarse bien."
+  },
+  {
+   "id": "seed-16",
+   "type": "open-cloze",
+   "exam": "toefl",
+   "level": "B2",
+   "prompt": "The professor pointed ___ an error.",
+   "answers": [
+    "out"
+   ],
+   "explanation": "Point out = señalar."
+  },
+  {
+   "id": "seed-17",
+   "type": "word-formation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "Scientists made a major ___. (BREAK)",
+   "answers": [
+    "breakthrough"
+   ],
+   "explanation": "Breakthrough = avance decisivo."
+  },
+  {
+   "id": "seed-18",
+   "type": "word-formation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "The delay was a serious ___. (SET)",
+   "answers": [
+    "setback"
+   ],
+   "explanation": "Setback = contratiempo."
+  },
+  {
+   "id": "seed-19",
+   "type": "word-formation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "Voter ___ was very low. (TURN)",
+   "answers": [
+    "turnout"
+   ],
+   "explanation": "Turnout = participación."
+  },
+  {
+   "id": "seed-20",
+   "type": "word-formation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "We had a ___ on the way. (BREAK)",
+   "answers": [
+    "breakdown"
+   ],
+   "explanation": "Breakdown = avería."
+  },
+  {
+   "id": "seed-21",
+   "type": "word-formation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "The ___ was delayed by fog. (TAKE)",
+   "answers": [
+    "takeoff",
+    "take-off"
+   ],
+   "explanation": "Takeoff = despegue."
+  },
+  {
+   "id": "seed-22",
+   "type": "word-formation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "The company announced a ___ bid. (TAKE)",
+   "answers": [
+    "takeover"
+   ],
+   "explanation": "Takeover = adquisición."
+  },
+  {
+   "id": "seed-23",
+   "type": "key-word-transformation",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "They postponed the trip. → They ___ the trip.",
+   "answers": [
+    "put off"
+   ],
+   "keyword": "PUT",
+   "explanation": "Put off = postpone."
+  },
+  {
+   "id": "seed-24",
+   "type": "key-word-transformation",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "I can’t tolerate his attitude. → I can’t ___ his attitude.",
+   "answers": [
+    "put up with"
+   ],
+   "keyword": "UP",
+   "explanation": "Put up with = tolerate."
+  },
+  {
+   "id": "seed-25",
+   "type": "key-word-transformation",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "We have no milk left. → We have ___ milk.",
+   "answers": [
+    "run out of"
+   ],
+   "keyword": "RUN",
+   "explanation": "Run out of = quedarse sin."
+  },
+  {
+   "id": "seed-26",
+   "type": "key-word-transformation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "She rejected the offer. → She ___.",
+   "answers": [
+    "turned the offer down",
+    "turned it down",
+    "turned down the offer"
+   ],
+   "keyword": "DOWN",
+   "explanation": "El pronombre va en medio."
+  },
+  {
+   "id": "seed-27",
+   "type": "key-word-transformation",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "Who takes care of your cat? → Who ___ your cat?",
+   "answers": [
+    "looks after"
+   ],
+   "keyword": "AFTER",
+   "explanation": "Look after = take care of."
+  },
+  {
+   "id": "seed-28",
+   "type": "key-word-transformation",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "He invented an excuse. → He ___ an excuse.",
+   "answers": [
+    "came up with"
+   ],
+   "keyword": "UP",
+   "explanation": "Come up with = idear."
+  },
+  {
+   "id": "seed-29",
+   "type": "context-comprehension",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "Email: “The 3 pm call is off.” The call was…",
+   "answers": [
+    "cancelled"
+   ],
+   "options": [
+    "cancelled",
+    "moved",
+    "extended"
+   ],
+   "explanation": "Called off = cancelado."
+  },
+  {
+   "id": "seed-30",
+   "type": "context-comprehension",
+   "exam": "toeic",
+   "level": "B2",
+   "prompt": "“Let’s not bring up the budget today.” Do not…",
+   "answers": [
+    "mention it"
+   ],
+   "options": [
+    "mention it",
+    "reduce it",
+    "approve it"
+   ],
+   "explanation": "Bring up = mencionar."
+  },
+  {
+   "id": "seed-31",
+   "type": "context-comprehension",
+   "exam": "toefl",
+   "level": "B2",
+   "prompt": "“Hand in your essay; don’t put it off.” Don’t…",
+   "answers": [
+    "delay it"
+   ],
+   "options": [
+    "delay it",
+    "cancel it",
+    "print it"
+   ],
+   "explanation": "Put off = delay."
+  },
+  {
+   "id": "seed-32",
+   "type": "context-comprehension",
+   "exam": "toefl",
+   "level": "B2",
+   "prompt": "“We’ll go through chapter 4.” We will…",
+   "answers": [
+    "review it"
+   ],
+   "options": [
+    "review it",
+    "skip it",
+    "rewrite it"
+   ],
+   "explanation": "Go through = revisar."
+  },
+  {
+   "id": "seed-33",
+   "type": "context-comprehension",
+   "exam": "ielts",
+   "level": "B2",
+   "prompt": "Formal equivalent of “find out”:",
+   "answers": [
+    "discover"
+   ],
+   "options": [
+    "discover",
+    "invent",
+    "search"
+   ],
+   "explanation": "Registro formal: discover."
+  },
+  {
+   "id": "seed-34",
+   "type": "context-comprehension",
+   "exam": "ielts",
+   "level": "B2",
+   "prompt": "Formal equivalent of “cut down on”:",
+   "answers": [
+    "reduce"
+   ],
+   "options": [
+    "reduce",
+    "remove",
+    "increase"
+   ],
+   "explanation": "Registro formal: reduce."
+  },
+  {
+   "id": "seed-35",
+   "type": "word-order",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "off / it / put / We",
+   "answers": [
+    "We put it off"
+   ],
+   "explanation": "Pronombre entre verbo y partícula."
+  },
+  {
+   "id": "seed-36",
+   "type": "word-order",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "up / Pick / me / at six",
+   "answers": [
+    "Pick me up at six"
+   ],
+   "explanation": "Pick up es separable."
+  },
+  {
+   "id": "seed-37",
+   "type": "word-order",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "after / She / them / looks",
+   "answers": [
+    "She looks after them"
+   ],
+   "explanation": "Look after no se separa."
+  },
+  {
+   "id": "seed-38",
+   "type": "word-order",
+   "exam": "cambridge-b2",
+   "level": "B2",
+   "prompt": "it / Turn / off / please",
+   "answers": [
+    "Turn it off please"
+   ],
+   "explanation": "Nunca “turn off it”."
+  },
+  {
+   "id": "seed-39",
+   "type": "word-order",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "with / I / put / it / can’t / up",
+   "answers": [
+    "I can’t put up with it"
+   ],
+   "explanation": "Three-word: no se separa."
+  },
+  {
+   "id": "seed-40",
+   "type": "word-order",
+   "exam": "cambridge-c1",
+   "level": "C1",
+   "prompt": "out / They / it / carried",
+   "answers": [
+    "They carried it out"
+   ],
+   "explanation": "Carry out es separable."
+  },
+  {
+   "id": "seed-41",
+   "type": "dictation",
+   "exam": "general",
+   "level": "B2",
+   "prompt": "I’ll drop you off on the way.",
+   "answers": [
+    "I’ll drop you off on the way"
+   ],
+   "explanation": "Drop off = dejar a alguien."
+  },
+  {
+   "id": "seed-42",
+   "type": "dictation",
+   "exam": "general",
+   "level": "B2",
+   "prompt": "The plane took off on time.",
+   "answers": [
+    "The plane took off on time"
+   ],
+   "explanation": "Take off = despegar."
+  },
+  {
+   "id": "seed-43",
+   "type": "dictation",
+   "exam": "general",
+   "level": "B2",
+   "prompt": "Can you figure it out?",
+   "answers": [
+    "Can you figure it out"
+   ],
+   "explanation": "Figure out = resolver."
+  },
+  {
+   "id": "seed-44",
+   "type": "dictation",
+   "exam": "general",
+   "level": "B2",
+   "prompt": "She has taken up painting.",
+   "answers": [
+    "She has taken up painting"
+   ],
+   "explanation": "Take up = empezar una afición."
+  },
+  {
+   "id": "seed-45",
+   "type": "dictation",
+   "exam": "general",
+   "level": "B2",
+   "prompt": "Nobody showed up yesterday.",
+   "answers": [
+    "Nobody showed up yesterday"
+   ],
+   "explanation": "Show up = presentarse."
+  }
+ ]
+}

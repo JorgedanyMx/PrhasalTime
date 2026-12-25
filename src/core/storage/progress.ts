@@ -8,7 +8,7 @@ import { docStatement, openSqlite, progressStatement, type Doc } from './sqlite'
 
 export interface Progress { questionId: string; correct: number; wrong: number }
 export interface Note { lemma: string; fav: boolean; text: string }
-export interface Pack { id: string; version: string; questions: ExamQuestion[] }
+export interface Pack { id: string; version: string; questions: ExamQuestion[]; verbs?: import('../io/content').ContentVerb[] }
 interface Docs { pack: Pack; note: Note; custom: ExamQuestion; saved: OnlineEntry; review: Review; log: LogEntry }
 const keys = { custom: 'id', saved: 'lemma', review: 'itemId', log: 'id', note: 'lemma', pack: 'id' } as const;
 const names = Object.keys(keys) as (keyof Docs)[];

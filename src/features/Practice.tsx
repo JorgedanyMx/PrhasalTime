@@ -39,7 +39,9 @@ export function Practice({ say }: { say: Say }) {
 
   useEffect(() => {
     Promise.all([custom.all(), reviews.all(), log.all(), packs.all()]).then(([mine, saved, entries, installed]) => {
-      setAll([...mine, ...installed.flatMap((p) => p.questions), ...questions]); setCards(Object.fromEntries(saved.map((r) => [r.itemId, r]))); setHistory(entries);
+      // ante el mismo id gana lo propio, luego lo descargado y al final lo de fábrica
+      const merged = [...mine, ...installed.flatMap((p) => p.questions), ...questions];
+      setAll([...new Map(merged.reverse().map((q) => [q.id, q])).values()]); setCards(Object.fromEntries(saved.map((r) => [r.itemId, r]))); setHistory(entries);
     }).catch(fail);
   }, []);
 
